@@ -823,8 +823,8 @@ body.mobile .sidebar-patch{display:none}
    Fussbereich bleibt dann leer. */
 body.mobile .sidebar-foot{display:none}
 body.mobile .such-ebene{padding:10px}
-.such-schliessen .nur-schmal{display:none}
-body.mobile .such-schliessen .nur-schmal{display:inline}
+.nur-schmal{display:none}
+body.mobile .nur-schmal{display:inline}
 body.mobile .such-schliessen{padding:6px 10px;font-size:13px}
 body.mobile .such-panel{max-height:calc(100dvh - 20px)}
 
@@ -2873,7 +2873,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 46.10 vom 30.11.2026, 22:15';
+const DASHBOARD_RELEASE='Dashboard 46.11 vom 30.11.2026, 22:20';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
@@ -4858,6 +4858,9 @@ function renderBrand(){
  if(versionPatch)versionPatch.textContent=DASHBOARD_RELEASE;
  qnAktualisiereAnzeige();
 }
+// Am iPhone tragen zwei Reiter feste Kurznamen, damit alle Reiter auf eine
+// Zeile passen. Am Computer gilt weiter der selbst gewaehlte Name.
+const MOBIL_REITER={tasks:'ToDos',delegated:'Verg. ToDos'};
 function renderNav(){
  const deleted=new Set(state.config.deletedPages||[]);
  const visibleOrder=state.config.navOrder.filter(page=>!deleted.has(page));
@@ -4865,7 +4868,7 @@ function renderNav(){
  // deshalb nicht durch die Rückfallregel überschrieben werden.
  if(activePage!=='passwords'&&!visibleOrder.includes(activePage))activePage=visibleOrder.includes('tasks')?'tasks':(visibleOrder[0]||'notes');
  if(secondaryPage&&(!visibleOrder.includes(secondaryPage)||secondaryPage===activePage))secondaryPage=null;
- $('#nav').innerHTML=visibleOrder.map(page=>`<button type="button" draggable="true" data-page="${esc(page)}" class="${page===activePage?'active':(page===secondaryPage?'secondary-active':'')}">${esc(pageLabel(page))}</button>`).join('');
+ $('#nav').innerHTML=visibleOrder.map(page=>`<button type="button" draggable="true" data-page="${esc(page)}" class="${page===activePage?'active':(page===secondaryPage?'secondary-active':'')}" title="${esc(pageLabel(page))}">${MOBIL_REITER[page]?`<span class="nur-breit">${esc(pageLabel(page))}</span><span class="nur-schmal">${MOBIL_REITER[page]}</span>`:esc(pageLabel(page))}</button>`).join('');
  document.body.classList.toggle('split-view',Boolean(secondaryPage));
  Object.keys(DEFAULT_PAGE_LABELS).forEach(page=>{
   const pageElement=$(`#page-${page}`);
