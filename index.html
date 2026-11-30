@@ -1662,6 +1662,7 @@ body.mobile .option-row.person-option .option-email{grid-column:2}
  border-color:var(--border);
  background-color:#fff
 }
+.meta-rechts{display:inline-flex;align-items:center;gap:6px;min-width:0}
 .work-type-label{
  overflow:hidden;
  color:var(--muted);
@@ -2210,6 +2211,14 @@ body.mobile .page:not(#page-home) .page-header>div:first-child:not(:has(button,i
 body.mobile .page:not(#page-home) .page-header:not(:has(button,input,select)){display:none}
 body.mobile .work-preview>.work-note,
 body.mobile .delegated-card>.work-note{display:none}
+/* Statusauswahl: eigener Pfeil ganz rechts. Das iPhone setzt sonst ein
+   Doppelpfeil-Zeichen mitten in das Feld. Die Farben kommen als
+   Inline-Stil, deshalb muss das Pfeilbild sich mit !important behaupten. */
+.status-select,.field select{
+ -webkit-appearance:none;appearance:none;padding-right:32px!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23536170' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;
+ background-position:right 12px center!important;background-size:12px 8px!important
+}
 /* Status und Symbole teilen sich eine Zeile. */
 body.mobile .work-preview,
 body.mobile .delegated-card{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;column-gap:8px}
@@ -2220,6 +2229,28 @@ body.mobile .work-preview>.status-select,
 body.mobile .delegated-card>.status-select{grid-column:1;width:100%;min-width:0;align-self:center}
 body.mobile .work-preview>.work-actions,
 body.mobile .delegated-card>.work-actions{grid-column:2;width:auto;height:auto;align-self:center;justify-content:flex-end}
+/* Titel, Bereich und Statusfeld beginnen auf einer Linie. Die Zeile darunter
+   uebernimmt die Spalten der Karte: der Bereich fuellt die Breite des
+   Statusfelds, sein Pfeil steht ueber dessen Pfeil, und der Trennstrich
+   schliesst genau mit dem rechten Rand des Statusfelds ab. */
+body.mobile .work-preview>.work-meta,
+body.mobile .delegated-card>.work-meta{display:grid;grid-template-columns:subgrid;row-gap:2px;column-gap:8px;margin-left:-1px}
+body.mobile .work-preview>.work-meta>.title-input-inline,
+body.mobile .delegated-card>.work-meta>.title-input-inline{grid-column:1/-1;margin-left:0;padding-left:0}
+body.mobile .work-preview>.work-meta>.work-meta-line,
+body.mobile .delegated-card>.work-meta>.work-meta-line{grid-column:1/-1;display:grid;grid-template-columns:subgrid;column-gap:8px;align-items:center;margin-left:0}
+body.mobile .work-meta-line .mini-select{
+ grid-column:1;width:100%;max-width:none;height:28px;margin:0;padding:0 32px 0 0;border-radius:0;
+ background-position:right 12px center;background-size:12px 8px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23536170' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
+body.mobile .work-meta-line .mini-select:hover,
+body.mobile .work-meta-line .mini-select:focus{border-color:transparent;background-color:transparent}
+body.mobile .work-preview .work-meta-line .mini-select{border-right:1px solid #c5cfda}
+body.mobile .work-meta-line .meta-trenner{display:none}
+body.mobile .work-meta-line .meta-rechts{grid-column:2}
+body.mobile .work-meta-line>.anhang-marke{grid-column:2}
+body.mobile .delegated-card .work-meta-line>.delegated-origin{grid-column:1/-1;padding-left:0}
 
 /* ── Mobil: Kopfbereich schiebt sich beim Scrollen bis auf die Reiter weg ── */
 body.mobile .sidebar{top:calc(-1 * var(--kopf-versatz,0px))}
@@ -2820,7 +2851,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 46.6 vom 30.11.2026, 21:50';
+const DASHBOARD_RELEASE='Dashboard 46.7 vom 30.11.2026, 22:00';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
@@ -5225,7 +5256,7 @@ function renderWorkItemRow(item){
   <div class="work-preview">
    <div class="work-meta">
     <input class="inline title-input-inline" data-work-field="title" value="${esc(item.title)}" placeholder="Bezeichnung">
-    <div class="work-meta-line"><select class="mini-select" data-work-field="areaId">${selectOptions('tasks','areas',item.areaId,{custom:true})}</select><span>|</span><span class="work-type-label">${workItemType(item)}</span>${anhangMarkeHtml(item.id)}</div>
+    <div class="work-meta-line"><select class="mini-select" data-work-field="areaId">${selectOptions('tasks','areas',item.areaId,{custom:true})}</select><span class="meta-trenner">|</span><span class="meta-rechts"><span class="work-type-label">${workItemType(item)}</span>${anhangMarkeHtml(item.id)}</span></div>
    </div>
    <textarea class="work-note" data-work-field="summary" placeholder="Anmerkungen">${esc(item.summary)}</textarea>
    <select class="status-select" data-work-field="statusId" style="${statusStyle('tasks',item.statusId)}">${selectOptions('tasks','statuses',item.statusId)}</select>
