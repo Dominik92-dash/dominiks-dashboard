@@ -1737,6 +1737,13 @@ body.mobile .option-row.person-option .option-email{grid-column:2}
  stroke-linejoin:round
 }
 .icon .sym{width:17px;height:17px}
+/* Knoepfe, die nur ein Symbol tragen, haben keinen Innenabstand - sonst
+   schiebt der Abstand das Symbol aus der Mitte, sobald es breiter ist als
+   der verbleibende Platz. */
+.icon,.quick-add,.completed-toggle,.close-btn,.option-delete,.subtask-add{padding:0}
+/* Gefuellte Symbole: Blitz und Faehnchen tragen ihre Farbe als Flaeche. */
+.work-group-icon.quick .sym,.work-group-icon.high .sym,.work-group-icon.medium .sym,.work-group-icon.low .sym,
+.quick-note-icon .sym,.home-tile-icon.quick .sym,.home-tile-icon.work .sym{fill:currentColor}
 .close-btn{display:inline-grid;place-items:center;color:var(--text)}
 .close-btn .sym{width:22px;height:22px;stroke-width:1.8}
 .close-btn:hover{background:#edf0f3}
@@ -2790,7 +2797,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 46.2 vom 30.11.2026, 22:15';
+const DASHBOARD_RELEASE='Dashboard 46.3 vom 30.11.2026, 21:30';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
