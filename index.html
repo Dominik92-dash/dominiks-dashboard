@@ -2270,6 +2270,13 @@ body.mobile .nav{gap:4px}
 body.mobile .nav button{min-height:34px;height:34px;padding:0 13px;font-size:14px;font-weight:500;border-radius:9px}
 body.mobile .nav button.active{font-weight:600}
 body.mobile .work-preview,body.mobile .delegated-card{padding-top:12px}
+/* Notizen am iPhone: Ueberschriften wie bei den ToDos (14 px), ohne
+   Unterzeile, Titel auf derselben Einrueckung wie die ToDo-Titel. */
+body.mobile .note-card{padding-left:11px}
+body.mobile .note-card h3{font-size:14px;font-weight:600}
+body.mobile .note-card .note-meta-line{display:none}
+body.mobile .quick-note label{font-size:14px}
+body.mobile .quick-note-icon .sym{width:14px;height:14px}
 /* Schnelle Todos: Kaestchen und Text naeher zusammen */
 body.mobile .quick-todo-row{gap:6px}
 body.mobile .quick-todo-title{padding-left:3px}
@@ -2873,7 +2880,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 46.13 vom 30.11.2026, 22:25';
+const DASHBOARD_RELEASE='Dashboard 46.14 vom 30.11.2026, 22:45';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
