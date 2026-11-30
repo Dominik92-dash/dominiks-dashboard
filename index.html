@@ -2257,7 +2257,18 @@ body.mobile .work-preview>.work-meta>.work-meta-line,
 body.mobile .delegated-card>.work-meta>.work-meta-line,
 body.mobile .delegated-card>.datum-feld{display:none}
 body.mobile .work-preview>.work-meta>.title-input-inline,
-body.mobile .delegated-card>.work-meta>.title-input-inline{padding-left:5px;font-size:16px}
+body.mobile .delegated-card>.work-meta>.title-input-inline{padding-left:5px;font-size:15px;font-weight:600}
+/* Statusfeld so hoch wie die Knoepfe daneben */
+body.mobile .work-preview>.status-select,
+body.mobile .delegated-card>.status-select{height:32px;min-height:32px;padding-top:0;padding-bottom:0}
+/* Kategorien etwas zurueckhaltender */
+body.mobile .group-head h3{font-size:14px;gap:7px}
+body.mobile .work-group-icon{flex-basis:14px;width:14px}
+body.mobile .work-group-icon .sym{width:14px;height:14px}
+/* Reiter wie in der Dienstplan-App: 14 px, mittleres Gewicht, 34 px hoch */
+body.mobile .nav{gap:4px}
+body.mobile .nav button{min-height:34px;height:34px;padding:0 13px;font-size:14px;font-weight:500;border-radius:9px}
+body.mobile .nav button.active{font-weight:600}
 body.mobile .work-preview,body.mobile .delegated-card{padding-top:12px}
 /* Schnelle Todos: Kaestchen und Text naeher zusammen */
 body.mobile .quick-todo-row{gap:6px}
@@ -2862,7 +2873,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 46.8 vom 30.11.2026, 22:05';
+const DASHBOARD_RELEASE='Dashboard 46.9 vom 30.11.2026, 22:20';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
