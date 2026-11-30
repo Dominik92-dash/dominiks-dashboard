@@ -2873,7 +2873,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 46.11 vom 30.11.2026, 22:20';
+const DASHBOARD_RELEASE='Dashboard 46.12 vom 30.11.2026, 22:25';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
@@ -4860,7 +4860,7 @@ function renderBrand(){
 }
 // Am iPhone tragen zwei Reiter feste Kurznamen, damit alle Reiter auf eine
 // Zeile passen. Am Computer gilt weiter der selbst gewaehlte Name.
-const MOBIL_REITER={tasks:'ToDos',delegated:'Verg. ToDos'};
+const MOBIL_REITER={tasks:'ToDos',delegated:'Vergeben ToDos'};
 function renderNav(){
  const deleted=new Set(state.config.deletedPages||[]);
  const visibleOrder=state.config.navOrder.filter(page=>!deleted.has(page));
