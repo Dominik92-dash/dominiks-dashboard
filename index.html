@@ -17,7 +17,15 @@
 :root{--bg:#ffffff;--panel:#fff;--text:#1f2d3d;--muted:#6f7b88;--border:#dfe6ee;--accent:#315d8a;--accent-soft:#e8f0f7;--danger:#a94343;--work-group-bg:#eef6ff;--work-group-title:#1565c0;--own:var(--work-group-bg);--project:var(--work-group-bg);--delegated:var(--work-group-bg);--note-bg:#bfd6e9;--note:var(--note-bg);--note-title:#1c4668;--note-category:#66717d;--note-preview:#66717d;--quick-note-bg:#bfd6e9;--quick-note-title:#66717d;--shadow:0 5px 18px rgba(28,39,49,.07);--radius:12px;--sidebar:244px;--sidebar-bg:#dbe8f3;--sidebar-title-color:#1f2933;--sidebar-text-color:#315d8a;--sidebar-active-bg:#bfd6e9;--sidebar-active-text:#1f2933;--sidebar-title-font:'Jolly Lodger',Arial,Helvetica,sans-serif;--sidebar-title-size:30px;--category-border:#d5e5f6;--work-card-bg:#ffffff;--category-gap:12px;--status-width:148px}
 *{box-sizing:border-box}select{font-weight:400!important}html,body{margin:0;min-height:100%;font-family:"Inter",Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg)}button,input,select,textarea{font:inherit;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr)}
 .sidebar{position:sticky;top:0;z-index:80;display:flex;flex-direction:column;height:100vh;overflow-y:auto;overscroll-behavior:contain;background:var(--sidebar-bg);border-right:1px solid var(--border);padding:26px 19px}.sidebar .nav{flex:0 0 auto}.brand{margin-bottom:20px}.brand h1{margin:0;font-size:var(--sidebar-title-size);line-height:1;cursor:pointer;font-family:var(--sidebar-title-font);letter-spacing:.025em;font-weight:400;color:var(--sidebar-title-color)}.brand p{margin:7px 0 0;font-size:13px;color:var(--sidebar-text-color);cursor:pointer}.brand h1:hover,.brand p:hover{text-decoration:underline dotted}
-.tools{display:flex;gap:7px;padding-bottom:15px;margin-bottom:17px;border-bottom:1px solid var(--border)}.tool{width:33px;height:33px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--accent);cursor:pointer;font-size:17px}.tool:disabled{opacity:.35;cursor:default}
+.tools{display:flex;justify-content:space-between;gap:2px;padding-bottom:13px;margin-bottom:17px;border-bottom:1px solid color-mix(in srgb,var(--sidebar-text-color) 22%,transparent)}
+/* Werkzeug-Symbole: schlanke Linien ohne Kasten, in der Schriftfarbe der
+   Seitenleiste - auf dunklem Grund also hell. */
+.tool{display:inline-grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--sidebar-text-color);opacity:.82;cursor:pointer;transition:background-color .15s,opacity .15s}
+.tool:hover{opacity:1;background:color-mix(in srgb,var(--sidebar-text-color) 13%,transparent)}
+.tool:focus-visible{outline:2px solid color-mix(in srgb,var(--sidebar-text-color) 60%,transparent);outline-offset:1px;opacity:1}
+.tool:disabled{opacity:.32;cursor:default;background:transparent}
+.tool[aria-expanded="true"],.tool.active{opacity:1;background:color-mix(in srgb,var(--sidebar-text-color) 18%,transparent)}
+.leiste-symbol{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .nav{display:grid;gap:8px}.nav button{border:0;border-radius:9px;background:transparent;padding:12px 13px;text-align:left;cursor:grab;color:var(--sidebar-text-color)}.nav button:hover{background:rgba(255,255,255,.48)}.nav button.active{background:var(--sidebar-active-bg);color:var(--sidebar-active-text);font-weight:700}.nav button.dragging{opacity:.35}.nav button.drop-target{outline:2px dashed var(--accent)}
 .main{min-width:0;padding:34px}.page{display:none}.page.active{display:block}.page-header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:21px}.page-header h2{margin:0;font-size:28px}.page-header p{margin:6px 0 0;color:var(--muted)}
 .primary,.secondary,.danger{border:0;border-radius:8px;padding:10px 14px;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:#edf0f3}.danger{background:#f7e5e5;color:var(--danger)}.icon{width:34px;height:34px;border:0;border-radius:8px;display:inline-grid;place-items:center;cursor:pointer}.open-btn{background:#edf0f3;font-size:17px}.delete-btn{background:#f7e5e5;color:var(--danger);font-size:20px}.quick-add{width:29px;height:29px;border:0;border-radius:7px;background:rgba(255,255,255,.78);cursor:pointer;font-size:19px;color:#244d70}.actions{display:flex;gap:6px;align-items:center}
@@ -268,8 +276,9 @@ body.mobile .brand p{display:none}
 body.mobile .tools{
  order:2;
  display:flex;
- gap:7px;
- margin-bottom:8px;
+ justify-content:flex-start;
+ gap:6px;
+ margin-bottom:12px;
  padding-bottom:8px;
  overflow-x:auto;
  overscroll-behavior-x:contain;
@@ -280,12 +289,7 @@ body.mobile .tool{
  width:36px;
  height:36px
 }
-body.mobile .sync-indicator{
- flex-basis:36px;
- width:36px;
- min-width:36px;
- height:36px
-}
+body.mobile .tool .leiste-symbol{width:22px;height:22px}
 body.mobile .nav{
  order:4;
  display:flex;
@@ -565,11 +569,17 @@ body.mobile .project-inline-subtask>*{grid-column:1;min-width:0;max-width:100%}
 .auth-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:5px}.auth-message{min-height:18px;font-size:12px;color:var(--muted)}
 .auth-message.error{color:var(--danger)}.auth-message.success{color:#2f7040}
 .auth-note{padding:10px 11px;border-radius:8px;background:#f4f6f8;color:var(--muted);font-size:12px;line-height:1.45}
-.sync-indicator{min-width:33px;width:33px;height:33px;padding:0;font-size:18px;line-height:1;white-space:nowrap;overflow:hidden;cursor:default}
-.sync-indicator[data-state="saved"]{color:#2f7040;border-color:#c8dfce}
-.sync-indicator[data-state="saving"]{color:#7b641a;border-color:#eadc9e}
-.sync-indicator[data-state="saving"] .sync-glyph{display:inline-block;animation:sync-spin .9s linear infinite}
-.sync-indicator[data-state="offline"],.sync-indicator[data-state="error"]{color:#8b4747;border-color:#e8caca}
+.sync-indicator{position:relative;cursor:default}
+.sync-indicator:hover{background:transparent}
+.sync-indicator .sync-dreh{transform-origin:12px 13.6px;animation:sync-spin .9s linear infinite}
+/* Probleme zeigt ein farbiger Punkt - er bleibt auf hellem wie dunklem
+   Hintergrund erkennbar. */
+.sync-indicator[data-state="offline"]::after,.sync-indicator[data-state="error"]::after{
+ content:"";position:absolute;top:5px;right:4px;width:7px;height:7px;border-radius:50%;
+ background:#f5a524;box-shadow:0 0 0 2px var(--sidebar-bg)
+}
+.sync-indicator[data-state="error"]::after{background:#f04438}
+.sync-indicator[data-state="error"]{opacity:1}
 @keyframes sync-spin{to{transform:rotate(360deg)}}
 
 .account-panel{display:grid;gap:8px}
@@ -616,25 +626,7 @@ body.mobile .project-inline-subtask>*{grid-column:1;min-width:0;max-width:100%}
  padding-top:16px
 }
 .sidebar-foot .vault-lock-btn{flex:0 0 auto}
-.sidebar-foot .sidebar-search{flex:1 1 auto;margin-bottom:0;min-width:0}
-/* Die Trefferliste klappt nach oben auf, weil unten kein Platz ist. */
-.sidebar-foot .search-results{top:auto;bottom:calc(100% + 5px)}
-/* Passwortablage: kleine quadratische Schaltfläche ohne Beschriftung. */
-.vault-lock-btn{
- display:inline-grid;
- place-items:center;
- width:30px;
- height:30px;
- padding:0;
- border:0;
- border-radius:8px;
- background:#fff;
- opacity:.75;
- cursor:pointer
-}
-.vault-lock-btn:hover{opacity:1}
-.vault-lock-btn.active{opacity:1}
-.vault-lock-icon{font-size:15px;line-height:1}
+.vault-lock-icon{display:inline-grid;place-items:center}
 /* Passwortablage: Dialog */
 .vault-shell{max-width:430px}
 .vault-hint{margin:0 0 15px;color:var(--muted);font-size:13px;line-height:1.45}
@@ -758,33 +750,36 @@ body.mobile .project-inline-subtask>*{grid-column:1;min-width:0;max-width:100%}
  .vault-table td{border-bottom:0;padding:4px 0}
  .vault-actions{justify-content:flex-start}
 }
-/* Volltextsuche in der Seitenleiste */
-.sidebar-search{position:relative;margin-bottom:14px}
-.sidebar-search input{
- width:100%;
- height:34px;
- padding:0 10px;
- border:1px solid var(--border);
- border-radius:8px;
- background:#fff;
- color:var(--text);
- font-size:13px
+/* Volltextsuche: Ebene ueber der Seite, geoeffnet ueber die Lupe */
+.such-ebene{
+ position:fixed;z-index:3000;inset:0;display:flex;justify-content:center;align-items:flex-start;
+ padding:12vh 16px 16px;background:rgba(15,28,45,.38)
 }
-.sidebar-search input:focus{outline:0;border-color:var(--accent)}
+.such-ebene[hidden]{display:none}
+.such-panel{
+ width:min(640px,100%);max-height:76vh;display:flex;flex-direction:column;
+ border:1px solid var(--border);border-radius:14px;background:#fff;
+ box-shadow:0 22px 60px rgba(15,28,45,.28);overflow:hidden
+}
+.such-feld{display:flex;align-items:center;gap:10px;padding:0 12px 0 16px;border-bottom:1px solid var(--border)}
+.such-feld .leiste-symbol{flex:0 0 auto;color:var(--muted)}
+.such-feld input{
+ flex:1 1 auto;min-width:0;height:54px;padding:0;border:0;background:transparent;
+ color:var(--text);font-size:17px;outline:0
+}
+.such-feld input::-webkit-search-cancel-button{display:none}
+.such-schliessen{
+ flex:0 0 auto;padding:3px 7px;border:1px solid var(--border);border-radius:6px;
+ background:#f6f8fa;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer
+}
+.such-tipp{margin:0;padding:10px 16px;color:var(--muted);font-size:12px}
 .search-results{
- position:absolute;
- z-index:200;
- top:calc(100% + 5px);
- left:0;
- right:0;
- max-height:340px;
+ max-height:none;
  overflow-y:auto;
- padding:5px;
- border:1px solid var(--border);
- border-radius:9px;
- background:#fff;
- box-shadow:var(--shadow)
+ padding:6px
 }
+.search-results:not([hidden])+.such-tipp{display:none}
+.search-result:focus-visible{outline:0;background:var(--accent-soft)}
 .search-results[hidden]{display:none}
 .search-result{
  display:block;
@@ -817,26 +812,14 @@ body.mobile .project-inline-subtask>*{grid-column:1;min-width:0;max-width:100%}
 }
 .search-empty{padding:9px;color:var(--muted);font-size:12px;text-align:center}
 body.mobile .sidebar-patch{display:none}
-/* Mobil enthaelt der Fussbereich nur die Suche, weil das Schloss per
-   Skript in die obere Werkzeugleiste wandert. Die Reihenfolge bildet
-   die gewohnte Anordnung ab: Titel, Werkzeuge, Suche, Reiter. */
-body.mobile .sidebar-foot{
- order:3;
- display:block;
- margin-top:8px;
- /* Abstand zur Reiterleiste, damit Suchfeld und Reiter nicht aneinanderstossen. */
- margin-bottom:12px;
- padding-top:0
-}
-body.mobile .sidebar-foot .search-results{top:calc(100% + 5px);bottom:auto}
-body.mobile .vault-lock-btn{
- flex:0 0 36px;
- width:36px;
- height:36px;
- border:1px solid var(--border);
- border-radius:8px;
- opacity:1
-}
+/* Mobil wandert das Schloss per Skript in die obere Werkzeugleiste, der
+   Fussbereich bleibt dann leer. */
+body.mobile .sidebar-foot{display:none}
+body.mobile .such-ebene{padding:10px}
+.such-schliessen .nur-schmal{display:none}
+body.mobile .such-schliessen .nur-schmal{display:inline}
+body.mobile .such-schliessen{padding:6px 10px;font-size:13px}
+body.mobile .such-panel{max-height:calc(100dvh - 20px)}
 
 /* Notizarchiv */
 .notes-archive{margin-top:22px;border:1px solid var(--category-border);border-radius:var(--radius);background:#d9dee3;overflow:hidden}
@@ -2248,21 +2231,18 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
       <p id="app-subtitle" title="Zum Ändern anklicken">Notizen, Projekte und Aufgaben</p>
     </div>
     <div class="tools">
-      <button type="button" id="refresh-page-btn" class="tool" title="Seite aktualisieren" aria-label="Seite aktualisieren">↻</button>
-      <button type="button" id="undo-btn" class="tool" title="Rückgängig">↶</button>
-      <button type="button" id="redo-btn" class="tool" title="Wiederholen">↷</button>
-      <button type="button" id="settings-btn" class="tool" title="Einstellungen">⚙</button>
-      <button type="button" id="sync-status-btn" class="tool sync-indicator" data-state="offline" title="Cloud-Status" aria-label="Cloud-Status">○</button>
+      <button type="button" id="refresh-page-btn" class="tool" title="Seite aktualisieren" aria-label="Seite aktualisieren"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+      <button type="button" id="undo-btn" class="tool" title="Rückgängig" aria-label="Rückgängig"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button type="button" id="redo-btn" class="tool" title="Wiederholen" aria-label="Wiederholen"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+      <button type="button" id="such-btn" class="tool" title="Suchen (Strg+K)" aria-label="Suchen" aria-haspopup="dialog" aria-expanded="false"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
+      <button type="button" id="settings-btn" class="tool" title="Einstellungen" aria-label="Einstellungen"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button type="button" id="sync-status-btn" class="tool sync-indicator" data-state="offline" title="Cloud-Status" aria-label="Cloud-Status"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 3 18 18"/><path d="M8.6 8.2A5.5 5.5 0 0 0 8 19h9.5c.5 0 .9-.1 1.3-.2"/><path d="M20.4 16.2A4 4 0 0 0 20.8 11 6 6 0 0 0 11 6.3"/></svg></button>
     </div>
     <nav id="nav" class="nav"></nav>
     <div class="sidebar-foot">
       <button type="button" id="vault-lock-btn" class="tool vault-lock-btn" title="Passwörter" aria-label="Passwörter">
-        <span class="vault-lock-icon" aria-hidden="true">🔒</span>
+        <span class="vault-lock-icon"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="11" width="15" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>
       </button>
-      <div class="sidebar-search">
-        <input type="search" id="global-search" placeholder="Suchen …" aria-label="Volltextsuche" autocomplete="off">
-        <div id="global-search-results" class="search-results" hidden></div>
-      </div>
     </div>
     <div class="sidebar-patch" id="app-version-patch" aria-label="Dashboard-Version"></div>
   </aside>
@@ -2416,6 +2396,17 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
 </div>
 
 <div id="nav-context-menu" class="nav-context-menu" role="menu" hidden></div>
+<div id="such-ebene" class="such-ebene" hidden>
+  <div class="such-panel" role="dialog" aria-modal="true" aria-label="Suche">
+    <div class="such-feld">
+      <svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input type="search" id="global-search" placeholder="Notizen, Aufgaben und Anhänge durchsuchen …" aria-label="Volltextsuche" autocomplete="off" enterkeyhint="search">
+      <button type="button" id="such-schliessen-btn" class="such-schliessen" aria-label="Suche schließen"><span class="nur-breit">Esc</span><span class="nur-schmal">Schließen</span></button>
+    </div>
+    <div id="global-search-results" class="search-results" hidden></div>
+    <p class="such-tipp">Mindestens zwei Zeichen eingeben. Archivierte Notizen werden nicht durchsucht.</p>
+  </div>
+</div>
 <input id="anhang-datei" class="file-input" type="file" multiple tabindex="-1" aria-hidden="true">
 
 <section id="passwort-overlay" class="overlay"><div class="shell vault-shell">
@@ -2770,7 +2761,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 46.0 vom 29.11.2026, 15:30';
+const DASHBOARD_RELEASE='Dashboard 46.1 vom 30.11.2026, 21:30';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
@@ -2778,6 +2769,8 @@ const RECURRING_PRIORITY_ID='work-recurring';
 const SYMBOL_OEFFNEN='<svg class="knopf-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg>';
 const SYMBOL_ANHANG='<svg class="knopf-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.6 7.4 7.5 12.5a2.9 2.9 0 0 1-4.1-4.1l5.3-5.3a1.9 1.9 0 0 1 2.7 2.7L6.2 11a.95.95 0 0 1-1.35-1.35l4.6-4.6"/></svg>';
 const SYMBOL_LADEN='<svg class="knopf-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v7.5M4.8 7 8 10.2 11.2 7M3 13h10"/></svg>';
+const SYMBOL_SCHLOSS='<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="11" width="15" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
+const SYMBOL_SCHLOSS_OFFEN='<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="11" width="15" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.8-1.2"/></svg>';
 const SYMBOL_MAIL='<svg class="knopf-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="11" height="8" rx="1.3"/><path d="m3.2 4.9 4.8 3.6 4.8-3.6"/></svg>';
 const DEFAULT_PAGE_LABELS={home:'Start',notes:'Notizen',tasks:'Aufgaben & Projekte',projects:'Projekte',own:'Eigene Aufgaben',delegated:'Vergebene Aufgaben'};
 const DELETABLE_LEGACY_PAGES=new Set(['own','projects']);
@@ -3867,14 +3860,12 @@ function setSyncStatus(text,status='offline'){
  if(!button)return;
 
  const icons={
-  saved:'✓',
-  saving:'↻',
-  offline:'○',
-  error:'!'
+  saved:'<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 19H8a5.5 5.5 0 1 1 1.1-10.9A6 6 0 0 1 20.8 11 4 4 0 0 1 17.5 19z"/><path d="m9.5 13.5 2 2 3.5-3.5"/></svg>',
+  saving:'<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 19H8a5.5 5.5 0 1 1 1.1-10.9A6 6 0 0 1 20.8 11 4 4 0 0 1 17.5 19z"/><path class="sync-dreh" d="M14.6 12.4a2.8 2.8 0 1 0 .3 2"/></svg>',
+  offline:'<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 3 18 18"/><path d="M8.6 8.2A5.5 5.5 0 0 0 8 19h9.5c.5 0 .9-.1 1.3-.2"/><path d="M20.4 16.2A4 4 0 0 0 20.8 11 6 6 0 0 0 11 6.3"/></svg>',
+  error:'<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 19H8a5.5 5.5 0 1 1 1.1-10.9A6 6 0 0 1 20.8 11 4 4 0 0 1 17.5 19z"/><path d="M12.5 11v3"/><path d="M12.5 16.6h.01"/></svg>'
  };
- const glyph=icons[status]||'○';
-
- button.innerHTML=`<span class="sync-glyph" aria-hidden="true">${glyph}</span>`;
+ button.innerHTML=icons[status]||icons.offline;
  button.dataset.state=status;
  button.title=`Cloud-Status: ${text}`;
  button.setAttribute('aria-label',`Cloud-Status: ${text}`);
@@ -9395,10 +9386,33 @@ function runGlobalSearch(query){
   </button>`).join('');
  box.hidden=false;
 }
+// Die Suche liegt als Ebene ueber der Seite und wird ueber die Lupe, Strg+K
+// oder "/" geoeffnet. Der zuletzt gesuchte Begriff bleibt stehen, bis ein
+// Treffer geoeffnet wird.
+function oeffneSuche(){
+ const ebene=$('#such-ebene');
+ const eingabe=$('#global-search');
+ if(!ebene||!eingabe)return;
+ closeNavContextMenu();
+ ebene.hidden=false;
+ $('#such-btn')?.setAttribute('aria-expanded','true');
+ eingabe.focus();
+ eingabe.select();
+ if(eingabe.value.trim())runGlobalSearch(eingabe.value);
+}
+function sucheOffen(){
+ return Boolean($('#such-ebene')&&!$('#such-ebene').hidden);
+}
 function closeGlobalSearch({clearInput=false}={}){
  const box=$('#global-search-results');
  if(box){box.hidden=true;box.innerHTML=''}
  if(clearInput){const input=$('#global-search');if(input)input.value=''}
+ const ebene=$('#such-ebene');
+ if(ebene&&!ebene.hidden){
+  ebene.hidden=true;
+  $('#such-btn')?.setAttribute('aria-expanded','false');
+  if(document.activeElement?.id==='global-search')document.activeElement.blur();
+ }
 }
 function openSearchHit(kind,id,workId){
  closeGlobalSearch({clearInput:true});
@@ -9665,7 +9679,7 @@ function renderVault(){
  if(lockButton){
   lockButton.classList.toggle('active',activePage==='passwords');
   const icon=$('.vault-lock-icon',lockButton);
-  if(icon)icon.textContent=vaultIsUnlocked()?'🔓':'🔒';
+  if(icon)icon.innerHTML=vaultIsUnlocked()?SYMBOL_SCHLOSS_OFFEN:SYMBOL_SCHLOSS;
  }
  if(!wrap)return;
  if(!vaultIsUnlocked()){
@@ -9897,7 +9911,7 @@ document.addEventListener('click',event=>{
   );
   return;
  }
- if(!event.target.closest?.('.sidebar-search'))closeGlobalSearch();
+ if(sucheOffen()&&!event.target.closest?.('.such-panel,#such-btn'))closeGlobalSearch();
  const checklistItem=event.target.closest?.('#note-editor ul.note-checklist > li');
  if(checklistItem&&event.detail>0){
   const rect=checklistItem.getBoundingClientRect();
@@ -10235,6 +10249,19 @@ document.addEventListener('focusout',event=>{if(event.target.matches('input,text
 
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape')closeNavContextMenu();
+ // Suche: Strg+K (Mac: Cmd+K) ueberall, "/" ausserhalb von Eingabefeldern.
+ if((event.ctrlKey||event.metaKey)&&!event.shiftKey&&!event.altKey&&event.key.toLowerCase()==='k'){
+  event.preventDefault();
+  oeffneSuche();
+  return;
+ }
+ if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!event.altKey
+  &&!event.target.closest?.('input,textarea,select,[contenteditable="true"]')
+  &&!$('.overlay.open')&&!$('#auth-gate:not(.hidden)')){
+  event.preventDefault();
+  oeffneSuche();
+  return;
+ }
  const noteEditor=event.target.closest?.('#note-editor');
  const modifier=event.ctrlKey||event.metaKey;
  const key=event.key.toLowerCase();
@@ -10985,8 +11012,22 @@ bind('#vault-table-wrap','input',event=>{
 bind('#global-search','input',event=>runGlobalSearch(event.target.value));
 bind('#global-search','focus',event=>{if(event.target.value.trim())runGlobalSearch(event.target.value)});
 bind('#global-search','keydown',event=>{
- if(event.key==='Escape'){event.preventDefault();closeGlobalSearch({clearInput:true});event.target.blur()}
+ if(event.key==='Escape'){event.preventDefault();closeGlobalSearch();return}
+ // Pfeiltasten springen in die Trefferliste, Enter oeffnet den ersten Treffer.
+ const treffer=$$('#global-search-results .search-result');
+ if(event.key==='ArrowDown'&&treffer.length){event.preventDefault();treffer[0].focus();return}
+ if(event.key==='Enter'&&treffer.length){event.preventDefault();treffer[0].click()}
 });
+bind('#global-search-results','keydown',event=>{
+ const treffer=$$('#global-search-results .search-result');
+ const index=treffer.indexOf(document.activeElement);
+ if(index<0)return;
+ if(event.key==='ArrowDown'){event.preventDefault();treffer[Math.min(treffer.length-1,index+1)].focus()}
+ if(event.key==='ArrowUp'){event.preventDefault();(index?treffer[index-1]:$('#global-search')).focus()}
+ if(event.key==='Escape'){event.preventDefault();closeGlobalSearch()}
+});
+bind('#such-btn','click',()=>sucheOffen()?closeGlobalSearch():oeffneSuche());
+bind('#such-schliessen-btn','click',()=>closeGlobalSearch());
 bind('#archive-toggle','click',()=>{
  archiveOpen=!archiveOpen;
  renderNotes();
@@ -11276,6 +11317,7 @@ window.__dashboardTest={
  openNote,
  saveCurrentNote,
  htmlZerlegen,
+ oeffneSuche,
  notizBereinigungStand,
  zeichneBackupHinweis,
  neZeilenAusFremdHtml,
