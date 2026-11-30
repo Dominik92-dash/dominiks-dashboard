@@ -260,17 +260,24 @@ body.mobile .brand{
  order:1;
  display:block;
  min-width:0;
- margin-bottom:11px;
- padding:3px 0 2px
+ margin-bottom:6px;
+ padding:2px 0 0
 }
+/* Mobil steht der Titel schlicht in der Seitenschrift, eine Stufe groesser
+   als die Ueberschriften der Notizkarten. Gewaehlte Titelschrift und -groesse
+   gelten nur fuer die Seitenleiste am Computer - so bleibt der blaue
+   Kopfbereich schmal. */
 body.mobile .brand h1{
  min-width:0;
  max-width:100%;
- overflow:visible;
- text-overflow:clip;
- white-space:normal;
- font-size:var(--sidebar-title-size);
- line-height:1
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ font-family:inherit;
+ font-size:18px;
+ font-weight:700;
+ letter-spacing:-.01em;
+ line-height:1.3
 }
 body.mobile .brand p{display:none}
 body.mobile .tools{
@@ -2794,7 +2801,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 46.4 vom 30.11.2026, 21:25';
+const DASHBOARD_RELEASE='Dashboard 46.5 vom 30.11.2026, 21:35';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
