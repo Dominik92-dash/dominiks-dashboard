@@ -2202,6 +2202,25 @@ body.mobile .anhang-zeile .delete-btn{grid-column:3;grid-row:1 / span 2}
 .backup-hinweis button{padding:6px 11px;font-size:13px}
 @media print{.backup-hinweis{display:none!important}}
 
+/* ── Mobil kompakt: Seitenueberschriften und Anmerkungsfelder entfallen ──
+   Der Reiter oben nennt die Seite bereits. Anmerkungen bleiben in der
+   Grossansicht der Aufgabe bearbeitbar. */
+body.mobile .page:not(#page-home) .page-header h2{display:none}
+body.mobile .page:not(#page-home) .page-header>div:first-child:not(:has(button,input,select)){display:none}
+body.mobile .page:not(#page-home) .page-header:not(:has(button,input,select)){display:none}
+body.mobile .work-preview>.work-note,
+body.mobile .delegated-card>.work-note{display:none}
+/* Status und Symbole teilen sich eine Zeile. */
+body.mobile .work-preview,
+body.mobile .delegated-card{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;column-gap:8px}
+body.mobile .work-preview>.work-meta,
+body.mobile .delegated-card>.work-meta,
+body.mobile .delegated-card>.datum-feld{grid-column:1/-1}
+body.mobile .work-preview>.status-select,
+body.mobile .delegated-card>.status-select{grid-column:1;width:100%;min-width:0;align-self:center}
+body.mobile .work-preview>.work-actions,
+body.mobile .delegated-card>.work-actions{grid-column:2;width:auto;height:auto;align-self:center;justify-content:flex-end}
+
 /* ── Mobil: Kopfbereich schiebt sich beim Scrollen bis auf die Reiter weg ── */
 body.mobile .sidebar{top:calc(-1 * var(--kopf-versatz,0px))}
 body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
@@ -2801,7 +2820,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 46.5 vom 30.11.2026, 21:35';
+const DASHBOARD_RELEASE='Dashboard 46.6 vom 30.11.2026, 21:50';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
