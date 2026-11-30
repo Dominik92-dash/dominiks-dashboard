@@ -31,7 +31,7 @@
 .primary,.secondary,.danger{border:0;border-radius:8px;padding:10px 14px;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:#edf0f3}.danger{background:#f7e5e5;color:var(--danger)}.icon{width:34px;height:34px;border:0;border-radius:8px;display:inline-grid;place-items:center;cursor:pointer}.open-btn{background:#edf0f3;font-size:17px}.delete-btn{background:#f7e5e5;color:var(--danger);font-size:20px}.quick-add{width:29px;height:29px;border:0;border-radius:7px;background:rgba(255,255,255,.78);cursor:pointer;font-size:19px;color:#244d70}.actions{display:flex;gap:6px;align-items:center}
 .quick-note{display:grid;gap:8px;margin-bottom:16px;padding:14px;background:var(--quick-note-bg);border:1px solid var(--category-border);border-radius:var(--radius)}.quick-note-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.quick-note label{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--quick-note-title)}.quick-note-icon{flex:0 0 auto;color:#2f7ec1;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1}.quick-note-toolbar{display:flex;flex-wrap:wrap;gap:5px}.quick-note-tool{height:30px;min-width:32px;padding:0 9px;border:1px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;font-size:12px}.quick-note-tool:hover{background:var(--accent-soft)}.quick-note-editor{position:relative;width:100%;font-size:15px;min-height:88px;max-height:280px;padding:10px 11px;overflow:auto;border:1px solid var(--border);border-radius:8px;background:#fff;color:#000;outline:0;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}.quick-note-editor p{margin:0 0 .4em}.quick-note-editor p:last-child{margin-bottom:0}.quick-note-editor ul,.quick-note-editor ol{margin:.2em 0 .4em;padding-left:24px}.quick-note-editor:focus{border-color:#9fb8cf;box-shadow:0 0 0 2px rgba(49,93,138,.08)}.quick-note-editor.quick-note-empty::before{content:attr(data-placeholder);position:absolute;top:10px;left:11px;color:#9099a3;pointer-events:none}.quick-note-tool.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .note-list,.list,.subtask-list{display:grid;gap:11px}.groups{display:grid;gap:var(--category-gap)}.note-card{padding:9px 14px 9px 16px;background:var(--note-bg);border:1px solid var(--category-border);border-radius:var(--radius);box-shadow:var(--shadow)}.note-main{cursor:pointer}.note-card h3{display:flex;align-items:center;height:29px;margin:0;padding:3px 4px;font-size:16px;line-height:1.25;letter-spacing:-.01em;color:var(--note-title);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.small{font-size:12px;color:var(--muted)}
-.filters{position:relative;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:19px}.filter{position:relative}.filter-trigger{min-width:190px;padding:9px 34px 9px 11px;font-size:13px;border:1px solid var(--border);border-radius:8px;background:#fff;box-shadow:var(--shadow);text-align:left;cursor:pointer}.filter-trigger::after{content:'▾';position:absolute;right:12px;color:var(--muted)}.filter-menu{display:none;position:absolute;overscroll-behavior:contain;top:calc(100% + 5px);left:0;z-index:500;width:285px;max-height:320px;overflow:auto;padding:7px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.14)}.filter.open .filter-menu{display:block}.filter-option{display:flex;gap:8px;align-items:center;padding:8px;border-radius:7px;font-size:12px}.filter-option:hover{background:#f1f3f5}.filter-reset{border:0;background:transparent;color:var(--accent);font-size:12px;cursor:pointer}.filter-info{margin-left:auto;color:var(--muted);font-size:12px}
+.filters{position:relative;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:19px}.filter{position:relative}.filter-trigger{min-width:190px;padding:9px 34px 9px 11px;font-size:13px;border:1px solid var(--border);border-radius:8px;background:#fff;box-shadow:var(--shadow);text-align:left;cursor:pointer}.filter-trigger::after{content:'';position:absolute;right:11px;top:50%;width:15px;height:15px;margin-top:-7.5px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}.filter-menu{display:none;position:absolute;overscroll-behavior:contain;top:calc(100% + 5px);left:0;z-index:500;width:285px;max-height:320px;overflow:auto;padding:7px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.14)}.filter.open .filter-menu{display:block}.filter-option{display:flex;gap:8px;align-items:center;padding:8px;border-radius:7px;font-size:12px}.filter-option:hover{background:#f1f3f5}.filter-reset{border:0;background:transparent;color:var(--accent);font-size:12px;cursor:pointer}.filter-info{margin-left:auto;color:var(--muted);font-size:12px}
 .group{padding:14px;border:1px solid var(--category-border);border-radius:var(--radius)}.group.own{background:var(--own)}.group.project{background:var(--project)}.group.delegated-group{background:var(--delegated)}.group-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.group-head h3{margin:0;font-size:17px;color:var(--work-group-title)}.group-meta{display:flex;align-items:center;gap:8px}.count{font-size:12px;color:#365c7b}.empty{padding:21px;border:1px dashed var(--border);border-radius:10px;background:rgba(255,255,255,.7);text-align:center;color:var(--muted)}
 .todo-row{display:grid;grid-template-columns:minmax(126px,.6fr) minmax(280px,1.6fr) 132px 175px auto;gap:10px;align-items:center;padding:11px;background:var(--work-card-bg);border:1px solid var(--border);border-radius:10px}.todo-row.completed{opacity:.62;background:var(--work-card-bg)}.todo-row.completed .title-input-inline,.todo-row.completed .summary-input{text-decoration:line-through}.inline{width:100%;padding:8px 9px;border:1px solid transparent;border-radius:7px;background:transparent}.inline:hover,.inline:focus{border-color:var(--border);background:#fff;outline:0}.title-input-inline{font-weight:700}.summary-input{height:61px;min-height:61px;max-height:61px;resize:none;overflow-y:auto;overflow-x:hidden;font-size:12px;line-height:1.35;white-space:pre-wrap;border-color:var(--border);background:#fff}.mini-select{display:block;width:auto;max-width:165px;height:25px;margin:2px 0 0 5px;padding:1px 22px 1px 4px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--muted);font-size:11px;font-weight:400}.mini-select:hover,.mini-select:focus{border-color:var(--border);background:#fff}.status-select,.person-select{width:100%;padding:8px 9px;border:1px solid var(--border);border-radius:7px;background:#fff;font-weight:400}
 .project-card{
@@ -172,7 +172,7 @@
 .rich-editor .note-checklist li{position:relative;min-height:24px;padding-left:31px;list-style:none}
 .rich-editor .note-checklist li::before{content:'';position:absolute;left:2px;top:.26em;width:16px;height:16px;border:1.5px solid #788693;border-radius:3px;background:#fff;box-sizing:border-box}
 .rich-editor .note-checklist li[data-checked="true"]::before{border-color:var(--accent);background:var(--accent)}
-.rich-editor .note-checklist li[data-checked="true"]::after{content:'✓';position:absolute;left:5px;top:-.04em;color:#fff;font-size:13px;font-weight:700}
+.rich-editor .note-checklist li[data-checked="true"]::after{content:'';position:absolute;left:4px;top:calc(.26em + 2px);width:12px;height:12px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
 .rich-editor .note-checklist li[data-checked="true"]{color:var(--muted);text-decoration:line-through}
 .rich-editor .note-checklist li[data-checked="true"] a{color:inherit}
 .rich-editor table{width:100%;border-collapse:collapse}
@@ -1372,8 +1372,8 @@ body.mobile .option-row.person-option .option-email{grid-column:2}
  font-weight:700
 }
 .settings-accordion>summary::-webkit-details-marker{display:none}
-.settings-accordion>summary::after{content:'▾';color:var(--muted)}
-.settings-accordion[open]>summary::after{content:'▴'}
+.settings-accordion>summary::after{content:'';flex:0 0 auto;width:17px;height:17px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .15s}
+.settings-accordion[open]>summary::after{transform:rotate(180deg)}
 .settings-accordion[open]>summary{border-bottom:1px solid var(--border)}
 .settings-accordion-content{display:grid;gap:12px;padding:13px}
 .settings-subsection{
@@ -1436,8 +1436,8 @@ body.mobile .option-row.person-option .option-email{grid-column:2}
 }
 .work-group-icon{
  display:inline-flex;
- flex:0 0 12px;
- width:12px;
+ flex:0 0 16px;
+ width:16px;
  align-items:center;
  justify-content:center;
  font-family:Arial,Helvetica,sans-serif;
@@ -1723,16 +1723,42 @@ body.mobile .option-row.person-option .option-email{grid-column:2}
 }
 .work-actions .open-btn:hover,
 .work-actions .mail-btn:hover{background:#e7eaed}
-.knopf-symbol{
+/* Einheitliche Symbole (siehe SYMBOLE im Skript). Die Groesse richtet sich
+   nach der Umgebung, Strichstaerke und Form sind ueberall gleich. */
+.sym{
  display:block;
- width:15px;
- height:15px;
+ flex:0 0 auto;
+ width:17px;
+ height:17px;
  fill:none;
  stroke:currentColor;
- stroke-width:1.6;
+ stroke-width:1.9;
  stroke-linecap:round;
  stroke-linejoin:round
 }
+.icon .sym{width:17px;height:17px}
+.close-btn{display:inline-grid;place-items:center;color:var(--text)}
+.close-btn .sym{width:22px;height:22px;stroke-width:1.8}
+.close-btn:hover{background:#edf0f3}
+.quick-add{display:inline-grid;place-items:center}
+.quick-add .sym{width:16px;height:16px;stroke-width:2.1}
+.subtask-add .sym{width:17px;height:17px;stroke-width:2.1}
+.option-delete{display:inline-grid;place-items:center}
+.option-delete .sym{width:14px;height:14px;stroke-width:2.1}
+.completed-toggle .sym,.work-expand-btn .sym,.drehpfeil .sym,#archive-arrow .sym{width:16px;height:16px;stroke-width:2.1}
+.toolbar-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.toolbar-btn .sym{width:18px;height:18px}
+.quick-note-tool{display:inline-flex;align-items:center;justify-content:center}
+.quick-note-tool .sym{width:16px;height:16px}
+.note-back{display:inline-flex;align-items:center;gap:3px;padding-left:7px}
+.note-back .sym{width:16px;height:16px;stroke-width:2.1}
+.drag-handle{display:inline-grid;place-items:center}
+.drag-handle .sym{width:16px;height:16px;stroke-width:2.6}
+.note-pin-mark .sym{width:13px;height:13px;stroke-width:2}
+.quick-note-icon .sym{width:16px;height:16px}
+.home-tile-icon .sym{width:22px;height:22px}
+.work-group-icon .sym{width:16px;height:16px;stroke-width:2.1}
+.vault-secret-cell .icon .sym,.vault-actions .icon .sym{width:16px;height:16px}
 .work-actions .delete-btn{
  border:1px solid #efcaca;
  background:#fff0f0;
@@ -2116,7 +2142,7 @@ body.mobile .subtask-row.work-detail-subtask>*{grid-column:1}
  color:var(--text);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer
 }
 .anhang-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.anhang-name .knopf-symbol{flex:0 0 auto;color:var(--work-group-title)}
+.anhang-name .sym{width:16px;height:16px;color:var(--work-group-title)}
 a.anhang-name:hover span{text-decoration:underline}
 .anhang-info{color:var(--muted);font-size:12px;white-space:nowrap}
 .anhang-zeile .icon{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:7px;text-decoration:none}
@@ -2130,7 +2156,7 @@ a.anhang-name:hover span{text-decoration:underline}
  display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;
  color:var(--muted);font-size:12px;font-weight:600;line-height:1
 }
-.anhang-marke .knopf-symbol{width:13px;height:13px}
+.anhang-marke .sym{width:13px;height:13px;stroke-width:2}
 /* Notiz: schmale Zeile ohne grossen Leerkasten */
 .anhang-bereich.kompakt{margin:0 0 12px}
 .anhang-bereich.kompakt .anhang-kopf{justify-content:flex-start}
@@ -2141,6 +2167,9 @@ a.anhang-name:hover span{text-decoration:underline}
  color:var(--work-group-title);font-size:12px;font-weight:600;cursor:pointer
 }
 .anhang-neu-text:hover{background:#f7fbff}
+/* Textknoepfe mit vorangestelltem Plus */
+.anhang-neu-text,.work-inline-add,.project-inline-add,.add-option{display:inline-flex;align-items:center;gap:5px}
+.anhang-neu-text .sym,.work-inline-add .sym,.project-inline-add .sym,.add-option .sym{width:13px;height:13px;stroke-width:2.4}
 .anhang-bereich.kompakt .anhang-liste{margin-top:8px}
 .anhang-balken{height:6px;margin:8px 0;border-radius:999px;background:#e6edf5;overflow:hidden}
 .anhang-balken span{display:block;height:100%;border-radius:999px;background:var(--work-group-title)}
@@ -2270,12 +2299,12 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
         <header class="page-header"><div><h2>Notizen</h2><p>Gedanken, Informationen und Erinnerungen.</p></div><button type="button" id="new-note-btn" class="primary">Neue Notiz</button></header>
         <section class="quick-note">
           <div class="quick-note-head">
-            <label for="quick-note-editor"><span class="quick-note-icon" aria-hidden="true">⚡︎</span>Schnelle Notizen</label>
+            <label for="quick-note-editor"><span class="quick-note-icon" aria-hidden="true"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>Schnelle Notizen</label>
             <div class="quick-note-toolbar" aria-label="Formatierung für schnelle Notizen">
               <button type="button" class="quick-note-tool" data-quick-command="normal" title="Normal – Formatierung der Zeile entfernen">Normal</button>
               <button type="button" class="quick-note-tool" data-quick-command="bold" title="Fett"><strong>F</strong></button>
-              <button type="button" class="quick-note-tool" data-quick-command="bullet" title="Aufzählung" aria-label="Aufzählung">•<span class="nur-breit"> Liste</span></button>
-              <button type="button" class="quick-note-tool" data-quick-command="ordered" title="Nummerierte Liste" aria-label="Nummerierte Liste">1.<span class="nur-breit"> Liste</span></button>
+              <button type="button" class="quick-note-tool" data-quick-command="bullet" title="Aufzählung" aria-label="Aufzählung"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/></svg></button>
+              <button type="button" class="quick-note-tool" data-quick-command="ordered" title="Nummerierte Liste" aria-label="Nummerierte Liste"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 12h11"/><path d="M10 18h11"/><path d="M10 6h11"/><path d="M4 10h2"/><path d="M4 6h1v4"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg></button>
             </div>
           </div>
           <div id="quick-note-editor" class="quick-note-editor" contenteditable="true"
@@ -2285,7 +2314,7 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
         <section class="notes-archive">
           <button id="archive-toggle" class="archive-toggle" type="button" aria-expanded="false">
             <span>Archiv</span>
-            <span class="archive-toggle-meta"><span id="archive-count">0</span><span id="archive-arrow">▾</span></span>
+            <span class="archive-toggle-meta"><span id="archive-count">0</span><span id="archive-arrow"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></span>
           </button>
           <div id="archive-notes-list" class="archive-notes-list" hidden></div>
         </section>
@@ -2293,7 +2322,7 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
 
       <article id="note-detail-view" class="note-detail" hidden>
         <header class="note-detail-head">
-          <button type="button" id="note-back-btn" class="note-back" aria-label="Zurück zur Übersicht">← Übersicht</button>
+          <button type="button" id="note-back-btn" class="note-back" aria-label="Zurück zur Übersicht"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>Übersicht</button>
           <div class="note-detail-actions">
             <span id="note-save-status" class="note-save-status">Gespeichert</span>
             <button type="button" id="note-print-btn" class="secondary" title="Notiz drucken">Drucken</button>
@@ -2314,7 +2343,7 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
       <button type="button" class="toolbar-btn" data-note-command="bold" aria-label="Fett" title="Fett (Strg+B)"><strong>F</strong></button>
       <button type="button" class="toolbar-btn" data-note-command="italic" aria-label="Kursiv" title="Kursiv (Strg+I)"><em>K</em></button>
       <button type="button" class="toolbar-btn" data-note-command="underline" aria-label="Unterstrichen" title="Unterstrichen (Strg+U)"><u>U</u></button>
-      <button type="button" class="toolbar-btn" data-note-command="strikeThrough" aria-label="Durchgestrichen" title="Durchgestrichen"><s>D</s></button>
+      <button type="button" class="toolbar-btn" data-note-command="strikeThrough" aria-label="Durchgestrichen" title="Durchgestrichen"><s>S</s></button>
     </div>
     <div class="toolbar-group">
       <select id="note-font-size" class="toolbar-select compact" aria-label="Schriftgröße" title="Schriftgröße">
@@ -2339,18 +2368,18 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
     </div>
     <div id="note-color-buttons" class="toolbar-group" aria-label="Schriftfarbe"></div>
     <div class="toolbar-group">
-      <button type="button" class="toolbar-btn" data-note-command="insertUnorderedList" aria-label="Aufzählung" title="Aufzählung">•<span class="nur-breit"> Liste</span></button>
-      <button type="button" class="toolbar-btn" data-note-command="insertOrderedList" aria-label="Nummerierte Liste" title="Nummerierte Liste">1.<span class="nur-breit"> Liste</span></button>
-      <button type="button" id="note-checklist-btn" class="toolbar-btn" aria-label="Checkliste" title="Checkliste">☐<span class="nur-breit"> Liste</span></button>
-      <button type="button" class="toolbar-btn" data-note-command="outdent" aria-label="Einzug verkleinern" title="Einzug verkleinern">←</button>
-      <button type="button" class="toolbar-btn" data-note-command="indent" aria-label="Einzug vergrößern" title="Einzug vergrößern">→</button>
+      <button type="button" class="toolbar-btn" data-note-command="insertUnorderedList" aria-label="Aufzählung" title="Aufzählung"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/></svg></button>
+      <button type="button" class="toolbar-btn" data-note-command="insertOrderedList" aria-label="Nummerierte Liste" title="Nummerierte Liste"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 12h11"/><path d="M10 18h11"/><path d="M10 6h11"/><path d="M4 10h2"/><path d="M4 6h1v4"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg></button>
+      <button type="button" id="note-checklist-btn" class="toolbar-btn" aria-label="Checkliste" title="Checkliste"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></button>
+      <button type="button" class="toolbar-btn" data-note-command="outdent" aria-label="Einzug verkleinern" title="Einzug verkleinern"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 5H11"/><path d="M21 12H11"/><path d="M21 19H11"/><path d="m7 8-4 4 4 4"/></svg></button>
+      <button type="button" class="toolbar-btn" data-note-command="indent" aria-label="Einzug vergrößern" title="Einzug vergrößern"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 5H11"/><path d="M21 12H11"/><path d="M21 19H11"/><path d="m3 8 4 4-4 4"/></svg></button>
     </div>
     <div class="toolbar-group">
-      <button type="button" id="note-clear-format-btn" class="toolbar-btn" aria-label="Formatierung entfernen" title="Formatierung entfernen">Format löschen</button>
+      <button type="button" id="note-clear-format-btn" class="toolbar-btn" aria-label="Formatierung entfernen" title="Formatierung entfernen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7V4h16v3"/><path d="M5 20h6"/><path d="M13 4 8 20"/><path d="m15 15 5 5"/><path d="m20 15-5 5"/></svg></button>
     </div>
     <div class="toolbar-group toolbar-history">
-      <button type="button" id="note-undo-btn" class="toolbar-btn" aria-label="Rückgängig" title="Rückgängig (Strg+Z)">↶</button>
-      <button type="button" id="note-redo-btn" class="toolbar-btn" aria-label="Wiederholen" title="Wiederholen (Strg+Y)">↷</button>
+      <button type="button" id="note-undo-btn" class="toolbar-btn" aria-label="Rückgängig" title="Rückgängig (Strg+Z)"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button type="button" id="note-redo-btn" class="toolbar-btn" aria-label="Wiederholen" title="Wiederholen (Strg+Y)"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
     </div>
   </div>
         <div id="note-editor" class="rich-editor" contenteditable="true" role="textbox"
@@ -2410,7 +2439,7 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
 <input id="anhang-datei" class="file-input" type="file" multiple tabindex="-1" aria-hidden="true">
 
 <section id="passwort-overlay" class="overlay"><div class="shell vault-shell">
-  <header class="editor-head"><h2 class="title-large">Passwort festlegen</h2><button type="button" class="close-btn" data-close-overlay="passwort">×</button></header>
+  <header class="editor-head"><h2 class="title-large">Passwort festlegen</h2><button type="button" class="close-btn" data-close-overlay="passwort" aria-label="Schließen" title="Schließen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>
   <div class="detail-body">
     <p id="passwort-hinweis" class="vault-hint"></p>
     <div class="field"><label for="passwort-neu">Neues Passwort</label>
@@ -2428,7 +2457,7 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
 <section id="mail-overlay" class="overlay"><div class="shell">
   <header class="editor-head">
    <h2 class="title-large">Als Mail vorbereiten</h2>
-   <button type="button" class="close-btn" data-close-overlay="mail">×</button>
+   <button type="button" class="close-btn" data-close-overlay="mail" aria-label="Schließen" title="Schließen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
   </header>
   <div class="detail-body"><div class="detail-grid">
    <div class="field full"><label for="mail-recipient">An</label>
@@ -2455,7 +2484,7 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
 </div></section>
 
 <section id="vault-overlay" class="overlay"><div class="shell vault-shell">
-  <header class="editor-head"><h2 id="vault-dialog-title" class="title-large">Passwörter</h2><button type="button" class="close-btn" data-close-overlay="vault">×</button></header>
+  <header class="editor-head"><h2 id="vault-dialog-title" class="title-large">Passwörter</h2><button type="button" class="close-btn" data-close-overlay="vault" aria-label="Schließen" title="Schließen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>
   <div class="detail-body">
     <p id="vault-dialog-hint" class="vault-hint"></p>
     <div class="field"><label for="vault-password-input">Master-Passwort</label>
@@ -2471,7 +2500,7 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
 </div></section>
 
 <section id="todo-overlay" class="overlay"><div class="shell">
-  <header class="editor-head"><input id="todo-title" class="title-large" placeholder="Bezeichnung"><button type="button" class="close-btn" data-close-overlay="todo">×</button></header>
+  <header class="editor-head"><input id="todo-title" class="title-large" placeholder="Bezeichnung"><button type="button" class="close-btn" data-close-overlay="todo" aria-label="Schließen" title="Schließen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>
   <div class="detail-body"><div class="detail-grid">
     <div class="field full"><label>Anmerkungen für die Übersicht</label><textarea id="todo-summary"></textarea></div>
     <div class="field"><label>Aufgabenbereich</label><select id="todo-area"></select></div>
@@ -2487,7 +2516,7 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
 </div></section>
 
 <section id="work-overlay" class="overlay"><div class="shell">
-  <header class="editor-head"><input id="work-title" class="title-large" placeholder="Bezeichnung"><button type="button" class="close-btn" data-close-overlay="work">×</button></header>
+  <header class="editor-head"><input id="work-title" class="title-large" placeholder="Bezeichnung"><button type="button" class="close-btn" data-close-overlay="work" aria-label="Schließen" title="Schließen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>
   <div class="detail-body">
     <div class="detail-grid">
       <div class="field full"><label>Anmerkungen</label><textarea id="work-summary"></textarea></div>
@@ -2498,13 +2527,13 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
       <div class="field"><label for="work-deadline">Deadline</label><div class="datum-feld"><input id="work-deadline" class="datum-eingabe" type="date" min="2000-01-01" max="2100-12-31"></div></div>
     </div>
     <section id="work-anhaenge" class="anhang-bereich" data-anhang-art="work"></section>
-    <section><div class="subtask-head"><h3>Unteraufgaben</h3><button type="button" id="add-work-subtask-btn" class="subtask-add" title="Unteraufgabe hinzufügen" aria-label="Unteraufgabe hinzufügen">+</button></div><div id="work-subtask-list" class="subtask-list"></div></section>
+    <section><div class="subtask-head"><h3>Unteraufgaben</h3><button type="button" id="add-work-subtask-btn" class="subtask-add" title="Unteraufgabe hinzufügen" aria-label="Unteraufgabe hinzufügen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></div><div id="work-subtask-list" class="subtask-list"></div></section>
   </div>
   <footer class="editor-foot"><span>Automatische Speicherung</span><button type="button" id="delete-work-detail" class="danger">Aufgabe oder Projekt löschen</button></footer>
 </div></section>
 
 <section id="project-overlay" class="overlay"><div class="shell">
-  <header class="editor-head"><input id="project-title" class="title-large" placeholder="Bezeichnung"><button type="button" class="close-btn" data-close-overlay="project">×</button></header>
+  <header class="editor-head"><input id="project-title" class="title-large" placeholder="Bezeichnung"><button type="button" class="close-btn" data-close-overlay="project" aria-label="Schließen" title="Schließen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>
   <div class="detail-body">
     <div class="detail-grid">
       <div class="field full"><label>Anmerkungen</label><textarea id="project-summary"></textarea></div>
@@ -2512,7 +2541,7 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
       <div class="field"><label>Priorität</label><select id="project-priority"></select></div>
       <div class="field"><label for="project-deadline">Deadline</label><div class="datum-feld"><input id="project-deadline" class="datum-eingabe" type="date" min="2000-01-01" max="2100-12-31"></div></div>
     </div>
-    <section><div class="subtask-head"><h3>Unteraufgaben</h3><button type="button" id="add-subtask-btn" class="subtask-add" title="Unteraufgabe hinzufügen" aria-label="Unteraufgabe hinzufügen">+</button></div><div id="subtask-list" class="subtask-list"></div></section>
+    <section><div class="subtask-head"><h3>Unteraufgaben</h3><button type="button" id="add-subtask-btn" class="subtask-add" title="Unteraufgabe hinzufügen" aria-label="Unteraufgabe hinzufügen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></div><div id="subtask-list" class="subtask-list"></div></section>
   </div>
   <footer class="editor-foot"><span>Automatische Speicherung</span><button type="button" id="delete-project-detail" class="danger">Projekt löschen</button></footer>
 </div></section>
@@ -2523,7 +2552,7 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
       <h2>Einstellungen</h2>
       <p style="margin:6px 0 0;color:var(--muted)">Darstellung, Auswahllisten und Datensicherung verwalten.</p>
     </div>
-    <button type="button" class="close-btn" data-close-overlay="settings">×</button>
+    <button type="button" class="close-btn" data-close-overlay="settings" aria-label="Schließen" title="Schließen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
   </header>
 
   <div class="settings-body">
@@ -2761,17 +2790,54 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 46.1 vom 30.11.2026, 21:30';
+const DASHBOARD_RELEASE='Dashboard 46.2 vom 30.11.2026, 22:15';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
 // dem iPhone ist der Pfeil lang und duenn).
-const SYMBOL_OEFFNEN='<svg class="knopf-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg>';
-const SYMBOL_ANHANG='<svg class="knopf-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.6 7.4 7.5 12.5a2.9 2.9 0 0 1-4.1-4.1l5.3-5.3a1.9 1.9 0 0 1 2.7 2.7L6.2 11a.95.95 0 0 1-1.35-1.35l4.6-4.6"/></svg>';
-const SYMBOL_LADEN='<svg class="knopf-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v7.5M4.8 7 8 10.2 11.2 7M3 13h10"/></svg>';
+// Alle Symbole der Oberflaeche: schlanke Linien im selben Raster, Farbe
+// aus der Umgebung. So sieht jedes Symbol auf jedem Geraet gleich aus -
+// Schriftzeichen und Emojis zeichnet dagegen jedes System anders.
+const SYMBOLE={
+ x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+ plus:'<path d="M12 5v14"/><path d="M5 12h14"/>',
+ chevron:'<path d="m6 9 6 6 6-6"/>',
+ chevron_links:'<path d="m15 18-6-6 6-6"/>',
+ oeffnen:'<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
+ pin:'<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
+ archiv:'<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+ wiederherstellen:'<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h2"/><path d="M20 8v11a2 2 0 0 1-2 2h-2"/><path d="m9 15 3-3 3 3"/><path d="M12 12v9"/>',
+ kopieren:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+ auge:'<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>',
+ auge_zu:'<path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M14.08 14.12a3 3 0 1 1-4.2-4.2"/><path d="m2 2 20 20"/>',
+ haken:'<path d="M20 6 9 17l-5-5"/>',
+ griff:'<circle cx="9" cy="6" r=".8"/><circle cx="9" cy="12" r=".8"/><circle cx="9" cy="18" r=".8"/><circle cx="15" cy="6" r=".8"/><circle cx="15" cy="12" r=".8"/><circle cx="15" cy="18" r=".8"/>',
+ blitz:'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+ wiederkehrend:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+ flagge:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+ person:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+ notiz:'<path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/>',
+ zurueck:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+ vor:'<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
+ einzug:'<path d="M21 5H11"/><path d="M21 12H11"/><path d="M21 19H11"/><path d="m3 8 4 4-4 4"/>',
+ ausruecken:'<path d="M21 5H11"/><path d="M21 12H11"/><path d="M21 19H11"/><path d="m7 8-4 4 4 4"/>',
+ liste:'<path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/>',
+ nummern:'<path d="M10 12h11"/><path d="M10 18h11"/><path d="M10 6h11"/><path d="M4 10h2"/><path d="M4 6h1v4"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>',
+ checkliste:'<rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+ format_weg:'<path d="M4 7V4h16v3"/><path d="M5 20h6"/><path d="M13 4 8 20"/><path d="m15 15 5 5"/><path d="m20 15-5 5"/>',
+ mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+ anhang:'<path d="m16 6-8.41 8.59a2 2 0 0 0 2.83 2.83l8.41-8.59a4 4 0 1 0-5.66-5.66l-8.38 8.55a6 6 0 1 0 8.49 8.49l8.38-8.55"/>',
+ laden:'<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>'
+};
+function symbol(name,klasse=''){
+ return`<svg class="sym${klasse?` ${klasse}`:''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${SYMBOLE[name]||''}</svg>`;
+}
+const SYMBOL_OEFFNEN=symbol('oeffnen');
+const SYMBOL_ANHANG=symbol('anhang');
+const SYMBOL_LADEN=symbol('laden');
 const SYMBOL_SCHLOSS='<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="11" width="15" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
 const SYMBOL_SCHLOSS_OFFEN='<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="11" width="15" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.8-1.2"/></svg>';
-const SYMBOL_MAIL='<svg class="knopf-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="11" height="8" rx="1.3"/><path d="m3.2 4.9 4.8 3.6 4.8-3.6"/></svg>';
+const SYMBOL_MAIL=symbol('mail');
 const DEFAULT_PAGE_LABELS={home:'Start',notes:'Notizen',tasks:'Aufgaben & Projekte',projects:'Projekte',own:'Eigene Aufgaben',delegated:'Vergebene Aufgaben'};
 const DELETABLE_LEGACY_PAGES=new Set(['own','projects']);
 // Die Bibliothek ist in dieser Datei eingebettet (siehe oben). Die Adressen
@@ -4823,18 +4889,18 @@ function renderHome(){
  const notizen=state.notes.filter(n=>!n.archived).length;
 
  const kacheln=[
-  {seite:'tasks',symbol:'⚡',klasse:'quick',titel:'Schnelle Todos',zahl:offeneTodos,
+  {seite:'tasks',symbol:'blitz',klasse:'quick',titel:'Schnelle Todos',zahl:offeneTodos,
    zusatz:'offen'},
-  {seite:'tasks',symbol:'⚑',klasse:'work',titel:pageLabel('tasks'),zahl:gesamtWork,
+  {seite:'tasks',symbol:'flagge',klasse:'work',titel:pageLabel('tasks'),zahl:gesamtWork,
    zusatz:`davon ${offeneWork} offen`},
-  {seite:'delegated',symbol:'👤',klasse:'delegated',titel:pageLabel('delegated'),zahl:offeneVergeben,
+  {seite:'delegated',symbol:'person',klasse:'delegated',titel:pageLabel('delegated'),zahl:offeneVergeben,
    zusatz:`aktiv · ${personenMitAufgaben} ${personenMitAufgaben===1?'Person':'Personen'}`},
-  {seite:'notes',symbol:'✎',klasse:'notes',titel:pageLabel('notes'),zahl:notizen,
+  {seite:'notes',symbol:'notiz',klasse:'notes',titel:pageLabel('notes'),zahl:notizen,
    zusatz:'aktiv'}
  ].filter(k=>!state.config.deletedPages.includes(k.seite));
 
  ziel.innerHTML=kacheln.map(k=>`<button type="button" class="home-tile" data-home-page="${esc(k.seite)}">
-  <span class="home-tile-icon ${k.klasse}" aria-hidden="true">${k.symbol}</span>
+  <span class="home-tile-icon ${k.klasse}" aria-hidden="true">${symbol(k.symbol)}</span>
   <span class="home-tile-zahl">${k.zahl}</span>
   <span class="home-tile-titel">${esc(k.titel)}</span>
   <span class="home-tile-zusatz">${esc(k.zusatz)}</span>
@@ -4863,20 +4929,20 @@ function renderNoteCard(note,{archived=false}={}){
      <span class="small note-meta-sep" aria-hidden="true">·</span>
      <span class="small note-meta-date">${formatiereZeitpunkt(note.updatedAt)}</span>
      ${anhangMarkeHtml(note.id)}
-     ${note.pinned&&!archived?'<span class="note-pin-mark" title="Angeheftet" aria-label="Angeheftet">📌</span>':''}
+     ${note.pinned&&!archived?`<span class="note-pin-mark" title="Angeheftet" aria-label="Angeheftet">${symbol('pin')}</span>`:''}
     </div>
    </div>
    <div class="actions">
     ${archived?'':`<button type="button" class="icon pin-btn${note.pinned?' is-pinned':''}"
       data-action="toggle-note-pin"
       title="${note.pinned?'Lösen':'Oben anheften'}"
-      aria-label="${note.pinned?'Lösen':'Oben anheften'}">📌</button>`}
-    <button type="button" class="icon open-btn" data-action="open-note" title="Öffnen">⛶</button>
+      aria-label="${note.pinned?'Lösen':'Oben anheften'}">${symbol('pin')}</button>`}
+    <button type="button" class="icon open-btn" data-action="open-note" title="Öffnen" aria-label="Öffnen">${SYMBOL_OEFFNEN}</button>
     ${archived
-      ?'<button type="button" class="icon restore-btn" data-action="restore-note" title="Aus Archiv wiederherstellen">↥</button>'
-      :'<button type="button" class="icon archive-btn" data-action="archive-note" title="Archivieren">▣</button>'
+      ?`<button type="button" class="icon restore-btn" data-action="restore-note" title="Aus Archiv wiederherstellen" aria-label="Aus Archiv wiederherstellen">${symbol('wiederherstellen')}</button>`
+      :`<button type="button" class="icon archive-btn" data-action="archive-note" title="Archivieren" aria-label="Archivieren">${symbol('archiv')}</button>`
     }
-    <button type="button" class="icon delete-btn" data-action="delete-note" title="Löschen">×</button>
+    <button type="button" class="icon delete-btn" data-action="delete-note" title="Löschen" aria-label="Löschen">${symbol('x')}</button>
    </div>
   </div>
  </article>`;
@@ -4903,7 +4969,6 @@ function renderNotes(){
   :'<div class="empty">Noch keine Notizen.</div>';
 
  $('#archive-count').textContent=String(archivedNotes.length);
- $('#archive-arrow').textContent='▾';
  $('#archive-arrow').classList.toggle('is-open',archiveOpen);
  $('#archive-toggle').setAttribute('aria-expanded',String(archiveOpen));
 
@@ -5002,8 +5067,8 @@ function renderTodoRow(todo,type,{draggable=false}={}){
   <select class="status-select" data-todo-field="statusId"
           style="${statusStyle(type,todo.statusId)}">${selectOptions(type,'statuses',todo.statusId)}</select>
   <div class="actions">
-   <button type="button" class="icon open-btn" data-action="open-todo" title="Aufgabe öffnen">⛶</button>
-   <button type="button" class="icon delete-btn" data-action="delete-todo" title="Aufgabe löschen">×</button>
+   <button type="button" class="icon open-btn" data-action="open-todo" title="Aufgabe öffnen" aria-label="Aufgabe öffnen">${SYMBOL_OEFFNEN}</button>
+   <button type="button" class="icon delete-btn" data-action="delete-todo" title="Aufgabe löschen" aria-label="Aufgabe löschen">${symbol('x')}</button>
   </div>
  </div>`;
 }
@@ -5042,9 +5107,9 @@ function workGroupHeading(label,{id='',kind=''}={}){
   else if(normalizedId.includes('medium')||normalized.includes('mittel'))visual='medium';
   else if(normalizedId.includes('low')||normalized.includes('gering')||normalized.includes('niedrig'))visual='low';
  }
- const symbols={quick:'⚡︎',recurring:'↻',high:'⚑',medium:'⚑',low:'⚑',completed:'✓'};
+ const symbols={quick:'blitz',recurring:'wiederkehrend',high:'flagge',medium:'flagge',low:'flagge',completed:'haken'};
  const icon=symbols[visual]
-  ?`<span class="work-group-icon ${visual}" aria-hidden="true">${symbols[visual]}</span>`
+  ?`<span class="work-group-icon ${visual}" aria-hidden="true">${symbol(symbols[visual])}</span>`
   :'';
  return`<h3>${icon}<span>${esc(label)}</span></h3>`;
 }
@@ -5052,7 +5117,7 @@ function renderQuickTodoRow(todo,{completed=false}={}){
  return`<div class="quick-todo-row ${completed?'completed':''}" data-quick-todo-id="${esc(todo.id)}">
   <input class="quick-todo-check" type="checkbox" data-quick-todo-toggle ${completed?'checked':''} aria-label="${completed?'Wiederherstellen':'Erledigen'}">
   <input class="quick-todo-title" data-quick-todo-field="title" value="${esc(todo.title)}" placeholder="Schnelles Todo">
-  <button type="button" class="icon delete-btn" data-action="delete-quick-todo" title="Schnelles Todo löschen">×</button>
+  <button type="button" class="icon delete-btn" data-action="delete-quick-todo" title="Schnelles Todo löschen" aria-label="Schnelles Todo löschen">${symbol('x')}</button>
  </div>`;
 }
 function renderQuickTodoGroup(){
@@ -5064,14 +5129,14 @@ function renderQuickTodoGroup(){
   <div class="group-head">
    ${workGroupHeading('Schnelle Todos',{kind:'quick'})}
    <div class="group-meta"><span class="count">${active.length}</span>
-    <button type="button" class="completed-toggle${open?' is-open':''}" data-action="toggle-category" data-category-key="${esc(categoryKey)}" aria-expanded="${open}">▾</button>
-    <button type="button" class="quick-add" data-action="add-quick-todo">+</button></div>
+    <button type="button" class="completed-toggle${open?' is-open':''}" data-action="toggle-category" data-category-key="${esc(categoryKey)}" aria-expanded="${open}">${symbol('chevron')}</button>
+    <button type="button" class="quick-add" data-action="add-quick-todo" title="Neues schnelles Todo" aria-label="Neues schnelles Todo">${symbol('plus')}</button></div>
   </div>
   <div class="quick-todo-list" ${open?'':'hidden'}>${active.length?active.map(item=>renderQuickTodoRow(item)).join(''):'<div class="empty">Keine schnellen Todos.</div>'}</div>
   ${completed.length?`<div class="quick-todo-archive">
    <div class="quick-todo-archive-head">
     <button type="button" class="quick-todo-archive-toggle" data-action="toggle-quick-todo-archive" aria-expanded="${quickTodoArchiveOpen}">
-     <span class="drehpfeil${quickTodoArchiveOpen?' is-open':''}">▾</span><span>Erledigte schnelle Todos (${completed.length})</span>
+     <span class="drehpfeil${quickTodoArchiveOpen?' is-open':''}">${symbol('chevron')}</span><span>Erledigte schnelle Todos (${completed.length})</span>
     </button>
     <button type="button" class="quick-todo-clear-all" data-action="clear-quick-todo-archive">Alle löschen</button>
    </div>
@@ -5121,7 +5186,7 @@ function renderWorkSubtask(task,{detail=false,workId=''}={}){
   <select data-work-subtask-field="personId">${selectOptions('subtasks','people',task.personId,{custom:true})}</select>
   ${datumsfeldHtml(task.deadline,'data-work-subtask-field="deadline"')}
   <select class="status-select" data-work-subtask-field="statusId" style="${statusStyle('subtasks',task.statusId)}">${selectOptions('subtasks','statuses',task.statusId)}</select>
-  <button type="button" class="icon delete-btn" data-action="delete-work-subtask" title="Unteraufgabe löschen">×</button>
+  <button type="button" class="icon delete-btn" data-action="delete-work-subtask" title="Unteraufgabe löschen" aria-label="Unteraufgabe löschen">${symbol('x')}</button>
  </div>`;
 }
 function renderWorkItemRow(item){
@@ -5138,16 +5203,16 @@ function renderWorkItemRow(item){
     <button type="button" class="icon open-btn" data-action="open-work"
             title="Großansicht öffnen" aria-label="Großansicht öffnen">${SYMBOL_OEFFNEN}</button>
     <button type="button" class="icon delete-btn" data-action="delete-work"
-            title="Löschen" aria-label="Löschen">×</button>
+            title="Löschen" aria-label="Löschen">${symbol('x')}</button>
     <button type="button" class="icon work-expand-btn${expanded?' is-open':''}"
             data-action="toggle-work-expand"
             title="${expanded?'Zuklappen':'Unteraufgaben aufklappen'}"
-            aria-label="${expanded?'Zuklappen':'Unteraufgaben aufklappen'}">▾</button>
+            aria-label="${expanded?'Zuklappen':'Unteraufgaben aufklappen'}">${symbol('chevron')}</button>
    </div>
   </div>
   <div class="work-expanded">
    ${(item.subtasks||[]).length?item.subtasks.map(task=>renderWorkSubtask(task,{workId:item.id})).join(''):'<div class="empty">Noch keine Unteraufgaben.</div>'}
-   <button type="button" class="work-inline-add" data-action="add-inline-work-subtask">+ Unteraufgabe hinzufügen</button>
+   <button type="button" class="work-inline-add" data-action="add-inline-work-subtask">${symbol('plus')}Unteraufgabe hinzufügen</button>
   </div>
  </article>`;
 }
@@ -5192,7 +5257,7 @@ function renderTasks(){
   const categoryKey=`tasks:${group.id}`;
   const open=completed?isCompletedOpen('tasks'):!isCategoryCollapsed(categoryKey);
   return`<section class="group work-group ${completed?'completed-group':''}" data-work-drop="${esc(group.id)}">
-   <div class="group-head">${workGroupHeading(group.label,{id:group.id})}<div class="group-meta"><span class="count">${items.length}</span>${completed?`<button type="button" class="completed-toggle${open?' is-open':''}" data-action="toggle-completed" data-completed-section="tasks" aria-expanded="${open}">▾</button>`:`<button type="button" class="completed-toggle${open?' is-open':''}" data-action="toggle-category" data-category-key="${esc(categoryKey)}" aria-expanded="${open}">▾</button><button type="button" class="quick-add" data-action="quick-work" data-priority-id="${esc(group.id)}">+</button>`}</div></div>
+   <div class="group-head">${workGroupHeading(group.label,{id:group.id})}<div class="group-meta"><span class="count">${items.length}</span>${completed?`<button type="button" class="completed-toggle${open?' is-open':''}" data-action="toggle-completed" data-completed-section="tasks" aria-expanded="${open}">${symbol('chevron')}</button>`:`<button type="button" class="completed-toggle${open?' is-open':''}" data-action="toggle-category" data-category-key="${esc(categoryKey)}" aria-expanded="${open}">${symbol('chevron')}</button><button type="button" class="quick-add" data-action="quick-work" data-priority-id="${esc(group.id)}" title="Neu in dieser Kategorie" aria-label="Neu in dieser Kategorie">${symbol('plus')}</button>`}</div></div>
    <div class="list completed-list" ${open?'':'hidden'}>${items.length?items.map(renderWorkItemRow).join(''):'<div class="empty">Keine Aufgaben oder Projekte.</div>'}</div>
   </section>`;
  }).join('');
@@ -5337,9 +5402,9 @@ function renderOwn(){
      <span class="count">${items.length}</span>
      ${completed
       ?`<button type="button" class="completed-toggle${open?' is-open':''}" data-action="toggle-completed"
-          data-completed-section="own" aria-expanded="${open}">▾</button>`
+          data-completed-section="own" aria-expanded="${open}">${symbol('chevron')}</button>`
       :`<button type="button" class="quick-add" data-action="quick-own"
-          data-priority-id="${esc(group.id)}">+</button>`
+          data-priority-id="${esc(group.id)}" title="Neu in dieser Kategorie" aria-label="Neu in dieser Kategorie">${symbol('plus')}</button>`
      }
     </div>
    </div>
@@ -5462,7 +5527,7 @@ function renderDelegatedEntryRow(entry){
     <button type="button" class="icon open-btn" data-action="open-work-from-delegated"
             title="Großansicht öffnen" aria-label="Großansicht öffnen">${SYMBOL_OEFFNEN}</button>
     <button type="button" class="icon delete-btn" data-action="delete-delegated-subtask"
-            title="Löschen" aria-label="Löschen">×</button>
+            title="Löschen" aria-label="Löschen">${symbol('x')}</button>
    </div>
   </div>`;
  }
@@ -5487,7 +5552,7 @@ function renderDelegatedEntryRow(entry){
    <button type="button" class="icon open-btn" data-action="open-todo"
            title="Großansicht öffnen" aria-label="Großansicht öffnen">${SYMBOL_OEFFNEN}</button>
    <button type="button" class="icon delete-btn" data-action="delete-todo"
-           title="Löschen" aria-label="Löschen">×</button>
+           title="Löschen" aria-label="Löschen">${symbol('x')}</button>
   </div>
  </div>`;
 }
@@ -5495,7 +5560,7 @@ function renderDelegatedEntryRow(entry){
 // Personen-Block-Kopf mit Person-Symbol
 function delegatedPersonHeading(personId){
  const label=optionLabel('delegated','people',personId)||personId||'Unbekannt';
- return`<h3><span class="work-group-icon delegated-person" aria-hidden="true">👤</span><span>${esc(label)}</span></h3>`;
+ return`<h3><span class="work-group-icon delegated-person" aria-hidden="true">${symbol('person')}</span><span>${esc(label)}</span></h3>`;
 }
 
 // Passt ein Eintrag zu den gesetzten Filtern? Unteraufgaben haben keinen
@@ -5535,8 +5600,8 @@ function renderDelegated(){
      ${delegatedPersonHeading(personId)}
      <div class="group-meta">
       <span class="count">${items.length}</span>
-      <button type="button" class="completed-toggle${open?' is-open':''}" data-action="toggle-category" data-category-key="${esc(categoryKey)}" aria-expanded="${open}">▾</button>
-      <button type="button" class="quick-add" data-action="quick-delegated" data-person-id="${esc(personId)}" title="Neue Aufgabe für diese Person">+</button>
+      <button type="button" class="completed-toggle${open?' is-open':''}" data-action="toggle-category" data-category-key="${esc(categoryKey)}" aria-expanded="${open}">${symbol('chevron')}</button>
+      <button type="button" class="quick-add" data-action="quick-delegated" data-person-id="${esc(personId)}" title="Neue Aufgabe für diese Person" aria-label="Neue Aufgabe für diese Person">${symbol('plus')}</button>
      </div>
     </div>
     <div class="list" ${open?'':'hidden'}>
@@ -5551,7 +5616,7 @@ function renderDelegated(){
      <div class="group-meta">
       <span class="count">${erledigte.length}</span>
       <button type="button" class="completed-toggle${completedOpen?' is-open':''}" data-action="toggle-completed"
-              data-completed-section="delegated" aria-expanded="${completedOpen}">▾</button>
+              data-completed-section="delegated" aria-expanded="${completedOpen}">${symbol('chevron')}</button>
      </div>
     </div>
     <div class="list completed-list" ${completedOpen?'':'hidden'}>
@@ -5594,7 +5659,7 @@ function renderProjectSubtask(task,{detail=false}={}){
   ${datumsfeldHtml(task.deadline,'data-subtask-field="deadline"')}
   <select class="status-select" data-subtask-field="statusId"
           style="${statusStyle('subtasks',task.statusId)}">${selectOptions('subtasks','statuses',task.statusId)}</select>
-  <button type="button" class="icon delete-btn" data-action="delete-subtask" title="Unteraufgabe löschen">×</button>
+  <button type="button" class="icon delete-btn" data-action="delete-subtask" title="Unteraufgabe löschen" aria-label="Unteraufgabe löschen">${symbol('x')}</button>
  </div>`;
 }
 function renderProjectRow(project){
@@ -5613,8 +5678,8 @@ function renderProjectRow(project){
              placeholder="Anmerkungen">${esc(project.summary)}</textarea>
 
    <div class="project-actions">
-    <button type="button" class="icon open-btn" data-action="open-project" title="Projekt öffnen">⛶</button>
-    <button type="button" class="icon delete-btn" data-action="delete-project" title="Projekt löschen">×</button>
+    <button type="button" class="icon open-btn" data-action="open-project" title="Projekt öffnen" aria-label="Projekt öffnen">${SYMBOL_OEFFNEN}</button>
+    <button type="button" class="icon delete-btn" data-action="delete-project" title="Projekt löschen" aria-label="Projekt löschen">${symbol('x')}</button>
     <button type="button" class="project-expand-btn" data-action="toggle-project-expand">
      ${expanded?'Zuklappen':'Aufklappen'}
     </button>
@@ -5626,9 +5691,7 @@ function renderProjectRow(project){
     ?project.subtasks.map(task=>renderProjectSubtask(task)).join('')
     :'<div class="empty">Noch keine Unteraufgaben.</div>'
    }
-   <button type="button" class="project-inline-add" data-action="add-inline-subtask">
-    + Unteraufgabe hinzufügen
-   </button>
+   <button type="button" class="project-inline-add" data-action="add-inline-subtask">${symbol('plus')}Unteraufgabe hinzufügen</button>
   </div>
  </article>`;
 }
@@ -5664,9 +5727,9 @@ function renderProjects(){
      <span class="count">${items.length}</span>
      ${completed
       ?`<button type="button" class="completed-toggle${open?' is-open':''}" data-action="toggle-completed"
-          data-completed-section="projects" aria-expanded="${open}">▾</button>`
+          data-completed-section="projects" aria-expanded="${open}">${symbol('chevron')}</button>`
       :`<button type="button" class="quick-add" data-action="quick-project"
-          data-priority-id="${esc(group.id)}">+</button>`
+          data-priority-id="${esc(group.id)}" title="Neu in dieser Kategorie" aria-label="Neu in dieser Kategorie">${symbol('plus')}</button>`
      }
     </div>
    </div>
@@ -5706,7 +5769,7 @@ function renderSettings(){
      ${options('shared',group).map(item=>renderOptionRow('shared',group,item,{locked})).join('')}
     </div>
     ${locked?'':`<button type="button" class="add-option" data-action="add-option"
-      data-option-section="shared" data-option-group="${group}">+ Auswahl hinzufügen</button>`}
+      data-option-section="shared" data-option-group="${group}">${symbol('plus')}Auswahl hinzufügen</button>`}
    </section>`).join('')}
    <section class="settings-group">
     <h4>Blöcke im Reiter „${esc(state.config.navLabels.tasks||'Aufgaben')}"</h4>
@@ -5764,7 +5827,7 @@ function renderOptionRow(section,group,item,{locked=false}={}){
  return`<div class="option-row ${group==='statuses'?'status-option':''} ${group==='people'?'person-option':''} ${locked?'locked':''}"
              draggable="true" data-option-id="${esc(item.id)}"
              data-option-section="${section}" data-option-group="${group}">
-  <span class="drag-handle">⋮⋮</span>
+  <span class="drag-handle">${symbol('griff')}</span>
   <input type="text" data-setting-field="label" value="${esc(item.label)}">
   ${group==='people'?`
    <input type="text" class="option-anrede" data-setting-field="anrede"
@@ -5784,7 +5847,7 @@ function renderOptionRow(section,group,item,{locked=false}={}){
     <option value="done" ${item.kind==='done'?'selected':''}>Erledigt</option>
    </select>`:''}
   <button type="button" class="option-delete" data-action="delete-option"
-          ${locked?'disabled aria-hidden="true"':''}>×</button>
+          ${locked?'disabled aria-hidden="true"':''}>${symbol('x')}</button>
  </div>`;
 }
 
@@ -8955,7 +9018,7 @@ function anhangZeileHtml(datei){
   <a class="icon anhang-laden" ${laden?`href="${esc(laden)}"`:''} download="${esc(datei.name)}"
      data-anhang-aktion="laden" title="Herunterladen" aria-label="${esc(datei.name)} herunterladen">${SYMBOL_LADEN}</a>
   <button type="button" class="icon delete-btn" data-anhang-aktion="loeschen"
-     title="Anhang löschen" aria-label="${esc(datei.name)} löschen">×</button>
+     title="Anhang löschen" aria-label="${esc(datei.name)} löschen">${symbol('x')}</button>
  </div>`;
 }
 function zeichneAnhangBereich(art){
@@ -8975,7 +9038,7 @@ function zeichneAnhangBereich(art){
  ziel.innerHTML=`<div class="anhang-kopf">
    <h3>${kompakt?SYMBOL_ANHANG:''}Anhänge${dateien.length?`<span class="anhang-zahl">${dateien.length}</span>`:''}</h3>
    <button type="button" class="${kompakt?'anhang-neu-text':'subtask-add'}" data-anhang-aktion="neu"
-     title="Datei anhängen" aria-label="Datei anhängen">${kompakt?'+ Datei anhängen':'+'}</button>
+     title="Datei anhängen" aria-label="Datei anhängen">${symbol('plus')}${kompakt?'Datei anhängen':''}</button>
   </div>
   ${leer&&!kompakt?'<div class="empty anhang-leer">Noch keine Anhänge. Dateien lassen sich auch hierher ziehen.</div>':''}
   ${dateien.length||laeuft?`<div class="anhang-liste">${dateien.map(anhangZeileHtml).join('')}${
@@ -9690,16 +9753,16 @@ function renderVault(){
   <td><input class="vault-label-input" data-vault-field="label" value="${esc(entry.label||'')}" placeholder="Bezeichnung"></td>
   <td><div class="vault-secret-cell">
    <input data-vault-field="username" value="${esc(entry.username||'')}" placeholder="Benutzername / Login" autocomplete="off">
-   <button type="button" class="icon" data-action="vault-copy-username" title="Kopieren" aria-label="Benutzername kopieren">⧉</button>
+   <button type="button" class="icon" data-action="vault-copy-username" title="Kopieren" aria-label="Benutzername kopieren">${symbol('kopieren')}</button>
   </div></td>
   <td><div class="vault-secret-cell">
    <input type="password" data-vault-field="secret" value="${esc(entry.secret||'')}" placeholder="Passwort / PIN" autocomplete="off">
-   <button type="button" class="icon" data-action="vault-toggle-secret" title="Anzeigen" aria-label="Anzeigen">👁</button>
-   <button type="button" class="icon" data-action="vault-copy-secret" title="Kopieren" aria-label="Kopieren">⧉</button>
+   <button type="button" class="icon" data-action="vault-toggle-secret" title="Anzeigen" aria-label="Anzeigen">${symbol('auge')}</button>
+   <button type="button" class="icon" data-action="vault-copy-secret" title="Kopieren" aria-label="Kopieren">${symbol('kopieren')}</button>
   </div></td>
   <td><textarea data-vault-field="note" placeholder="Anmerkungen">${esc(entry.note||'')}</textarea></td>
   <td><div class="vault-actions">
-   <button type="button" class="icon delete-btn" data-action="vault-delete-entry" title="Eintrag löschen" aria-label="Eintrag löschen">×</button>
+   <button type="button" class="icon delete-btn" data-action="vault-delete-entry" title="Eintrag löschen" aria-label="Eintrag löschen">${symbol('x')}</button>
   </div></td>
  </tr>`).join('');
  wrap.innerHTML=`<table class="vault-table">
@@ -9963,7 +10026,7 @@ document.addEventListener('click',event=>{
     if(input){
      const shown=input.type==='text';
      input.type=shown?'password':'text';
-     action.textContent=shown?'👁':'🙈';
+     action.innerHTML=symbol(shown?'auge':'auge_zu');
      action.title=shown?'Anzeigen':'Verbergen';
     }
     break;
@@ -9972,9 +10035,9 @@ document.addEventListener('click',event=>{
     const input=action.closest('.vault-secret-cell')?.querySelector('[data-vault-field="secret"]');
     if(input?.value){
      navigator.clipboard?.writeText(input.value).then(()=>{
-      const previous=action.textContent;
-      action.textContent='✓';
-      setTimeout(()=>{action.textContent=previous},1200);
+      const previous=action.innerHTML;
+      action.innerHTML=symbol('haken');
+      setTimeout(()=>{action.innerHTML=previous},1200);
      }).catch(()=>alert('Das Kopieren wurde vom Browser verhindert.'));
     }
     break;
@@ -9983,9 +10046,9 @@ document.addEventListener('click',event=>{
     const input=action.closest('.vault-secret-cell')?.querySelector('[data-vault-field="username"]');
     if(input?.value){
      navigator.clipboard?.writeText(input.value).then(()=>{
-      const previous=action.textContent;
-      action.textContent='✓';
-      setTimeout(()=>{action.textContent=previous},1200);
+      const previous=action.innerHTML;
+      action.innerHTML=symbol('haken');
+      setTimeout(()=>{action.innerHTML=previous},1200);
      }).catch(()=>alert('Das Kopieren wurde vom Browser verhindert.'));
     }
     break;
