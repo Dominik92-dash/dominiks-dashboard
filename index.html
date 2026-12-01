@@ -2277,6 +2277,18 @@ body.mobile .note-card h3{font-size:14px;font-weight:600}
 body.mobile .note-card .note-meta-line{display:none}
 body.mobile .quick-note label{font-size:14px}
 body.mobile .quick-note-icon .sym{width:14px;height:14px}
+/* Kopfbereich am iPhone: Titel mittig, Werkzeuge und Reiter ueber die
+   ganze Breite verteilt, Plus-Knopf statt "Neue Notiz" und "Neue Aufgabe
+   vergeben", keine Filter. */
+.neu-btn{display:none}
+body.mobile .neu-btn{display:inline-grid}
+body.mobile .brand h1{text-align:center}
+body.mobile .tools{justify-content:space-between;gap:0}
+body.mobile .nav{justify-content:space-between}
+body.mobile .nav button{flex:1 0 auto}
+body.mobile .filters{display:none}
+body.mobile #notes-list-view>.page-header,
+body.mobile #page-delegated .page-header{display:none}
 /* Schnelle Todos: Kaestchen und Text naeher zusammen */
 body.mobile .quick-todo-row{gap:6px}
 body.mobile .quick-todo-title{padding-left:3px}
@@ -2356,6 +2368,7 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
       <button type="button" id="such-btn" class="tool" title="Suchen (Strg+K)" aria-label="Suchen" aria-haspopup="dialog" aria-expanded="false"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
       <button type="button" id="settings-btn" class="tool" title="Einstellungen" aria-label="Einstellungen"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
       <button type="button" id="sync-status-btn" class="tool sync-indicator" data-state="offline" title="Cloud-Status" aria-label="Cloud-Status"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 3 18 18"/><path d="M8.6 8.2A5.5 5.5 0 0 0 8 19h9.5c.5 0 .9-.1 1.3-.2"/><path d="M20.4 16.2A4 4 0 0 0 20.8 11 6 6 0 0 0 11 6.3"/></svg></button>
+      <button type="button" id="neu-btn" class="tool neu-btn" title="Neu" aria-label="Neu"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></button>
     </div>
     <nav id="nav" class="nav"></nav>
     <div class="sidebar-foot">
@@ -2880,7 +2893,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 46.14 vom 30.11.2026, 22:45';
+const DASHBOARD_RELEASE='Dashboard 46.15 vom 01.12.2026, 21:55';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
@@ -4869,6 +4882,7 @@ function renderBrand(){
 // Zeile passen. Am Computer gilt weiter der selbst gewaehlte Name.
 const MOBIL_REITER={tasks:'ToDos',delegated:'Vergebene ToDos'};
 function renderNav(){
+ aktualisiereNeuKnopf();
  const deleted=new Set(state.config.deletedPages||[]);
  const visibleOrder=state.config.navOrder.filter(page=>!deleted.has(page));
  // "passwords" ist eine Sonderseite ohne Reiter in der Navigation und darf
@@ -9974,10 +9988,35 @@ function applyMobileMode(){
  const foot=$('.sidebar-foot');
  if(vaultButton&&tools&&foot){
   const target=mobile?tools:foot;
-  if(vaultButton.parentElement!==target)target.appendChild(vaultButton);
+  const neu=$('#neu-btn');
+  if(mobile&&neu){if(vaultButton.nextElementSibling!==neu)tools.insertBefore(vaultButton,neu)}
+  else if(vaultButton.parentElement!==target)target.appendChild(vaultButton);
  }
  if(gewechselt)closeFilters();
+ // Mobil gibt es keine Filter. Waren am Computer welche gesetzt, wuerden
+ // sie sonst unsichtbar Eintraege ausblenden.
+ if(gewechselt&&mobile&&Object.values(filters).some(f=>f.status.size||f.area.size)){
+  Object.values(filters).forEach(f=>{f.status.clear();f.area.clear()});
+  renderAll();
+ }
+ aktualisiereNeuKnopf();
  aktualisiereKopfVersatz();
+}
+// Der Plus-Knopf oben (nur mobil) legt je nach Reiter das Passende an.
+const NEU_AKTIONEN={
+ notes:{titel:'Neue Notiz',aktion:()=>createNote()},
+ tasks:{titel:'Neue Aufgabe',aktion:()=>createWorkItem({open:true})},
+ delegated:{titel:'Neue Aufgabe vergeben',aktion:()=>createTodo('delegated',{open:true})},
+ passwords:{titel:'Neuer Eintrag',aktion:()=>$('#vault-add-entry-btn')?.click()},
+ home:{titel:'Neue Aufgabe',aktion:()=>createWorkItem({open:true})}
+};
+function neuAktionFuerSeite(){return NEU_AKTIONEN[activePage]||NEU_AKTIONEN.tasks}
+function aktualisiereNeuKnopf(){
+ const knopf=$('#neu-btn');
+ if(!knopf)return;
+ const titel=neuAktionFuerSeite().titel;
+ knopf.title=titel;
+ knopf.setAttribute('aria-label',titel);
 }
 // Mobil ist die Seitenleiste ein Kopfbereich. Beim Scrollen schiebt er sich
 // so weit nach oben, dass nur die Reiterleiste stehen bleibt - Titel,
@@ -11114,6 +11153,7 @@ bind('#anhang-datei','change',event=>{
 });
 // Direct controls
 bind('#new-note-btn','click',createNote);
+bind('#neu-btn','click',()=>neuAktionFuerSeite().aktion());
 bind('#note-back-btn','click',()=>{flushCurrentNoteSave();closeOverlays()});
 bind('#note-print-btn','click',()=>window.print());
 bind('#note-archive-btn','click',()=>{
