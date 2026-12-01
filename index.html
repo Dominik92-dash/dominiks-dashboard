@@ -28,76 +28,13 @@
 .leiste-symbol{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .nav{display:grid;gap:8px}.nav button{border:0;border-radius:9px;background:transparent;padding:12px 13px;text-align:left;cursor:grab;color:var(--sidebar-text-color)}.nav button:hover{background:rgba(255,255,255,.48)}.nav button.active{background:var(--sidebar-active-bg);color:var(--sidebar-active-text);font-weight:700}.nav button.dragging{opacity:.35}.nav button.drop-target{outline:2px dashed var(--accent)}
 .main{min-width:0;padding:34px}.page{display:none}.page.active{display:block}.page-header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:21px}.page-header h2{margin:0;font-size:28px}.page-header p{margin:6px 0 0;color:var(--muted)}
-.primary,.secondary,.danger{border:0;border-radius:8px;padding:10px 14px;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:#edf0f3}.danger{background:#f7e5e5;color:var(--danger)}.icon{width:34px;height:34px;border:0;border-radius:8px;display:inline-grid;place-items:center;cursor:pointer}.open-btn{background:#edf0f3;font-size:17px}.delete-btn{background:#f7e5e5;color:var(--danger);font-size:20px}.quick-add{width:29px;height:29px;border:0;border-radius:7px;background:rgba(255,255,255,.78);cursor:pointer;font-size:19px;color:#244d70}.actions{display:flex;gap:6px;align-items:center}
-.quick-note{display:grid;gap:8px;margin-bottom:16px;padding:14px;background:var(--quick-note-bg);border:1px solid var(--category-border);border-radius:var(--radius)}.quick-note-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.quick-note label{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--quick-note-title)}.quick-note-icon{flex:0 0 auto;color:#2f7ec1;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1}.quick-note-toolbar{display:flex;flex-wrap:wrap;gap:5px}.quick-note-tool{height:30px;min-width:32px;padding:0 9px;border:1px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;font-size:12px}.quick-note-tool:hover{background:var(--accent-soft)}.quick-note-editor{position:relative;width:100%;font-size:15px;min-height:88px;max-height:280px;padding:10px 11px;overflow:auto;border:1px solid var(--border);border-radius:8px;background:#fff;color:#000;outline:0;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}.quick-note-editor p{margin:0 0 .4em}.quick-note-editor p:last-child{margin-bottom:0}.quick-note-editor ul,.quick-note-editor ol{margin:.2em 0 .4em;padding-left:24px}.quick-note-editor:focus{border-color:#9fb8cf;box-shadow:0 0 0 2px rgba(49,93,138,.08)}.quick-note-editor.quick-note-empty::before{content:attr(data-placeholder);position:absolute;top:10px;left:11px;color:#9099a3;pointer-events:none}.quick-note-tool.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.primary,.secondary,.danger{border:0;border-radius:8px;padding:10px 14px;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:#edf0f3}.danger{background:#f7e5e5;color:var(--danger)}.icon{width:34px;height:34px;border:0;border-radius:8px;display:inline-grid;place-items:center;cursor:pointer}.open-btn{background:#edf0f3;font-size:17px}.delete-btn{background:#f7e5e5;color:var(--danger);font-size:20px}.actions{display:flex;gap:6px;align-items:center}
+.quick-note{display:grid;gap:8px;margin-bottom:16px;padding:14px;background:var(--quick-note-bg);border:1px solid var(--category-border);border-radius:var(--radius)}.quick-note-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.quick-note label{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--quick-note-title)}.quick-note-icon{flex:0 0 auto;color:#2f7ec1;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1}.quick-note-toolbar{display:flex;flex-wrap:wrap;gap:5px}.quick-note-tool:hover{background:var(--accent-soft)}.quick-note-editor{position:relative;width:100%;font-size:15px;min-height:88px;max-height:280px;padding:10px 11px;overflow:auto;border:1px solid var(--border);border-radius:8px;background:#fff;color:#000;outline:0;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}.quick-note-editor p{margin:0 0 .4em}.quick-note-editor p:last-child{margin-bottom:0}.quick-note-editor ul,.quick-note-editor ol{margin:.2em 0 .4em;padding-left:24px}.quick-note-editor:focus{border-color:#9fb8cf;box-shadow:0 0 0 2px rgba(49,93,138,.08)}.quick-note-editor.quick-note-empty::before{content:attr(data-placeholder);position:absolute;top:10px;left:11px;color:#9099a3;pointer-events:none}.quick-note-tool.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .note-list,.list,.subtask-list{display:grid;gap:11px}.groups{display:grid;gap:var(--category-gap)}.note-card{padding:9px 14px 9px 16px;background:var(--note-bg);border:1px solid var(--category-border);border-radius:var(--radius);box-shadow:var(--shadow)}.note-main{cursor:pointer}.note-card h3{display:flex;align-items:center;height:29px;margin:0;padding:3px 4px;font-size:16px;line-height:1.25;letter-spacing:-.01em;color:var(--note-title);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.small{font-size:12px;color:var(--muted)}
 .filters{position:relative;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:19px}.filter{position:relative}.filter-trigger{min-width:190px;padding:9px 34px 9px 11px;font-size:13px;border:1px solid var(--border);border-radius:8px;background:#fff;box-shadow:var(--shadow);text-align:left;cursor:pointer}.filter-trigger::after{content:'';position:absolute;right:11px;top:50%;width:15px;height:15px;margin-top:-7.5px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}.filter-menu{display:none;position:absolute;overscroll-behavior:contain;top:calc(100% + 5px);left:0;z-index:500;width:285px;max-height:320px;overflow:auto;padding:7px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.14)}.filter.open .filter-menu{display:block}.filter-option{display:flex;gap:8px;align-items:center;padding:8px;border-radius:7px;font-size:12px}.filter-option:hover{background:#f1f3f5}.filter-reset{border:0;background:transparent;color:var(--accent);font-size:12px;cursor:pointer}.filter-info{margin-left:auto;color:var(--muted);font-size:12px}
 .group{padding:14px;border:1px solid var(--category-border);border-radius:var(--radius)}.group.own{background:var(--own)}.group.project{background:var(--project)}.group.delegated-group{background:var(--delegated)}.group-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.group-head h3{margin:0;font-size:17px;color:var(--work-group-title)}.group-meta{display:flex;align-items:center;gap:8px}.count{font-size:12px;color:#365c7b}.empty{padding:21px;border:1px dashed var(--border);border-radius:10px;background:rgba(255,255,255,.7);text-align:center;color:var(--muted)}
-.todo-row{display:grid;grid-template-columns:minmax(126px,.6fr) minmax(280px,1.6fr) 132px 175px auto;gap:10px;align-items:center;padding:11px;background:var(--work-card-bg);border:1px solid var(--border);border-radius:10px}.todo-row.completed{opacity:.62;background:var(--work-card-bg)}.todo-row.completed .title-input-inline,.todo-row.completed .summary-input{text-decoration:line-through}.inline{width:100%;padding:8px 9px;border:1px solid transparent;border-radius:7px;background:transparent}.inline:hover,.inline:focus{border-color:var(--border);background:#fff;outline:0}.title-input-inline{font-weight:700}.summary-input{height:61px;min-height:61px;max-height:61px;resize:none;overflow-y:auto;overflow-x:hidden;font-size:12px;line-height:1.35;white-space:pre-wrap;border-color:var(--border);background:#fff}.mini-select{display:block;width:auto;max-width:165px;height:25px;margin:2px 0 0 5px;padding:1px 22px 1px 4px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--muted);font-size:11px;font-weight:400}.mini-select:hover,.mini-select:focus{border-color:var(--border);background:#fff}.status-select,.person-select{width:100%;padding:8px 9px;border:1px solid var(--border);border-radius:7px;background:#fff;font-weight:400}
-.project-card{
- display:block;
- overflow:hidden;
- background:var(--work-card-bg);
- border:1px solid var(--border);
- border-radius:10px
-}
-.project-card+.project-card{margin-top:10px}
-.project-preview{
- display:grid;
- background:var(--work-card-bg);
- grid-template-columns:minmax(138px,.66fr) minmax(280px,1.6fr) 118px;
- gap:10px;
- align-items:stretch;
- padding:11px
-}
-.project-meta{min-width:0}
-.project-note{
- width:100%;
- height:61px;
- min-height:61px;
- max-height:61px;
- padding:8px 9px;
- resize:none;
- overflow-y:auto;
- overflow-x:hidden;
- border:1px solid var(--border);
- border-radius:7px;
- background:#fff;
- font-size:12px;
- line-height:1.35;
- white-space:pre-wrap
-}
-.project-actions{
- display:grid;
- grid-template-columns:1fr 1fr;
- grid-template-rows:repeat(2,minmax(0,1fr));
- gap:5px;
- align-content:stretch;
- height:61px
-}
-.project-actions .icon{width:100%;height:100%;min-height:0}
-.project-expand-btn{
- grid-column:1/-1;
- min-height:0;
- height:100%;
- padding:0 9px;
- border:0;
- border-radius:8px;
- background:var(--accent-soft);
- color:var(--accent);
- font-size:12px;
- font-weight:700;
- cursor:pointer
-}
-.project-expand-btn:hover{background:#dbe8f3}
-.project-expanded{
- display:none;
- gap:8px;
- padding:0 11px 11px
-}
-.project-card.expanded .project-expanded{display:grid}
-.project-card.item-dragging{opacity:.38}
-.project-card.item-drop-target{outline:2px dashed var(--accent);outline-offset:2px}
+.inline{width:100%;padding:8px 9px;border:1px solid transparent;border-radius:7px;background:transparent}.inline:hover,.inline:focus{border-color:var(--border);background:#fff;outline:0}.title-input-inline{font-weight:700}.mini-select{display:block;width:auto;max-width:165px;height:25px;margin:2px 0 0 5px;padding:1px 22px 1px 4px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--muted);font-size:11px;font-weight:400}.mini-select:hover,.mini-select:focus{border-color:var(--border);background:#fff}.status-select{width:100%;padding:8px 9px;border:1px solid var(--border);border-radius:7px;background:#fff;font-weight:400}
+
 .project-inline-subtask{
  display:grid;
  grid-template-columns:minmax(150px,.9fr) minmax(210px,1.25fr) 160px 145px 155px auto;
@@ -134,21 +71,12 @@
  font-size:12px;
  font-weight:400
 }
-.project-inline-add{
- justify-self:start;
- padding:8px 11px;
- border:1px dashed var(--accent);
- border-radius:7px;
- background:#fff;
- color:var(--accent);
- font-size:12px;
- cursor:pointer
-}
-.overlay{display:none;position:fixed;z-index:100;inset:0 0 0 var(--sidebar);padding:29px;background:var(--bg);overflow:auto}.overlay.open{display:block}.shell{width:min(1100px,100%);min-height:calc(100vh - 58px);margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}.editor-head{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;padding:21px 23px 15px;border-bottom:1px solid var(--border)}.editor-head h2{margin:0}.title-large{width:100%;border:0;outline:0;background:transparent;font-size:27px;font-weight:700}.close-btn{width:36px;height:36px;border:0;border-radius:8px;background:transparent;font-size:25px;cursor:pointer}.close-btn:hover{background:#f0f2f4}.detail-body{padding:23px;display:grid;gap:19px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:7px}.field[hidden]{display:none!important}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid var(--border);border-radius:8px;background:#fff}.field textarea{min-height:100px;resize:vertical}.details-text{min-height:235px}.editor-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 23px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+
+.overlay{display:none;position:fixed;z-index:100;inset:0 0 0 var(--sidebar);padding:29px;background:var(--bg);overflow:auto}.overlay.open{display:block}.shell{width:min(1100px,100%);min-height:calc(100vh - 58px);margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}.editor-head{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;padding:21px 23px 15px;border-bottom:1px solid var(--border)}.editor-head h2{margin:0}.title-large{width:100%;border:0;outline:0;background:transparent;font-size:27px;font-weight:700}.detail-body{padding:23px;display:grid;gap:19px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:7px}.field[hidden]{display:none!important}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid var(--border);border-radius:8px;background:#fff}.field textarea{min-height:100px;resize:vertical}.details-text{min-height:235px}.editor-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 23px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
 .toolbar{display:flex;flex-wrap:wrap;gap:7px;padding:11px 23px;border-bottom:1px solid var(--border);background:#fafbfc}
 .toolbar-group{display:flex;gap:5px;align-items:center;padding-right:8px;border-right:1px solid var(--border)}
 .toolbar-group:last-child{padding-right:0;border-right:0}
-.toolbar-btn{height:34px;padding:0 9px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--text);cursor:pointer;font:inherit}
+
 .toolbar-btn:hover{background:#edf0f3}
 .toolbar-btn.active{border-color:#aebdca;background:var(--accent-soft);color:var(--accent)}
 .toolbar-btn:disabled{opacity:.42;cursor:default}
@@ -237,25 +165,12 @@
  font-weight:400
 }
 .settings-shell{width:min(1180px,100%)}.settings-body{display:grid;gap:12px;padding:16px}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(290px,1fr));gap:10px}.settings-group{padding:9px;border:1px solid var(--border);border-radius:8px}.settings-group h4{margin:0 0 7px;font-size:13px}.settings-hint{margin:-2px 0 7px;color:var(--muted);font-size:10px;line-height:1.35}.option-list{display:grid;gap:5px}.option-row{display:grid;grid-template-columns:23px minmax(120px,1fr) auto;gap:5px;align-items:center;padding:5px;background:#f7f8fa;border:1px solid var(--border);border-radius:8px;font-size:12px}.option-row.status-option{grid-template-columns:23px minmax(110px,1fr) 42px 42px 105px auto}
-.option-row.person-option{grid-template-columns:23px minmax(132px,1.1fr) 104px minmax(168px,1.3fr) auto}.option-row.dragging{opacity:.35}.option-row.drop-target{outline:2px dashed var(--accent)}.drag-handle{cursor:grab;text-align:center;color:var(--muted)}.option-row input[type=text],.option-row input[type=email],.option-row select{width:100%;padding:5px;border:1px solid var(--border);border-radius:6px;background:#fff;font-size:12px}.option-row input[type=color]{width:34px;height:27px;border:0;background:transparent}.option-delete{width:27px;height:27px;border:0;border-radius:7px;background:#f7e5e5;color:var(--danger);cursor:pointer}.add-option{margin-top:6px;padding:6px 8px;border:1px dashed var(--accent);border-radius:7px;background:#fff;color:var(--accent);font-size:11px;cursor:pointer}
-@media(max-width:1080px){.todo-row,.project-row{grid-template-columns:1fr}.todo-row>*,.project-row>*{grid-column:1}.subtask-row{grid-template-columns:1fr 1fr}}
+.option-row.person-option{grid-template-columns:23px minmax(132px,1.1fr) 104px minmax(168px,1.3fr) auto}.option-row.dragging{opacity:.35}.option-row.drop-target{outline:2px dashed var(--accent)}.option-row input[type=text],.option-row input[type=email],.option-row select{width:100%;padding:5px;border:1px solid var(--border);border-radius:6px;background:#fff;font-size:12px}.option-row input[type=color]{width:34px;height:27px;border:0;background:transparent}.add-option{margin-top:6px;padding:6px 8px;border:1px dashed var(--accent);border-radius:7px;background:#fff;color:var(--accent);font-size:11px;cursor:pointer}
+@media(max-width:1080px){.subtask-row{grid-template-columns:1fr 1fr}}
 /* Mobile layout is class-based so the toolbar toggle works on every viewport. */
 body.mobile{--sidebar:0px}
 body.mobile .app{display:block;min-height:100vh}
-body.mobile .sidebar{
- position:sticky;
- top:0;
- z-index:900;
- min-height:auto;
- /* Mobil ist die Seitenleiste ein Kopfbereich und darf nicht die
-    volle Fensterhoehe der Desktopansicht uebernehmen. */
- height:auto;
- overflow:visible;
- padding:10px 12px 9px;
- border-right:0;
- border-bottom:1px solid var(--border);
- box-shadow:0 3px 12px rgba(28,39,49,.08)
-}
+
 body.mobile .brand{
  order:1;
  display:block;
@@ -267,54 +182,16 @@ body.mobile .brand{
    als die Ueberschriften der Notizkarten. Gewaehlte Titelschrift und -groesse
    gelten nur fuer die Seitenleiste am Computer - so bleibt der blaue
    Kopfbereich schmal. */
-body.mobile .brand h1{
- min-width:0;
- max-width:100%;
- overflow:hidden;
- text-overflow:ellipsis;
- white-space:nowrap;
- font-family:inherit;
- font-size:21px;
- font-weight:700;
- letter-spacing:-.01em;
- line-height:1.3
-}
+
 body.mobile .brand p{display:none}
-body.mobile .tools{
- order:2;
- display:flex;
- justify-content:flex-start;
- gap:6px;
- margin-bottom:12px;
- padding-bottom:8px;
- overflow-x:auto;
- overscroll-behavior-x:contain;
- scrollbar-width:thin
-}
+
 body.mobile .tool{
  flex:0 0 36px;
  width:36px;
  height:36px
 }
 body.mobile .tool .leiste-symbol{width:22px;height:22px}
-body.mobile .nav{
- order:4;
- display:flex;
- gap:6px;
- padding-bottom:2px;
- overflow-x:auto;
- overscroll-behavior-x:contain;
- scrollbar-width:thin
-}
-body.mobile .nav button{
- flex:0 0 auto;
- min-height:38px;
- padding:9px 12px;
- text-align:center;
- white-space:nowrap;
- cursor:pointer;
- font-size:12px
-}
+
 body.mobile .main{padding:14px 11px 24px}
 body.mobile .page-header{
  align-items:stretch;
@@ -335,15 +212,10 @@ body.mobile .quick-note{padding:11px}
    in die naechste Zeile statt die Ueberschrift umzubrechen. */
 body.mobile .nur-breit{display:none}
 body.mobile .quick-note-head{flex-wrap:wrap;gap:8px}
-body.mobile .quick-note label{flex:0 0 auto;white-space:nowrap}
+
 body.mobile .quick-note-toolbar{flex-wrap:nowrap;gap:4px;margin-left:auto}
 body.mobile .quick-note-tool{min-width:32px;padding:0 8px}
-body.mobile .filters{
- display:grid;
- grid-template-columns:1fr;
- gap:8px;
- margin-bottom:14px
-}
+
 body.mobile .filter,
 body.mobile .filter-trigger{width:100%;min-width:0}
 body.mobile .filter-menu{
@@ -356,24 +228,10 @@ body.mobile .filter-reset{text-align:left;padding:7px 2px}
 body.mobile .filter-info{margin-left:0}
 body.mobile .group{padding:11px}
 body.mobile .group-head{align-items:center}
-body.mobile .group-head h3{font-size:16px}
-body.mobile .project-row{
- grid-template-columns:minmax(0,1fr);
- gap:8px;
- padding:10px
-}
-body.mobile .todo-row>*,
-body.mobile .project-row>*{grid-column:1}
-body.mobile .summary-input{
- width:100%;
- height:66px;
- min-height:66px;
- max-height:66px
-}
+
 body.mobile .mini-select{max-width:100%;margin-left:0}
-body.mobile .status-select,
-body.mobile .person-select{min-height:40px}
-body.mobile .project-row>.actions{justify-content:flex-end}
+body.mobile .status-select{min-height:40px}
+
 body.mobile .overlay{
  inset:0;
  z-index:1200;
@@ -457,97 +315,13 @@ body.mobile .auth-actions{
 }
 body.mobile .auth-actions button{width:100%}
 /* Mobile Aufgabenzeile: einheitliche Linkskante und kompakte Aktionszeile. */
-body.mobile .todo-row{
- grid-template-columns:minmax(0,1fr) auto;
- column-gap:9px;
- row-gap:8px;
- padding:10px
-}
-body.mobile .todo-row>div:first-child{
- grid-column:1/-1;
- width:100%;
- min-width:0
-}
-body.mobile .todo-row .title-input-inline,
-body.mobile .todo-row .mini-select,
-body.mobile .todo-row .summary-input{
- display:block;
- width:100%;
- margin-left:0;
- padding-left:8px
-}
-body.mobile .todo-row .mini-select{
- height:32px;
- padding-top:4px;
- padding-bottom:4px
-}
-body.mobile .todo-row>.summary-input{
- grid-column:1/-1
-}
-body.mobile .todo-row>.person-select{
- grid-column:1/-1
-}
-body.mobile .todo-row>.status-select{
- grid-column:1;
- width:100%;
- min-width:0;
- height:42px;
- min-height:42px
-}
-body.mobile .todo-row>.actions{
- grid-column:2;
- align-self:stretch;
- justify-content:flex-end;
- gap:7px
-}
-body.mobile .todo-row>.actions .icon{
- width:42px;
- height:42px
-}
 
 /* Mobil: Dialogfelder nie breiter als der Bildschirm. */
 body.mobile .detail-grid>.field,
 body.mobile .detail-grid>.field input,
 body.mobile .detail-grid>.field select,
 body.mobile .detail-grid>.field textarea{min-width:0;max-width:100%}
-body.mobile .project-preview{
- grid-template-columns:minmax(0,1fr) auto;
- column-gap:9px;
- row-gap:8px;
- padding:10px
-}
-body.mobile .project-meta{
- grid-column:1/-1;
- width:100%;
- min-width:0
-}
-body.mobile .project-meta .title-input-inline,
-body.mobile .project-meta .mini-select,
-body.mobile .project-note{
- display:block;
- width:100%;
- margin-left:0;
- padding-left:8px
-}
-body.mobile .project-meta .mini-select{
- max-width:100%;
- height:32px;
- padding-top:4px;
- padding-bottom:4px
-}
-body.mobile .project-note{
- grid-column:1;
- height:96px;
- min-height:96px;
- max-height:96px
-}
-body.mobile .project-actions{
- grid-column:2;
- grid-row:2;
- width:96px;
- height:96px
-}
-body.mobile .project-expanded{padding:0 10px 10px}
+
 body.mobile .project-inline-subtask{
  grid-template-columns:minmax(0,1fr);
  width:100%;
@@ -594,7 +368,6 @@ body.mobile .project-inline-subtask>*{grid-column:1;min-width:0;max-width:100%}
 .account-row button{padding:8px 10px;font-size:12px}
 .account-info{padding:8px 9px;border:1px solid var(--border);border-radius:8px;background:#f7f8fa;font-size:12px;color:var(--muted)}
 .file-input{display:none}
-
 
 .debug-panel{margin-top:14px;padding:10px 11px;border:1px solid var(--border);border-radius:8px;background:#f7f8fa;color:var(--muted);font-size:11px}
 .debug-panel.hidden{display:none}
@@ -851,16 +624,7 @@ body.mobile .such-panel{max-height:calc(100dvh - 20px)}
  flex-wrap:wrap;
  margin-bottom:14px
 }
-.note-back{
- border:1px solid var(--border);
- border-radius:8px;
- background:#fff;
- padding:7px 12px;
- color:var(--text);
- font-size:13px;
- font-weight:600;
- cursor:pointer
-}
+
 .note-back:hover{background:var(--accent-soft)}
 .note-detail-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .note-detail-actions .secondary,
@@ -1138,9 +902,8 @@ body.mobile .note-meta-line .note-meta-date{display:none}
 .restore-btn{background:#e8f3eb;color:#2f7040;font-size:17px}
 
 /* Drag-and-drop innerhalb der Prioritätsgruppen */
-.todo-row[draggable="true"],.work-row[draggable="true"],.project-row[draggable="true"]{cursor:grab}
-.todo-row.item-dragging,.project-row.item-dragging{opacity:.38}
-.todo-row.item-drop-target,.project-row.item-drop-target{outline:2px dashed var(--accent);outline-offset:2px}
+.work-row[draggable="true"]{cursor:grab}
+
 .group.item-group-target{outline:3px dashed var(--accent);outline-offset:2px}
 
 .theme-grid{
@@ -1191,7 +954,7 @@ body.mobile .theme-control.font-control{grid-template-columns:1fr}
 body:not(.mobile) .tools{justify-content:space-between;gap:0}
 
 /* Statusanzeige in Aufgaben etwas kompakter */
-.todo-row>.status-select{font-size:13px}
+
 /* ------------------------------------------------------------------
    Datumsfelder: ein Baustein fuer alle Stellen (Karten, Unteraufgaben,
    Dialoge). Rahmen, Hoehe und Innenabstand liegen auf dem umgebenden
@@ -1270,7 +1033,7 @@ body:not(.mobile) .tools{justify-content:space-between;gap:0}
 .project-inline-subtask .datum-feld.is-empty[data-empty-label]::after{left:9px}
 .work-inline-subtask .datum-feld{--datum-hoehe:36px;border-color:var(--border);color:#243447;font-size:12px}
 body.mobile .delegated-card>.datum-feld{--datum-hoehe:40px}
-body.mobile .todo-row>.datum-feld{--datum-hoehe:42px;grid-column:1/-1}
+
 /* Vermerk zur zuletzt vorbereiteten Nachricht, in der Fußzeile. */
 .todo-mail-note{
  flex:1;
@@ -1749,22 +1512,22 @@ body.mobile .option-row.person-option .option-email{grid-column:2}
    schiebt der Abstand das Symbol aus der Mitte, sobald es breiter ist als
    der verbleibende Platz. */
 .icon,.quick-add,.completed-toggle,.close-btn,.option-delete,.subtask-add{padding:0}
-.close-btn{display:inline-grid;place-items:center;color:var(--text)}
+.close-btn{width:36px;height:36px;border:0;border-radius:8px;background:transparent;font-size:25px;cursor:pointer;display:inline-grid;place-items:center;color:var(--text)}
 .close-btn .sym{width:22px;height:22px;stroke-width:1.8}
 .close-btn:hover{background:#edf0f3}
-.quick-add{display:inline-grid;place-items:center}
+.quick-add{width:29px;height:29px;border:0;border-radius:7px;background:rgba(255,255,255,.78);cursor:pointer;font-size:19px;color:#244d70;display:inline-grid;place-items:center}
 .quick-add .sym{width:16px;height:16px;stroke-width:2.1}
 .subtask-add .sym{width:17px;height:17px;stroke-width:2.1}
-.option-delete{display:inline-grid;place-items:center}
+.option-delete{width:27px;height:27px;border:0;border-radius:7px;background:#f7e5e5;color:var(--danger);cursor:pointer;display:inline-grid;place-items:center}
 .option-delete .sym{width:14px;height:14px;stroke-width:2.1}
 .completed-toggle .sym,.work-expand-btn .sym,.drehpfeil .sym,#archive-arrow .sym{width:16px;height:16px;stroke-width:2.1}
-.toolbar-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.toolbar-btn{height:34px;padding:0 9px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--text);cursor:pointer;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .toolbar-btn .sym{width:18px;height:18px}
-.quick-note-tool{display:inline-flex;align-items:center;justify-content:center}
+.quick-note-tool{height:30px;min-width:32px;padding:0 9px;border:1px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
 .quick-note-tool .sym{width:16px;height:16px}
-.note-back{display:inline-flex;align-items:center;gap:3px;padding-left:7px}
+.note-back{border:1px solid var(--border);border-radius:8px;background:#fff;padding:7px 12px;color:var(--text);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:3px;padding-left:7px}
 .note-back .sym{width:16px;height:16px;stroke-width:2.1}
-.drag-handle{display:inline-grid;place-items:center}
+.drag-handle{cursor:grab;text-align:center;color:var(--muted);display:inline-grid;place-items:center}
 .drag-handle .sym{width:16px;height:16px;stroke-width:2.6}
 .note-pin-mark .sym{width:13px;height:13px;stroke-width:2}
 .quick-note-icon .sym{width:16px;height:16px}
@@ -1966,10 +1729,7 @@ body.mobile .work-meta-line{
  margin-left:8px;
  flex-wrap:wrap
 }
-body.mobile .work-meta-line .mini-select{
- max-width:calc(100% - 80px);
- height:30px
-}
+
 body.mobile .work-note{
  height:58px;
  min-height:58px;
@@ -2127,9 +1887,6 @@ body.mobile .subtask-row.work-detail-subtask>*{grid-column:1}
  cursor:pointer
 }
 .nav-context-menu button:hover{background:#f0f3f5}
-.nav-context-menu button.danger-action{color:var(--danger)}
-.nav-context-menu button.danger-action:hover{background:#fbecec}
-
 
 /* ── Dateianhaenge ─────────────────────────────────────────────── */
 .anhang-bereich{margin-top:18px}
@@ -2180,8 +1937,12 @@ a.anhang-name:hover span{text-decoration:underline}
 }
 .anhang-neu-text:hover{background:#f7fbff}
 /* Textknoepfe mit vorangestelltem Plus */
-.anhang-neu-text,.work-inline-add,.project-inline-add,.add-option{display:inline-flex;align-items:center;gap:5px}
-.anhang-neu-text .sym,.work-inline-add .sym,.project-inline-add .sym,.add-option .sym{width:13px;height:13px;stroke-width:2.4}
+.anhang-neu-text,
+.work-inline-add,
+.add-option{display:inline-flex;align-items:center;gap:5px}
+.anhang-neu-text .sym,
+.work-inline-add .sym,
+.add-option .sym{width:13px;height:13px;stroke-width:2.4}
 .anhang-bereich.kompakt .anhang-liste{margin-top:8px}
 .anhang-balken{height:6px;margin:8px 0;border-radius:999px;background:#e6edf5;overflow:hidden}
 .anhang-balken span{display:block;height:100%;border-radius:999px;background:var(--work-group-title)}
@@ -2220,13 +1981,11 @@ body.mobile .delegated-card>.work-note{display:none}
  background-position:right 12px center!important;background-size:12px 8px!important
 }
 /* Status und Symbole teilen sich eine Zeile. */
-body.mobile .work-preview,
-body.mobile .delegated-card{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;column-gap:8px}
+
 body.mobile .work-preview>.work-meta,
 body.mobile .delegated-card>.work-meta,
 body.mobile .delegated-card>.datum-feld{grid-column:1/-1}
-body.mobile .work-preview>.status-select,
-body.mobile .delegated-card>.status-select{grid-column:1;width:100%;min-width:0;align-self:center}
+
 body.mobile .work-preview>.work-actions,
 body.mobile .delegated-card>.work-actions{grid-column:2;width:auto;height:auto;align-self:center;justify-content:flex-end}
 /* Titel, Bereich und Statusfeld beginnen auf einer Linie. Die Zeile darunter
@@ -2235,15 +1994,10 @@ body.mobile .delegated-card>.work-actions{grid-column:2;width:auto;height:auto;a
    schliesst genau mit dem rechten Rand des Statusfelds ab. */
 body.mobile .work-preview>.work-meta,
 body.mobile .delegated-card>.work-meta{display:grid;grid-template-columns:subgrid;row-gap:2px;column-gap:8px;margin-left:-1px}
-body.mobile .work-preview>.work-meta>.title-input-inline,
-body.mobile .delegated-card>.work-meta>.title-input-inline{grid-column:1/-1;margin-left:0;padding-left:0}
+
 body.mobile .work-preview>.work-meta>.work-meta-line,
 body.mobile .delegated-card>.work-meta>.work-meta-line{grid-column:1/-1;display:grid;grid-template-columns:subgrid;column-gap:8px;align-items:center;margin-left:0}
-body.mobile .work-meta-line .mini-select{
- grid-column:1;width:100%;max-width:none;height:28px;margin:0;padding:0 32px 0 0;border-radius:0;
- background-position:right 12px center;background-size:12px 8px;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23536170' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-}
+body.mobile .work-meta-line .mini-select{grid-column:1;width:100%;max-width:none;height:28px;margin:0;padding:0 32px 0 0;border-radius:0;background-position:right 12px center;background-size:12px 8px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23536170' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 body.mobile .work-meta-line .mini-select:hover,
 body.mobile .work-meta-line .mini-select:focus{border-color:transparent;background-color:transparent}
 body.mobile .work-preview .work-meta-line .mini-select{border-right:1px solid #c5cfda}
@@ -2257,36 +2011,35 @@ body.mobile .work-preview>.work-meta>.work-meta-line,
 body.mobile .delegated-card>.work-meta>.work-meta-line,
 body.mobile .delegated-card>.datum-feld{display:none}
 body.mobile .work-preview>.work-meta>.title-input-inline,
-body.mobile .delegated-card>.work-meta>.title-input-inline{padding-left:5px;font-size:14px;font-weight:600}
+body.mobile .delegated-card>.work-meta>.title-input-inline{grid-column:1/-1;margin-left:0;padding-left:5px;font-size:14px;font-weight:600}
 /* Statusfeld so hoch wie die Knoepfe daneben */
 body.mobile .work-preview>.status-select,
-body.mobile .delegated-card>.status-select{height:32px;min-height:32px;padding-top:0;padding-bottom:0}
+body.mobile .delegated-card>.status-select{grid-column:1;width:100%;min-width:0;align-self:center;height:32px;min-height:32px;padding-top:0;padding-bottom:0}
 /* Kategorien etwas zurueckhaltender */
 body.mobile .group-head h3{font-size:14px;gap:7px}
 body.mobile .work-group-icon{flex-basis:14px;width:14px}
 body.mobile .work-group-icon .sym{width:14px;height:14px}
 /* Reiter wie in der Dienstplan-App: 14 px, mittleres Gewicht, 34 px hoch */
-body.mobile .nav{gap:4px}
-body.mobile .nav button{min-height:34px;height:34px;padding:0 13px;font-size:14px;font-weight:500;border-radius:9px}
+
 body.mobile .nav button.active{font-weight:600}
-body.mobile .work-preview,body.mobile .delegated-card{padding-top:12px}
+body.mobile .work-preview,body.mobile .delegated-card{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;column-gap:8px;padding-top:12px}
 /* Notizen am iPhone: Ueberschriften wie bei den ToDos (14 px), ohne
    Unterzeile, Titel auf derselben Einrueckung wie die ToDo-Titel. */
 body.mobile .note-card{padding-left:11px}
 body.mobile .note-card h3{font-size:14px;font-weight:600}
 body.mobile .note-card .note-meta-line{display:none}
-body.mobile .quick-note label{font-size:14px}
+body.mobile .quick-note label{flex:0 0 auto;white-space:nowrap;font-size:14px}
 body.mobile .quick-note-icon .sym{width:14px;height:14px}
 /* Kopfbereich am iPhone: Titel mittig, Werkzeuge und Reiter ueber die
    ganze Breite verteilt, Plus-Knopf statt "Neue Notiz" und "Neue Aufgabe
    vergeben", keine Filter. */
 .neu-btn{display:none}
 body.mobile .neu-btn{display:inline-grid}
-body.mobile .brand h1{text-align:center}
-body.mobile .tools{justify-content:space-between;gap:0}
-body.mobile .nav{justify-content:space-between}
-body.mobile .nav button{flex:1 0 auto}
-body.mobile .filters{display:none}
+body.mobile .brand h1{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:inherit;font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.3;text-align:center}
+body.mobile .tools{order:2;display:flex;margin-bottom:12px;padding-bottom:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;justify-content:space-between;gap:0}
+body.mobile .nav{order:4;display:flex;padding-bottom:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;gap:4px;justify-content:space-between}
+body.mobile .nav button{text-align:center;white-space:nowrap;cursor:pointer;min-height:34px;height:34px;padding:0 13px;font-size:14px;font-weight:500;border-radius:9px;flex:1 0 auto}
+body.mobile .filters{grid-template-columns:1fr;gap:8px;margin-bottom:14px;display:none}
 body.mobile #notes-list-view>.page-header,
 body.mobile #page-delegated .page-header{display:none}
 /* Schnelle Todos: Kaestchen und Text naeher zusammen */
@@ -2294,7 +2047,7 @@ body.mobile .quick-todo-row{gap:6px}
 body.mobile .quick-todo-title{padding-left:3px}
 
 /* ── Mobil: Kopfbereich schiebt sich beim Scrollen bis auf die Reiter weg ── */
-body.mobile .sidebar{top:calc(-1 * var(--kopf-versatz,0px))}
+body.mobile .sidebar{position:sticky;z-index:900;min-height:auto;height:auto;overflow:visible;padding:10px 12px 9px;border-right:0;border-bottom:1px solid var(--border);box-shadow:0 3px 12px rgba(28,39,49,.08);top:calc(-1 * var(--kopf-versatz,0px))}
 body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
 </style>
 </head>
@@ -2497,17 +2250,7 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
       <div id="tasks-groups" class="groups"></div>
     </section>
 
-    <section id="page-projects" class="page">
-      <header class="page-header"><div><h2>Projekte</h2><p>Projekte mit Priorität, Deadline und Unteraufgaben.</p></div></header>
-      <div id="project-filters" class="filters"></div>
-      <div id="project-groups" class="groups"></div>
-    </section>
 
-    <section id="page-own" class="page">
-      <header class="page-header"><div><h2>Eigene Aufgaben</h2><p>Eigene Aufgaben nach Priorität und Bearbeitungsstand.</p></div></header>
-      <div id="own-filters" class="filters"></div>
-      <div id="own-groups" class="groups"></div>
-    </section>
 
     <section id="page-delegated" class="page">
       <header class="page-header"><div><h2>Vergebene Aufgaben</h2><p>Delegierte Aufgaben und Verantwortlichkeiten.</p></div><button type="button" id="new-delegated-btn" class="primary">Neue Aufgabe vergeben</button></header>
@@ -2635,19 +2378,6 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
   <footer class="editor-foot"><span>Automatische Speicherung</span><button type="button" id="delete-work-detail" class="danger">Aufgabe oder Projekt löschen</button></footer>
 </div></section>
 
-<section id="project-overlay" class="overlay"><div class="shell">
-  <header class="editor-head"><input id="project-title" class="title-large" placeholder="Bezeichnung"><button type="button" class="close-btn" data-close-overlay="project" aria-label="Schließen" title="Schließen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>
-  <div class="detail-body">
-    <div class="detail-grid">
-      <div class="field full"><label>Anmerkungen</label><textarea id="project-summary"></textarea></div>
-      <div class="field"><label>Aufgabenbereich</label><select id="project-area"></select></div>
-      <div class="field"><label>Priorität</label><select id="project-priority"></select></div>
-      <div class="field"><label for="project-deadline">Deadline</label><div class="datum-feld"><input id="project-deadline" class="datum-eingabe" type="date" min="2000-01-01" max="2100-12-31"></div></div>
-    </div>
-    <section><div class="subtask-head"><h3>Unteraufgaben</h3><button type="button" id="add-subtask-btn" class="subtask-add" title="Unteraufgabe hinzufügen" aria-label="Unteraufgabe hinzufügen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></div><div id="subtask-list" class="subtask-list"></div></section>
-  </div>
-  <footer class="editor-foot"><span>Automatische Speicherung</span><button type="button" id="delete-project-detail" class="danger">Projekt löschen</button></footer>
-</div></section>
 
 <section id="settings-overlay" class="overlay"><div class="shell settings-shell">
   <header class="editor-head">
@@ -2893,7 +2623,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 46.15 vom 01.12.2026, 21:55';
+const DASHBOARD_RELEASE='Dashboard 47.0 vom 01.12.2026, 23:30';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
@@ -2943,14 +2673,6 @@ const SYMBOL_SCHLOSS_OFFEN='<svg class="leiste-symbol" viewBox="0 0 24 24" aria-
 const SYMBOL_MAIL=symbol('mail');
 const DEFAULT_PAGE_LABELS={home:'Start',notes:'Notizen',tasks:'Aufgaben & Projekte',projects:'Projekte',own:'Eigene Aufgaben',delegated:'Vergebene Aufgaben'};
 const DELETABLE_LEGACY_PAGES=new Set(['own','projects']);
-// Die Bibliothek ist in dieser Datei eingebettet (siehe oben). Die Adressen
-// sind nur der Rueckfall, falls sie dort einmal fehlt: feste Version mit
-// Pruefsumme, damit nie ungeprueft eine fremde oder neuere Fassung laeuft.
-const SUPABASE_CDN_URLS=[
- 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js',
- 'https://unpkg.com/@supabase/supabase-js@2.119.2/dist/umd/supabase.js'
-];
-const SUPABASE_CDN_PRUEFSUMME='sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ';
 const CLOUD_TIMEOUT_MS=10000;
 
 const TITLE_FONT_OPTIONS=[
@@ -3057,56 +2779,15 @@ function withTimeout(promise,timeoutMs,message){
  });
  return Promise.race([promise,timeout]).finally(()=>clearTimeout(timer));
 }
-function loadExternalScript(url){
- return new Promise((resolve,reject)=>{
-  const script=document.createElement('script');
-  script.integrity=SUPABASE_CDN_PRUEFSUMME;
-  script.crossOrigin='anonymous';
-  script.src=url;
-  script.async=true;
-  script.dataset.dashboardSdk='supabase';
-  script.onload=()=>{
-   if(globalThis.supabase?.createClient)resolve();
-   else reject(new Error('Die geladene Supabase-Bibliothek ist ungültig.'));
-  };
-  script.onerror=()=>reject(new Error(`Supabase konnte nicht geladen werden: ${url}`));
-  document.head.appendChild(script);
- });
-}
+// Die Supabase-Bibliothek ist oben in dieser Datei eingebettet. Fehlt sie,
+// wurde die Datei beschaedigt - dann gibt es eine klare Fehlermeldung statt
+// eines Nachladens von fremden Servern.
 async function ensureSupabaseLibrary(){
  if(globalThis.supabase?.createClient){
   recordDiagnostic('Supabase-Bibliothek','bereits verfügbar');
   return globalThis.supabase;
  }
- if(supabaseLibraryPromise)return supabaseLibraryPromise;
-
- supabaseLibraryPromise=(async()=>{
-  let lastError=null;
-  for(const url of SUPABASE_CDN_URLS){
-   try{
-    recordDiagnostic('Supabase-Bibliothek wird geladen',url);
-    await withTimeout(
-     loadExternalScript(url),
-     CLOUD_TIMEOUT_MS,
-     'Das Laden von Supabase dauert zu lange.'
-    );
-    recordDiagnostic('Supabase-Bibliothek geladen',url);
-    return globalThis.supabase;
-   }catch(error){
-    lastError=error;
-    recordDiagnostic('Supabase-CDN fehlgeschlagen',error.message);
-    $$('script[data-dashboard-sdk="supabase"]').forEach(script=>script.remove());
-   }
-  }
-  throw lastError||new Error('Die Supabase-Bibliothek konnte nicht geladen werden.');
- })();
-
- try{
-  return await supabaseLibraryPromise;
- }catch(error){
-  supabaseLibraryPromise=null;
-  throw error;
- }
+ throw new Error('Die Supabase-Bibliothek fehlt in dieser Datei.');
 }
 
 function defaultStatusTextColor(color){
@@ -3277,21 +2958,13 @@ function createDefaults(){
    content:'<p>Hier können wichtige Gedanken und Informationen festgehalten werden.</p>',
    archived:false,updatedAt:now()
   }],
-  ownTodos:[{
-   id:uid(),title:'Ersten Entwurf prüfen',summary:'Aufbau und Funktionen prüfen.',
-   details:'',statusId:'status-open',areaId:'area-general',
-   priorityId:'priority-high',previousPriorityId:'priority-high',
-   completed:false,updatedAt:now()
-  }],
+  // Bereiche der frueheren Reiter "Eigene Aufgaben" und "Projekte". Sie
+  // werden nur noch mitgefuehrt, damit Daten aus alten Backups erhalten bleiben.
+  ownTodos:[],
   delegatedTodos:[],
   quickTodos:[],
   workItems:[],
-  projects:[{
-   id:uid(),title:'Persönliches Organisationstool',
-   summary:'Weiterentwicklung der Oberfläche und Funktionen.',
-   areaId:'area-general',priorityId:'priority-high',
-   deadline:'',subtasks:[],updatedAt:now()
-  }],
+  projects:[],
   // Passwortablage: enthält ausschließlich verschlüsselte Daten. Das
   // Master-Passwort wird nirgends gespeichert – auch nicht als Hash.
   passwordVault:{enabled:false,salt:'',iterations:VAULT_ITERATIONS,check:null,blob:null,updatedAt:''}
@@ -3676,9 +3349,12 @@ function normalizeState(raw){
  result.config.noteColorVersion=1;
 
  const allowed=['home','notes','tasks','projects','own','delegated'];
- result.config.deletedPages=Array.isArray(source.config?.deletedPages)
+ // Die Reiter "Eigene Aufgaben" und "Projekte" gibt es nicht mehr. Sie gelten
+ // immer als geloescht, auch bei aelteren Backups, in denen sie noch aktiv waren.
+ const geloescht=Array.isArray(source.config?.deletedPages)
   ?source.config.deletedPages.filter(page=>DELETABLE_LEGACY_PAGES.has(page))
   :[];
+ result.config.deletedPages=[...new Set([...geloescht,...DELETABLE_LEGACY_PAGES])];
  result.config.navLabels={...DEFAULT_PAGE_LABELS};
  if(source.config?.navLabels&&typeof source.config.navLabels==='object'){
   allowed.forEach(page=>{
@@ -3935,8 +3611,6 @@ function normalizeState(raw){
    if(todo.previousPriorityId==='priority-daily')todo.previousPriorityId='priority-medium';
   });
  }
- if(result.config.deletedPages.includes('own'))result.ownTodos=[];
- if(result.config.deletedPages.includes('projects'))result.projects=[];
 
  return result;
 }
@@ -3977,8 +3651,7 @@ function setCompletedOpen(section,open){
  if(!open&&index>=0)list.splice(index,1);
 }
 const expandedWorkItemIds=new Set();
-const expandedProjectIds=new Set();
-let current={noteId:null,todoId:null,todoType:'own',workId:null,projectId:null};
+let current={noteId:null,todoId:null,todoType:'delegated',workId:null};
 let filters={tasks:{status:new Set(),area:new Set()},own:{status:new Set(),area:new Set()},delegated:{status:new Set(),area:new Set()},projects:{status:new Set(),area:new Set()}};
 let historyPast=[],historyFuture=[],editKey=null;
 const noteEditorState={
@@ -3998,7 +3671,6 @@ let suppressCloudSave=false;
 let lastCloudUpdatedAt=null;
 let localChangesPending=false;
 let conflictInProgress=false;
-let supabaseLibraryPromise=null;
 let cloudInitializationPromise=null;
 let authSubscription=null;
 let dashboardStarted=false;
@@ -4104,9 +3776,8 @@ function verwerfeLokaleDaten(){
  localChangesPending=false;
  historyPast=[];
  historyFuture=[];
- current={noteId:null,todoId:null,todoType:'own',workId:null,projectId:null};
+ current={noteId:null,todoId:null,todoType:'delegated',workId:null};
  expandedWorkItemIds.clear();
- expandedProjectIds.clear();
  suchTextSpeicher.clear();
  anhangIndex=new Map();
  anhangIndexGeladen=false;
@@ -4616,11 +4287,6 @@ function refreshOpenEditorAfterHistory(){
   if(exists)openWorkItem(current.workId);
   else closeOverlays();
  }
- if($('#project-overlay').classList.contains('open')&&current.projectId){
-  const exists=state.projects.some(item=>item.id===current.projectId);
-  if(exists)openProject(current.projectId);
-  else closeOverlays();
- }
 }
 function undo(){
  if(!historyPast.length)return;
@@ -4936,7 +4602,6 @@ function schliesseDialoge(){
  const etwasOffen=Boolean($('.overlay.open'))||noteDetailOpen();
  if(offen('todo'))beendeTodoBearbeitung();
  if(offen('work')){saveCurrentWork();current.workId=null}
- if(offen('project')){saveCurrentProject();current.projectId=null}
  if(offen('mail'))mailVorlageTodoId=null;
  closeOverlays();
  if(etwasOffen)renderAll();
@@ -5119,7 +4784,6 @@ function setTodoStatus(todo,type,statusId){
 // Zeichnet die Filterleiste. Eine gerade geoeffnete Liste bleibt dabei offen
 // und behaelt ihre Scrollposition - sonst klappte sie nach jedem Haken zu.
 function renderFilter(containerSelector,section,groups){const root=$(containerSelector);const offen=root.querySelector('.filter.open');const offenSchluessel=offen?.dataset.filterKey||'';const offenScroll=offen?.querySelector('.filter-menu')?.scrollTop||0;root.innerHTML=groups.map(group=>{const caption=group==='status'?'Bearbeitungsstand':group==='area'?'Aufgabenbereich':'Verantwortliche';const set=filters[section][group];const values=group==='status'?options(section,'statuses'):group==='area'?options(section,'areas'):options(section,'people');return`<div class="filter" data-filter-key="${section}:${group}"><button type="button" class="filter-trigger">${caption}${set.size?` (${set.size})`:''}</button><div class="filter-menu">${values.map(item=>`<label class="filter-option"><input type="checkbox" data-filter-section="${section}" data-filter-group="${group}" value="${esc(item.id)}" ${set.has(item.id)?'checked':''}>${esc(item.label)}</label>`).join('')}</div></div>`}).join('')+`<button type="button" class="filter-reset" data-reset-filter="${section}">Filter zurücksetzen</button><span class="filter-info"></span>`;if(offenSchluessel){const wieder=root.querySelector(`[data-filter-key="${offenSchluessel}"]`);if(wieder){wieder.classList.add('open');const liste=wieder.querySelector('.filter-menu');if(liste)liste.scrollTop=offenScroll}}}
-function todoMatches(todo,type){const selected=filters[type];return(!selected.status.size||selected.status.has(todo.statusId))&&(!selected.area.size||selected.area.has(todo.areaId))}
 // Heutiges Datum im Format des Datumsfelds (JJJJ-MM-TT), in Ortszeit.
 function heuteIso(){
  const heute=new Date();
@@ -5131,12 +4795,6 @@ function istFristVorbei(datum){
 }
 // Eine Aufgabe ist ueberfaellig, wenn ihre Deadline vor heute liegt und sie
 // noch nicht erledigt ist.
-function istUeberfaellig(eintrag){
- if(!istFristVorbei(eintrag&&eintrag.deadline))return false;
- if(eintrag._kind==='subtask')return !isSubtaskDone(eintrag);
- if(eintrag.personId!==undefined&&eintrag.personId!=='')return !todoIsCompleted(eintrag,'delegated');
- return !todoIsCompleted(eintrag,'own');
-}
 // Einheitliches Datumsfeld fuer Karten und Unteraufgaben (Aufbau und Gruende
 // siehe .datum-feld im Stil). Mit "erledigt" wird zusaetzlich die
 // Ueberfaelligkeit angezeigt - ohne bleibt das Feld neutral.
@@ -5157,27 +4815,6 @@ function aktualisiereDatumsfeld(eingabe){
  if(!feld)return;
  feld.classList.toggle('is-empty',!eingabe.value);
  if(feld.dataset.frist)feld.classList.toggle('is-overdue',feld.dataset.frist==='offen'&&istFristVorbei(eingabe.value));
-}
-function renderTodoRow(todo,type,{draggable=false}={}){
- ensureTodoDoneStatus(type);
- const completed=todoIsCompleted(todo,type);
- return`<div class="todo-row${completed?' completed':''}"
-             data-todo-id="${esc(todo.id)}" data-todo-type="${esc(type)}" draggable="${draggable}">
-  <div>
-   <input class="inline title-input-inline" data-todo-field="title"
-          value="${esc(todo.title)}" placeholder="Bezeichnung">
-   <select class="mini-select" data-todo-field="areaId">${selectOptions(type,'areas',todo.areaId,{custom:true})}</select>
-  </div>
-  <textarea class="inline summary-input" data-todo-field="summary"
-            rows="2" placeholder="Anmerkungen">${esc(todo.summary)}</textarea>
-  ${datumsfeldHtml(todo.deadline,'data-todo-field="deadline"',{erledigt:completed})}
-  <select class="status-select" data-todo-field="statusId"
-          style="${statusStyle(type,todo.statusId)}">${selectOptions(type,'statuses',todo.statusId)}</select>
-  <div class="actions">
-   <button type="button" class="icon open-btn" data-action="open-todo" title="Aufgabe öffnen" aria-label="Aufgabe öffnen">${SYMBOL_OEFFNEN}</button>
-   <button type="button" class="icon delete-btn" data-action="delete-todo" title="Aufgabe löschen" aria-label="Aufgabe löschen">${symbol('x')}</button>
-  </div>
- </div>`;
 }
 
 function workPriorityOptions(){return[option(RECURRING_PRIORITY_ID,'Wiederkehrend'),...options('tasks','priorities')]}
@@ -5478,50 +5115,6 @@ function deleteWorkSubtask(id,workId=current.workId){
  renderTasks();
 }
 
-function renderOwn(){
- renderFilter('#own-filters','own',['status','area']);
- const active=filters.own.status.size||filters.own.area.size;
-
- if(active){
-  const items=state.ownTodos.filter(todo=>todoMatches(todo,'own'));
-  $('#own-groups').innerHTML=`<div class="list">${items.map(todo=>renderTodoRow(todo,'own')).join('')||'<div class="empty">Keine Treffer.</div>'}</div>`;
-  $('#own-filters .filter-info').textContent=`${items.length} Treffer`;
-  growAll();
-  return;
- }
-
- $('#own-filters .filter-info').textContent='';
- const groups=[...options('own','priorities'),{id:'__completed__',label:'Erledigt'}];
-
- $('#own-groups').innerHTML=groups.map(group=>{
-  const completed=group.id==='__completed__';
-  const items=state.ownTodos.filter(todo=>
-   completed
-    ?todoIsCompleted(todo,'own')
-    :!todoIsCompleted(todo,'own')&&todo.priorityId===group.id
-  );
-  const open=!completed||isCompletedOpen('own');
-
-  return`<section class="group own ${completed?'completed-group':''}" data-own-drop="${esc(group.id)}">
-   <div class="group-head">
-    <h3>${esc(group.label)}</h3>
-    <div class="group-meta">
-     <span class="count">${items.length}</span>
-     ${completed
-      ?`<button type="button" class="completed-toggle${open?' is-open':''}" data-action="toggle-completed"
-          data-completed-section="own" aria-expanded="${open}">${symbol('chevron')}</button>`
-      :`<button type="button" class="quick-add" data-action="quick-own"
-          data-priority-id="${esc(group.id)}" title="Neu in dieser Kategorie" aria-label="Neu in dieser Kategorie">${symbol('plus')}</button>`
-     }
-    </div>
-   </div>
-   <div class="list completed-list" ${completed&&!open?'hidden':''}>
-    ${items.map(todo=>renderTodoRow(todo,'own',{draggable:true})).join('')||'<div class="empty">Keine Aufgaben.</div>'}
-   </div>
-  </section>`;
- }).join('');
- growAll();
-}
 
 // ── Delegated-Ansicht: Hilfsfunktionen ─────────────────────────────────────
 // Erzeugt einen eindeutigen Schlüssel für jeden Eintrag in der Personen-Ansicht.
@@ -5736,117 +5329,6 @@ function renderDelegated(){
  growAll();
 }
 
-function subtaskKind(task){return optionKind('subtasks',task.statusId)}
-function projectStatusKind(project){
- const tasks=project.subtasks||[];
- if(!tasks.length)return'open';
- if(tasks.every(task=>subtaskKind(task)==='done'))return'done';
- if(tasks.some(task=>subtaskKind(task)==='active'))return'active';
- return'open';
-}
-function projectStatusOption(project){
- const kind=projectStatusKind(project);
- return options('projects','statuses').find(item=>item.kind===kind)
-  ||options('projects','statuses')[0]
-  ||status('missing','Unbekannt','#eeeeee','open');
-}
-function projectMatches(project){
- const statusId=projectStatusOption(project).id;
- return(!filters.projects.status.size||filters.projects.status.has(statusId))
-  &&(!filters.projects.area.size||filters.projects.area.has(project.areaId));
-}
-function renderProjectSubtask(task,{detail=false}={}){
- const rowClass=detail?'subtask-row':'project-inline-subtask';
- const titleClass=detail?'subtask-title':'project-inline-title';
-
- return`<div class="${rowClass}" data-subtask-id="${esc(task.id)}">
-  <textarea class="${titleClass}" data-subtask-field="title" placeholder="Bezeichnung">${esc(task.title)}</textarea>
-  <textarea class="subtask-summary" data-subtask-field="summary" placeholder="Anmerkungen">${esc(task.summary)}</textarea>
-  <select data-subtask-field="personId">${selectOptions('subtasks','people',task.personId,{custom:true})}</select>
-  ${datumsfeldHtml(task.deadline,'data-subtask-field="deadline"')}
-  <select class="status-select" data-subtask-field="statusId"
-          style="${statusStyle('subtasks',task.statusId)}">${selectOptions('subtasks','statuses',task.statusId)}</select>
-  <button type="button" class="icon delete-btn" data-action="delete-subtask" title="Unteraufgabe löschen" aria-label="Unteraufgabe löschen">${symbol('x')}</button>
- </div>`;
-}
-function renderProjectRow(project){
- const expanded=expandedProjectIds.has(project.id);
-
- return`<article class="project-card project-row ${expanded?'expanded':''}"
-                 data-project-id="${esc(project.id)}" draggable="true">
-  <div class="project-preview">
-   <div class="project-meta">
-    <input class="inline title-input-inline" data-project-field="title"
-           value="${esc(project.title)}" placeholder="Bezeichnung">
-    <select class="mini-select" data-project-field="areaId">${selectOptions('projects','areas',project.areaId,{custom:true})}</select>
-   </div>
-
-   <textarea class="project-note" data-project-field="summary"
-             placeholder="Anmerkungen">${esc(project.summary)}</textarea>
-
-   <div class="project-actions">
-    <button type="button" class="icon open-btn" data-action="open-project" title="Projekt öffnen" aria-label="Projekt öffnen">${SYMBOL_OEFFNEN}</button>
-    <button type="button" class="icon delete-btn" data-action="delete-project" title="Projekt löschen" aria-label="Projekt löschen">${symbol('x')}</button>
-    <button type="button" class="project-expand-btn" data-action="toggle-project-expand">
-     ${expanded?'Zuklappen':'Aufklappen'}
-    </button>
-   </div>
-  </div>
-
-  <div class="project-expanded">
-   ${(project.subtasks||[]).length
-    ?project.subtasks.map(task=>renderProjectSubtask(task)).join('')
-    :'<div class="empty">Noch keine Unteraufgaben.</div>'
-   }
-   <button type="button" class="project-inline-add" data-action="add-inline-subtask">${symbol('plus')}Unteraufgabe hinzufügen</button>
-  </div>
- </article>`;
-}
-function renderProjects(){
- renderFilter('#project-filters','projects',['status','area']);
- const filtersActive=filters.projects.status.size||filters.projects.area.size;
-
- if(filtersActive){
-  const items=state.projects.filter(projectMatches);
-  $('#project-groups').innerHTML=`<div class="list">${items.map(renderProjectRow).join('')||'<div class="empty">Keine Treffer.</div>'}</div>`;
-  $('#project-filters .filter-info').textContent=`${items.length} Treffer`;
-  growAll();
-  return;
- }
-
- $('#project-filters .filter-info').textContent='';
- const groups=[...options('projects','priorities'),{id:'__completed__',label:'Erledigt'}];
-
- $('#project-groups').innerHTML=groups.map(group=>{
-  const completed=group.id==='__completed__';
-  const items=state.projects.filter(project=>
-   completed
-    ?projectStatusKind(project)==='done'
-    :projectStatusKind(project)!=='done'&&project.priorityId===group.id
-  );
-  const open=!completed||isCompletedOpen('projects');
-
-  return`<section class="group project ${completed?'completed-group':''}"
-                  data-project-drop="${esc(group.id)}">
-   <div class="group-head">
-    <h3>${esc(group.label)}</h3>
-    <div class="group-meta">
-     <span class="count">${items.length}</span>
-     ${completed
-      ?`<button type="button" class="completed-toggle${open?' is-open':''}" data-action="toggle-completed"
-          data-completed-section="projects" aria-expanded="${open}">${symbol('chevron')}</button>`
-      :`<button type="button" class="quick-add" data-action="quick-project"
-          data-priority-id="${esc(group.id)}" title="Neu in dieser Kategorie" aria-label="Neu in dieser Kategorie">${symbol('plus')}</button>`
-     }
-    </div>
-   </div>
-   <div class="list completed-list" ${completed&&!open?'hidden':''}>
-    ${items.map(renderProjectRow).join('')||'<div class="empty">Keine Projekte.</div>'}
-   </div>
-  </section>`;
- }).join('');
- growAll();
-}
 
 function renderSettings(){
  const groups=[
@@ -5976,7 +5458,7 @@ function renderAccountInfo(){
    : 'Nicht angemeldet';
  }
 }
-function renderAll(){zeichneBackupHinweis();renderTheme();renderBrand();renderNav();renderNotes();renderTasks();if(!state.config.deletedPages.includes('own'))renderOwn();renderDelegated();if(!state.config.deletedPages.includes('projects'))renderProjects();renderHome();renderSettings();renderThemeSettings();renderAccountInfo();renderVault();renderHistoryButtons()}
+function renderAll(){zeichneBackupHinweis();renderTheme();renderBrand();renderNav();renderNotes();renderTasks();renderDelegated();renderHome();renderSettings();renderThemeSettings();renderAccountInfo();renderVault();renderHistoryButtons()}
 
 function createNote(){
  const note={id:uid(),title:'',area:'',content:'',archived:false,pinned:false,openedAt:now(),updatedAt:now()};
@@ -6381,110 +5863,6 @@ function deleteTodo(id,type){const list=type==='own'?state.ownTodos:state.delega
 // Legt ein neues Projekt im bisherigen Projektbereich an.
 // Der Bereich ist bei diesem Nutzer geloescht; die Funktion bleibt fuer
 // Zustaende erhalten, in denen der Reiter noch vorhanden ist.
-function createProject({open=true,priorityId=null}={}){
- const projekt={
-  id:uid(),
-  title:'',
-  summary:'',
-  areaId:options('projects','areas')[0]?.id||'',
-  priorityId:priorityId||options('projects','priorities')[0]?.id||'',
-  statusId:options('projects','statuses')[0]?.id||'',
-  deadline:'',
-  subtasks:[],
-  updatedAt:now()
- };
- commit(()=>state.projects.unshift(projekt));
- if(open)openProject(projekt.id);
-}
-function openProject(id){
- const project=state.projects.find(item=>item.id===id);
- if(!project)return;
-
- current.projectId=id;
- $('#project-title').value=project.title;
- $('#project-summary').value=project.summary;
- $('#project-area').innerHTML=selectOptions('projects','areas',project.areaId,{custom:true});
- $('#project-priority').innerHTML=selectOptions('projects','priorities',project.priorityId);
- $('#project-deadline').value=project.deadline;
- renderSubtasks();
- openOverlay('project');
-}
-function saveCurrentProject(){
- const project=state.projects.find(item=>item.id===current.projectId);
- if(!project)return;
-
- project.title=$('#project-title').value.trim();
- project.summary=$('#project-summary').value;
- project.areaId=$('#project-area').value;
- project.priorityId=$('#project-priority').value;
- project.deadline=$('#project-deadline').value;
- project.updatedAt=now();
- saveState();
-}
-function deleteProject(id){
- const project=state.projects.find(item=>item.id===id);
- if(!project||!confirm(`Soll „${project.title||'dieses Projekt'}“ wirklich gelöscht werden? Alle Unteraufgaben werden ebenfalls gelöscht.`))return;
- expandedProjectIds.delete(id);
- commit(()=>state.projects=state.projects.filter(item=>item.id!==id));
- if(current.projectId===id){current.projectId=null;if($('#project-overlay').classList.contains('open'))closeOverlays()}
-}
-function resolveSubtaskContext(element){
- const projectId=element.closest('[data-project-id]')?.dataset.projectId||current.projectId;
- const project=state.projects.find(item=>item.id===projectId);
- const subtaskId=element.closest('[data-subtask-id]')?.dataset.subtaskId;
- const task=project?.subtasks.find(item=>item.id===subtaskId);
- return{projectId,project,task};
-}
-function renderSubtasks(){
- const project=state.projects.find(item=>item.id===current.projectId);
- const list=$('#subtask-list');
-
- list.innerHTML=project?.subtasks?.length
-  ?project.subtasks.map(task=>renderProjectSubtask(task,{detail:true})).join('')
-  :'<div class="empty">Noch keine Unteraufgaben.</div>';
-
- growAll();
-}
-function addSubtask(projectId=current.projectId){
- const project=state.projects.find(item=>item.id===projectId);
- if(!project)return;
-
- commit(()=>{
-  project.subtasks.push({
-   id:uid(),
-   title:'',
-   summary:'',
-   personId:options('subtasks','people')[0]?.id||'',
-   deadline:'',
-   statusId:options('subtasks','statuses')[0]?.id||'',
-   updatedAt:now()
-  });
-  project.updatedAt=now();
- });
-
- if(projectId===current.projectId&&$('#project-overlay').classList.contains('open')){
-  renderSubtasks();
- }
- expandedProjectIds.add(projectId);
- renderProjects();
-}
-function deleteSubtask(id,projectId=current.projectId){
- const project=state.projects.find(item=>item.id===projectId);
- const task=project?.subtasks.find(item=>item.id===id);
- if(!project||!task)return;
- const description=task.title?.trim()?`die Unteraufgabe „${task.title.trim()}“`:'diese Unteraufgabe';
- if(!confirm(`Soll ${description} wirklich gelöscht werden?`))return;
-
- commit(()=>{
-  project.subtasks=project.subtasks.filter(item=>item.id!==id);
-  project.updatedAt=now();
- });
-
- if(projectId===current.projectId&&$('#project-overlay').classList.contains('open')){
-  renderSubtasks();
- }
- renderProjects();
-}
 
 function usageCount(section,group,id){
  if(section!=='shared')return 0;
@@ -9917,7 +9295,6 @@ function openNavContextMenu(page,clientX,clientY){
  if(state.config.deletedPages.includes(page))return;
  const menu=$('#nav-context-menu');
  if(!menu)return;
- const canDelete=DELETABLE_LEGACY_PAGES.has(page);
  menu.dataset.page=page;
  const istOffen=page===activePage;
  const istZweite=page===secondaryPage;
@@ -9925,8 +9302,7 @@ function openNavContextMenu(page,clientX,clientY){
  const teilbar=!document.body.classList.contains('mobile')&&!istOffen;
  menu.innerHTML=`<button type="button" role="menuitem" data-nav-context-action="rename">Reiter umbenennen</button>`+
   (teilbar&&!istZweite?`<button type="button" role="menuitem" data-nav-context-action="split-open">Zusätzlich öffnen</button>`:'')+
-  (istZweite?`<button type="button" role="menuitem" data-nav-context-action="split-close">Geteilte Ansicht beenden</button>`:'')+
-  (canDelete?`<button type="button" role="menuitem" class="danger-action" data-nav-context-action="delete">Reiter dauerhaft löschen</button>`:'');
+  (istZweite?`<button type="button" role="menuitem" data-nav-context-action="split-close">Geteilte Ansicht beenden</button>`:'');
  menu.hidden=false;
  menu.style.left='0px';
  menu.style.top='0px';
@@ -9944,31 +9320,7 @@ function renameNavPage(page){
  saveState();
  renderAll();
 }
-function deleteLegacyPage(page){
- if(!DELETABLE_LEGACY_PAGES.has(page)||state.config.deletedPages.includes(page))return;
- const label=pageLabel(page);
- const count=page==='own'?state.ownTodos.length:state.projects.length;
- const dataLabel=page==='own'?'Aufgaben':'Projekte';
- const confirmed=confirm(`Der Reiter „${label}“ und ${count} darin gespeicherte ${dataLabel} werden dauerhaft gelöscht. Diese Löschung kann innerhalb des Dashboards nicht rückgängig gemacht werden. Vorher sollte ein Backup exportiert worden sein. Wirklich löschen?`);
- if(!confirmed)return;
- if(page==='own')state.ownTodos=[];
- if(page==='projects'){
-  state.projects=[];
-  expandedProjectIds.clear();
-  current.projectId=null;
-  if($('#project-overlay')?.classList.contains('open'))closeOverlays();
- }
- state.config.deletedPages=[...new Set([...state.config.deletedPages,page])];
- state.config.navOrder=state.config.navOrder.filter(entry=>entry!==page);
- historyPast=[];
- historyFuture=[];
- if(activePage===page)activePage=state.config.navOrder.includes('tasks')?'tasks':state.config.navOrder[0];
- saveState();
- closeNavContextMenu();
- renderAll();
-}
 function updateInlineTodo(element){const row=element.closest('[data-todo-id]');const type=row.dataset.todoType;const todo=(type==='own'?state.ownTodos:state.delegatedTodos).find(item=>item.id===row.dataset.todoId);if(!todo)return;const field=element.dataset.todoField;if(['areaId','personId'].includes(field)){const group=field==='areaId'?'areas':'people';const value=handleCustomSelect(element,type,group);if(value===null){renderAll();return}todo[field]=value}else if(field==='statusId'){setTodoStatus(todo,type,element.value)}else{todo[field]=element.value;if(field==='priorityId')todo.previousPriorityId=todo.priorityId}todo.updatedAt=now();saveState()}
-function updateInlineProject(element){const row=element.closest('[data-project-id]');const project=state.projects.find(item=>item.id===row.dataset.projectId);if(!project)return;const field=element.dataset.projectField;if(field==='areaId'){const value=handleCustomSelect(element,'projects','areas');if(value===null){renderAll();return}project.areaId=value}else project[field]=element.value;project.updatedAt=now();saveState()}
 
 function renderNoteColors(){
  $('#note-color-buttons').innerHTML=state.config.noteColors.map(color=>
@@ -10084,7 +9436,6 @@ document.addEventListener('click',event=>{
  if(navContextAction){
   const page=navContextAction.closest('#nav-context-menu')?.dataset.page;
   if(page&&navContextAction.dataset.navContextAction==='rename')renameNavPage(page);
-  if(page&&navContextAction.dataset.navContextAction==='delete')deleteLegacyPage(page);
   if(page&&navContextAction.dataset.navContextAction==='split-open'){
    secondaryPage=page;
    renderNav();
@@ -10122,7 +9473,7 @@ document.addEventListener('click',event=>{
  if(!event.target.closest('.filter'))closeFilters();
  const reset=event.target.closest('[data-reset-filter]');if(reset){const section=reset.dataset.resetFilter;Object.values(filters[section]).forEach(set=>set.clear());renderAll();return}
  const action=event.target.closest('[data-action]');if(action){
-  const noteCard=action.closest('[data-note-id]'),todoRow=action.closest('[data-todo-id]'),projectRow=action.closest('[data-project-id]'),subtaskRow=action.closest('[data-subtask-id]');
+  const noteCard=action.closest('[data-note-id]'),todoRow=action.closest('[data-todo-id]');
   switch(action.dataset.action){
    case'open-note':openNote(noteCard.dataset.noteId);break;
    case'delete-note':deleteNote(noteCard.dataset.noteId);break;
@@ -10216,22 +9567,7 @@ document.addEventListener('click',event=>{
     deleteWorkSubtask(subtaskId,workId);
     break;
    }
-   case'quick-own':createTodo('own',{open:false,priorityId:action.dataset.priorityId,completed:action.dataset.priorityId==='__completed__'});break;
    case'quick-delegated':createTodo('delegated',{open:false,personId:action.dataset.personId});break;
-   case'open-project':openProject(projectRow.dataset.projectId);break;
-   case'delete-project':deleteProject(projectRow.dataset.projectId);break;
-   case'toggle-project-expand':{
-    const id=projectRow.dataset.projectId;
-    expandedProjectIds.has(id)?expandedProjectIds.delete(id):expandedProjectIds.add(id);
-    renderProjects();
-    break;
-   }
-   case'add-inline-subtask':addSubtask(projectRow.dataset.projectId);break;
-   case'quick-project':createProject({open:false,priorityId:action.dataset.priorityId});break;
-   case'delete-subtask':deleteSubtask(
-    subtaskRow.dataset.subtaskId,
-    projectRow?.dataset.projectId||current.projectId
-   );break;
    case'add-option':addSettingOption(action.dataset.optionSection,action.dataset.optionGroup);break;
    case'delete-option':{const row=action.closest('[data-option-id]');deleteSettingOption(row.dataset.optionSection,row.dataset.optionGroup,row.dataset.optionId);break}
   }
@@ -10276,54 +9612,6 @@ document.addEventListener('change',event=>{
   return;
  }
  const todoField=event.target.closest('[data-todo-field]');if(todoField){beginEdit(`todo:${todoField.closest('[data-todo-id]').dataset.todoId}:${todoField.dataset.todoField}`);updateInlineTodo(todoField);endEdit();renderAll();return}
- const projectField=event.target.closest('[data-project-field]');
- if(projectField){
-  beginEdit(`project:${projectField.closest('[data-project-id]').dataset.projectId}:${projectField.dataset.projectField}`);
-  updateInlineProject(projectField);
-  endEdit();
-  renderProjects();
-  return;
- }
- const subtaskField=event.target.closest('[data-subtask-field]');
- if(subtaskField){
-  const{projectId,project,task}=resolveSubtaskContext(subtaskField);
-  if(!project||!task)return;
-
-  beginEdit(`subtask:${projectId}:${task.id}:${subtaskField.dataset.subtaskField}`);
-  const field=subtaskField.dataset.subtaskField;
-
-  if(field==='personId'){
-   const value=handleCustomSelect(subtaskField,'subtasks','people');
-   if(value===null){
-    if(projectId===current.projectId&&$('#project-overlay').classList.contains('open'))renderSubtasks();
-    renderProjects();
-    endEdit();
-    return;
-   }
-   task.personId=value;
-  }else{
-   task[field]=subtaskField.value;
-  }
-
-  task.updatedAt=now();
-  project.updatedAt=now();
-  saveState();
-  endEdit();
-
-  if(field==='statusId'){
-   subtaskField.style.cssText=statusStyle('subtasks',task.statusId);
-   renderProjects();
-  }
-
-  if(
-   projectId===current.projectId
-   &&$('#project-overlay').classList.contains('open')
-   &&field==='personId'
-  ){
-   renderSubtasks();
-  }
-  return;
- }
  const categoryVisibility=event.target.closest('[data-category-visibility]');
  if(categoryVisibility){
   const id=categoryVisibility.dataset.categoryVisibility;
@@ -10381,8 +9669,6 @@ document.addEventListener('change',event=>{
   return;
  }
  if(event.target.id==='work-priority'){saveCurrentWork();renderTasks();return}
- if(event.target.id==='project-area'){const value=handleCustomSelect(event.target,'projects','areas');if(value===null){openProject(current.projectId);return}event.target.value=value;saveCurrentProject();return}
- if(event.target.id==='project-priority'){saveCurrentProject();return}
 });
 
 document.addEventListener('input',event=>{
@@ -10408,28 +9694,10 @@ document.addEventListener('input',event=>{
   return;
  }
  const todoField=event.target.closest('[data-todo-field]');if(todoField&&['title','summary'].includes(todoField.dataset.todoField)){updateInlineTodo(todoField);return}
- const projectField=event.target.closest('[data-project-field]');
- if(projectField&&['title','summary'].includes(projectField.dataset.projectField)){
-  updateInlineProject(projectField);
-  return;
- }
- const subtaskField=event.target.closest('[data-subtask-field]');
- if(subtaskField&&['title','summary','deadline'].includes(subtaskField.dataset.subtaskField)){
-  const{project,task}=resolveSubtaskContext(subtaskField);
-  if(task&&project){
-   task[subtaskField.dataset.subtaskField]=subtaskField.value;
-   task.updatedAt=now();
-   project.updatedAt=now();
-   saveState();
-   if(['title','summary'].includes(subtaskField.dataset.subtaskField))autoGrow(subtaskField);
-  }
-  return;
- }
  const setting=event.target.closest('[data-setting-field="label"]');if(setting){const row=setting.closest('[data-option-id]');const item=options(row.dataset.optionSection,row.dataset.optionGroup).find(entry=>entry.id===row.dataset.optionId);if(item){item.label=setting.value;saveState()}return}
  if(['note-title','note-area'].includes(event.target.id)){scheduleCurrentNoteSave();return}
  if(['todo-title','todo-summary','todo-details'].includes(event.target.id)){saveCurrentTodo();return}
  if(['work-title','work-summary','work-deadline'].includes(event.target.id)){saveCurrentWork();return}
- if(['project-title','project-summary','project-deadline'].includes(event.target.id)){saveCurrentProject();return}
 });
 
 document.addEventListener('focusin',event=>{
@@ -10437,7 +9705,7 @@ document.addEventListener('focusin',event=>{
  const tracked=event.target.closest('input,textarea,select,[contenteditable="true"]');if(!tracked)return;
  if(tracked.id==='note-editor')return;
  let key=tracked.id||tracked.dataset.quickTodoField||tracked.dataset.todoField||tracked.dataset.workField||tracked.dataset.workSubtaskField||tracked.dataset.projectField||tracked.dataset.subtaskField||tracked.dataset.settingField;
- const container=tracked.closest('[data-quick-todo-id],[data-todo-id],[data-work-id],[data-work-subtask-id],[data-project-id],[data-subtask-id],[data-option-id]');if(container)key+=`:${container.dataset.quickTodoId||container.dataset.todoId||container.dataset.workId||container.dataset.workSubtaskId||container.dataset.projectId||container.dataset.subtaskId||container.dataset.optionId}`;
+ const container=tracked.closest('[data-quick-todo-id],[data-todo-id],[data-work-id],[data-work-subtask-id],[data-option-id]');if(container)key+=`:${container.dataset.quickTodoId||container.dataset.todoId||container.dataset.workId||container.dataset.workSubtaskId||container.dataset.projectId||container.dataset.subtaskId||container.dataset.optionId}`;
  beginEdit(key||'edit');
 });
 document.addEventListener('focusout',event=>{if(event.target.matches('input,textarea,select,[contenteditable="true"]'))endEdit()});
@@ -10555,12 +9823,6 @@ document.addEventListener('selectionchange',()=>{
 });
 
 // Drag & drop
-function todoGroupKey(todo,type){
- return todoIsCompleted(todo,type)?'__completed__':todo.priorityId;
-}
-function projectGroupKey(project){
- return projectStatusKind(project)==='done'?'__completed__':project.priorityId;
-}
 function reorderBefore(list,draggedId,targetId){
  const fromIndex=list.findIndex(item=>item.id===draggedId);
  const targetIndex=list.findIndex(item=>item.id===targetId);
@@ -10637,18 +9899,6 @@ document.addEventListener('dragstart',event=>{
   return;
  }
 
- const todoRow=event.target.closest('.todo-row[draggable="true"]');
- if(todoRow){
-  todoRow.classList.add('item-dragging');
-  event.dataTransfer.effectAllowed='move';
-  event.dataTransfer.setData('application/x-dashboard-item',JSON.stringify({
-   kind:'todo',
-   type:todoRow.dataset.todoType,
-   id:todoRow.dataset.todoId
-  }));
-  return;
- }
-
  const workRow=event.target.closest('.work-row[draggable="true"]');
  if(workRow){
   if(event.target.closest('input,textarea,select,button,[contenteditable="true"]')){event.preventDefault();return}
@@ -10656,19 +9906,6 @@ document.addEventListener('dragstart',event=>{
   event.dataTransfer.effectAllowed='move';
   event.dataTransfer.setData('application/x-dashboard-item',JSON.stringify({kind:'work',id:workRow.dataset.workId}));
   return;
- }
- const projectRow=event.target.closest('.project-row[draggable="true"]');
- if(projectRow){
-  if(event.target.closest('input,textarea,select,button,[contenteditable="true"]')){
-   event.preventDefault();
-   return;
-  }
-  projectRow.classList.add('item-dragging');
-  event.dataTransfer.effectAllowed='move';
-  event.dataTransfer.setData('application/x-dashboard-item',JSON.stringify({
-   kind:'project',
-   id:projectRow.dataset.projectId
-  }));
  }
 });
 // Wohin eine hereingezogene Datei gehoert: in den offenen Dialog oder die
@@ -10707,10 +9944,10 @@ document.addEventListener('dragover',event=>{
  const delegatedItemRow=event.target.closest('[data-delegated-key]');
  if(delegatedItemRow){event.preventDefault();delegatedItemRow.classList.add('item-drop-target')}
 
- const itemRow=event.target.closest('.todo-row[draggable="true"],.work-row[draggable="true"],.project-row[draggable="true"]');
+ const itemRow=event.target.closest('.work-row[draggable="true"]');
  if(itemRow){event.preventDefault();itemRow.classList.add('item-drop-target')}
 
- const group=event.target.closest('[data-work-drop],[data-own-drop],[data-project-drop]');
+ const group=event.target.closest('[data-work-drop]');
  if(group){event.preventDefault();group.classList.add('item-group-target')}
 });
 document.addEventListener('dragleave',event=>{
@@ -10719,8 +9956,8 @@ document.addEventListener('dragleave',event=>{
  event.target.closest('[data-work-subtask-id]')?.classList.remove('subtask-drop-target');
  event.target.closest('.note-card')?.classList.remove('item-drop-target');
  event.target.closest('[data-delegated-key]')?.classList.remove('item-drop-target');
- event.target.closest('.todo-row,.work-row,.project-row')?.classList.remove('item-drop-target');
- event.target.closest('[data-work-drop],[data-own-drop],[data-project-drop]')?.classList.remove('item-group-target');
+ event.target.closest('.work-row')?.classList.remove('item-drop-target');
+ event.target.closest('[data-work-drop]')?.classList.remove('item-group-target');
 });
 document.addEventListener('dragleave',event=>{
  if(!event.relatedTarget)$$('.anhang-bereich.zieh-ziel').forEach(bereich=>bereich.classList.remove('zieh-ziel'));
@@ -10821,18 +10058,6 @@ document.addEventListener('drop',event=>{
   return;
  }
 
- const targetTodoRow=event.target.closest('.todo-row[draggable="true"]');
- if(payload.kind==='todo'&&targetTodoRow&&targetTodoRow.dataset.todoType===payload.type){
-  event.preventDefault();
-  const list=payload.type==='own'?state.ownTodos:state.delegatedTodos;
-  const dragged=list.find(item=>item.id===payload.id);
-  const target=list.find(item=>item.id===targetTodoRow.dataset.todoId);
-  if(dragged&&target&&todoGroupKey(dragged,payload.type)===todoGroupKey(target,payload.type)){
-   commit(()=>reorderBefore(list,payload.id,target.id));
-  }
-  return;
- }
-
  const targetWorkRow=event.target.closest('.work-row[draggable="true"]');
  if(payload.kind==='work'&&targetWorkRow){
   event.preventDefault();
@@ -10841,18 +10066,8 @@ document.addEventListener('drop',event=>{
   if(dragged&&target&&workGroupKey(dragged)===workGroupKey(target))commit(()=>reorderBefore(state.workItems,payload.id,target.id));
   return;
  }
- const targetProjectRow=event.target.closest('.project-row[draggable="true"]');
- if(payload.kind==='project'&&targetProjectRow){
-  event.preventDefault();
-  const dragged=state.projects.find(item=>item.id===payload.id);
-  const target=state.projects.find(item=>item.id===targetProjectRow.dataset.projectId);
-  if(dragged&&target&&projectGroupKey(dragged)===projectGroupKey(target)){
-   commit(()=>reorderBefore(state.projects,payload.id,target.id));
-  }
-  return;
- }
 
- const group=event.target.closest('[data-work-drop],[data-own-drop],[data-project-drop]');
+ const group=event.target.closest('[data-work-drop]');
  if(!group)return;
  event.preventDefault();
 
@@ -10874,42 +10089,7 @@ document.addEventListener('drop',event=>{
   return;
  }
 
- if(payload.kind==='todo'){
-  const type=payload.type;
-  const groupId=group.dataset.ownDrop;
-  if(type!=='own'||!groupId)return;
 
-  commit(()=>{
-   const list=type==='own'?state.ownTodos:state.delegatedTodos;
-   const todo=list.find(item=>item.id===payload.id);
-   if(!todo)return;
-
-   if(groupId==='__completed__'){
-    const done=todoDoneStatus(type);
-    if(done)setTodoStatus(todo,type,done.id);
-   }else{
-    if(todoIsCompleted(todo,type)){
-     const open=todoOpenStatus(type);
-     if(open)setTodoStatus(todo,type,open.id);
-    }
-    todo.priorityId=groupId;
-    todo.previousPriorityId=groupId;
-   }
-   todo.updatedAt=now();
-  });
-  return;
- }
-
- if(payload.kind==='project'){
-  const groupId=group.dataset.projectDrop;
-  if(!groupId||groupId==='__completed__')return;
-  commit(()=>{
-   const project=state.projects.find(item=>item.id===payload.id);
-   if(!project||projectStatusKind(project)==='done')return;
-   project.priorityId=groupId;
-   project.updatedAt=now();
-  });
- }
 });
 
 
@@ -11233,7 +10413,6 @@ bind('#archive-toggle','click',()=>{
 
 
 bind('#add-work-subtask-btn','click',()=>addWorkSubtask(current.workId));
-bind('#add-subtask-btn','click',()=>addSubtask(current.projectId));
 bind('#undo-btn','mousedown',event=>{
  if(noteDetailOpen()||document.activeElement===$('#quick-note-editor'))event.preventDefault();
 });
@@ -11279,7 +10458,6 @@ bind('#settings-overlay','click',event=>{
  commit(()=>{state.config.shared.mailTemplate={betreff:'',text:''}});
 });
 bind('#delete-work-detail','click',()=>current.workId&&deleteWorkItem(current.workId));
-bind('#delete-project-detail','click',()=>current.projectId&&deleteProject(current.projectId));
 $$('[data-note-command]').forEach(button=>{
  button.addEventListener('mousedown',event=>event.preventDefault());
  button.addEventListener('click',()=>noteCommand(button.dataset.noteCommand));
@@ -11433,7 +10611,6 @@ window.__dashboardTest={
  ensureSupabaseLibrary,
  getDiagnostics:()=>[...diagnostics],
  ensureTodoDoneStatus,
- projectStatusKind,
  workItemType,
  workIsCompleted,
  renderWorkItemRow,
@@ -11446,14 +10623,12 @@ window.__dashboardTest={
  deleteWorkSubtask,
  setWorkStatus,
  confirmWorkCompletion,
- renderProjectRow,
  collectSearchIndex,
  schliesseDialoge,
  renderDelegated,
  datumsfeldHtml,
  renderNoteCard,
  renderTheme,
- renderTodoRow,
  applyMobileMode,
  ensureTitleFontLoaded,
  sectionConfig,
@@ -11469,7 +10644,6 @@ window.__dashboardTest={
  saveCurrentTodo,
  beendeTodoBearbeitung,
  todoIstLeer,
- istUeberfaellig,
  baueMailVorlage,
  anredeFuerPerson,
  unterschriftName,
