@@ -1515,8 +1515,9 @@ body.mobile .option-row.person-option .option-email{grid-column:2}
 .work-inline-subtask{
  position:relative;
  display:grid;
- grid-template-columns:minmax(150px,.78fr) minmax(230px,1.3fr)
-                       150px 142px 155px 36px 36px;
+ grid-template-columns:calc(var(--work-titel) - 24px) minmax(80px,1fr)
+                       minmax(96px,150px) minmax(108px,142px)
+                       var(--status-width) 36px 36px;
  gap:8px;
  align-items:start;
  padding:8px 0 8px 16px;
@@ -1555,9 +1556,6 @@ body.mobile .option-row.person-option .option-email{grid-column:2}
 .work-inline-subtask textarea,
 .work-inline-subtask button{cursor:auto}
 .work-inline-subtask button{cursor:pointer}
-.work-inline-subtask+.work-inline-subtask{
- border-top:1px solid #edf1f5
-}
 .work-inline-subtask.subtask-dragging,
 .subtask-row.subtask-dragging{opacity:.42}
 .work-inline-subtask.subtask-drop-target,
@@ -1638,11 +1636,30 @@ body.mobile .option-row.person-option .option-email{grid-column:2}
  color:var(--muted)
 }
 
-@media(max-width:1180px){
- .work-preview{
-  grid-template-columns:minmax(150px,.72fr) minmax(260px,1.28fr)
-                        var(--status-width) auto
+/* Breit: Die Hauptaufgabe liegt im selben Raster wie ihre Unteraufgaben.
+   Die Bezeichnung endet auf derselben Linie, Status, Anhang und Loeschen
+   stehen genau uebereinander; Grossansicht und Aufklappen links davon. */
+.work-card{--work-titel:290px}
+@media(max-width:1280px){.work-card{--work-titel:230px}}
+@media(max-width:1120px){.work-card{--work-titel:180px}}
+.work-actions .sub-anhang{width:32px;height:32px}
+@media(min-width:981px){
+ body:not(.mobile) .work-preview{
+  grid-template-columns:var(--work-titel) minmax(0,1fr) 36px 36px
+                        var(--status-width) 36px 36px;
+  gap:8px
  }
+ body:not(.mobile) .work-preview>.work-actions{display:contents}
+ body:not(.mobile) .work-preview>.work-meta{grid-area:1/1}
+ body:not(.mobile) .work-preview>.work-note{grid-area:1/2}
+ body:not(.mobile) .work-preview .open-btn{grid-area:1/3}
+ body:not(.mobile) .work-preview .work-expand-btn{grid-area:1/4}
+ body:not(.mobile) .work-preview>.status-select{grid-area:1/5}
+ body:not(.mobile) .work-preview .sub-anhang{grid-area:1/6}
+ body:not(.mobile) .work-preview .delete-btn{grid-area:1/7}
+ body:not(.mobile) .work-preview .work-actions>*{width:36px;min-width:36px;height:36px;min-height:36px}
+ /* Die Bueroklammer mit Zaehler steht hier schon als Schalter in der Zeile. */
+ body:not(.mobile) .work-preview .anhang-marke{display:none}
 }
 @media(max-width:980px){
  .work-preview{grid-template-columns:minmax(0,1fr)}
@@ -2588,7 +2605,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 48.0 vom 02.12.2026, 17:00';
+const DASHBOARD_RELEASE='Dashboard 48.1 vom 02.12.2026, 17:15';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
@@ -4912,6 +4929,7 @@ function renderWorkItemRow(item){
    <div class="work-actions">
     <button type="button" class="icon open-btn" data-action="open-work"
             title="Großansicht öffnen" aria-label="Großansicht öffnen">${SYMBOL_OEFFNEN}</button>
+    ${unteraufgabeAnhangHtml(item.id,'nur-breit')}
     <button type="button" class="icon delete-btn" data-action="delete-work"
             title="Löschen" aria-label="Löschen">${symbol('x')}</button>
     <button type="button" class="icon work-expand-btn${expanded?' is-open':''}"
@@ -8506,12 +8524,12 @@ function zeichneAnhangBereich(art){
   });
  }
 }
-// Bueroklammer einer Unteraufgabe: ohne Anhang oeffnet sie gleich die
+// Bueroklammer einer Aufgabe oder Unteraufgabe in der Liste: ohne Anhang oeffnet sie gleich die
 // Dateiauswahl, mit Anhaengen eine kleine Liste.
-function unteraufgabeAnhangHtml(id){
+function unteraufgabeAnhangHtml(id,zusatz=''){
  const anzahl=anhaengeVon(id).length;
  const text=anzahl?`${anzahl===1?'1 Anhang':`${anzahl} Anhänge`} anzeigen`:'Datei anhängen';
- return `<button type="button" class="sub-anhang${anzahl?' hat':''}" data-sub-anhang="${esc(id)}" data-anhang-art="sub:${esc(id)}"${anzahl?'':' data-anhang-aktion="neu"'} title="${text}" aria-label="${text}">${SYMBOL_ANHANG}${anzahl?`<span>${anzahl}</span>`:''}</button>`;
+ return `<button type="button" class="sub-anhang${anzahl?' hat':''}${zusatz?` ${zusatz}`:''}" data-sub-anhang="${esc(id)}" data-anhang-art="sub:${esc(id)}"${anzahl?'':' data-anhang-aktion="neu"'} title="${text}" aria-label="${text}">${SYMBOL_ANHANG}${anzahl?`<span>${anzahl}</span>`:''}</button>`;
 }
 let subAnhangOffen=null;
 function schliesseSubAnhang(){
@@ -8554,7 +8572,9 @@ function oeffneSubAnhang(knopf){
 // Tauscht nur die Schalter aus, damit eine laufende Eingabe in der Zeile
 // nicht unterbrochen wird.
 function zeichneSubAnhaenge(){
- $$('[data-sub-anhang]').forEach(knopf=>{knopf.outerHTML=unteraufgabeAnhangHtml(knopf.dataset.subAnhang)});
+ $$('[data-sub-anhang]').forEach(knopf=>{
+  knopf.outerHTML=unteraufgabeAnhangHtml(knopf.dataset.subAnhang,knopf.classList.contains('nur-breit')?'nur-breit':'');
+ });
  zeichneSubAnhang();
 }
 function zeichneAnhangBereiche(){
