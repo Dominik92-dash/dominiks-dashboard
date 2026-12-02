@@ -1897,7 +1897,6 @@ a.anhang-name:hover span{text-decoration:underline}
 .sub-anhang .sym{width:16px;height:16px}
 .sub-anhang:hover{background:#f7fbff;color:var(--work-group-title)}
 .sub-anhang.hat{border-color:#c9dcf3;background:#f1f6fd;color:var(--work-group-title)}
-.sub-anhang.hat span{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--work-group-title);color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center}
 .subtask-row .sub-anhang{width:35px;height:35px}
 .sub-anhang-popup{position:fixed;z-index:1300;padding:10px;border:1px solid var(--border);border-radius:10px;background:#fff;box-shadow:0 12px 32px rgba(15,28,48,.22);font-size:13px}
 .sub-anhang-popup[hidden]{display:none}
@@ -1984,7 +1983,6 @@ body.mobile .work-meta-line .mini-select{grid-column:1;width:100%;max-width:none
 body.mobile .work-meta-line .mini-select:hover,
 body.mobile .work-meta-line .mini-select:focus{border-color:transparent;background-color:transparent}
 body.mobile .work-preview .work-meta-line .mini-select{border-right:1px solid #c5cfda}
-body.mobile .work-meta-line .meta-trenner{display:none}
 body.mobile .work-meta-line .meta-rechts{grid-column:2}
 body.mobile .work-meta-line>.anhang-marke{grid-column:2}
 body.mobile .delegated-card .work-meta-line>.delegated-origin{grid-column:1/-1;padding-left:0}
@@ -2031,6 +2029,126 @@ body.mobile .quick-todo-title{padding-left:3px}
 
 /* ── Mobil: Kopfbereich schiebt sich beim Scrollen bis auf die Reiter weg ── */
 body.mobile .sidebar{position:sticky;z-index:900;min-height:auto;height:auto;overflow:visible;padding:10px 12px 9px;border-right:0;border-bottom:1px solid var(--border);box-shadow:0 3px 12px rgba(28,39,49,.08);top:calc(-1 * var(--kopf-versatz,0px))}
+
+/* ==================================================================
+   Kompakte Darstellung: schmalere Zeilen, schlichte Schalter und
+   Status als schmale Marke.
+   ================================================================== */
+:root{--status-width:134px;--feld-hoehe:30px;--knopf:28px}
+.page-header h2{font-size:24px}
+.page-header p{font-size:14px}
+.group{padding:12px 12px 10px}
+.work-group .group-head{min-height:28px;margin-bottom:8px}
+.work-group .group-head h3{font-size:15px}
+.work-group .count{min-width:24px;height:22px;padding:0 7px;font-size:11.5px;font-weight:600;box-shadow:none}
+.work-group .quick-add,
+.work-group .completed-toggle{width:var(--knopf);height:var(--knopf);border-color:var(--border);border-radius:8px;box-shadow:none}
+.list{gap:8px}
+
+/* Zeilen */
+.work-card,.delegated-card,.quick-todo-row{box-shadow:none}
+.work-preview,.delegated-card{min-height:0;padding:7px 10px 7px 14px;gap:8px}
+.work-meta .title-input-inline{height:23px;padding:1px 4px;font-size:14px;font-weight:600}
+.work-meta-line .mini-select{height:20px}
+.delegated-card .work-meta-line{min-height:20px}
+.work-note{height:var(--feld-hoehe);min-height:var(--feld-hoehe);max-height:var(--feld-hoehe);padding:5px 10px;border-color:var(--border)}
+.quick-todo-row{min-height:0;padding:4px 8px 4px 12px}
+.quick-todo-title{height:28px;padding:4px 7px}
+
+/* Status als schmale Marke */
+.work-preview>.status-select,
+.delegated-card>.status-select,
+.work-inline-subtask>.status-select,
+.subtask-row>.status-select{height:26px;padding:0 26px 0 11px;border-radius:999px;font-size:12px;font-weight:400!important}
+.work-inline-subtask>.status-select{margin-top:2px}
+.subtask-row>.status-select{margin-top:2px}
+
+/* Schlichte Schalter: weiss, feiner Rand, Symbol in Blaugrau */
+.work-actions .icon,
+.work-actions .sub-anhang,
+.work-inline-subtask>.delete-btn,
+.work-inline-subtask>.sub-anhang,
+.subtask-row .delete-btn,
+.subtask-row .sub-anhang,
+.quick-todo-row .icon,
+.note-card .icon{
+ width:var(--knopf);min-width:var(--knopf);height:var(--knopf);min-height:var(--knopf);
+ border:1px solid var(--border);border-radius:8px;background:#fff;color:#3d5a80;box-shadow:none
+}
+.work-actions .icon:hover,
+.work-actions .sub-anhang:hover,
+.work-inline-subtask>.delete-btn:hover,
+.work-inline-subtask>.sub-anhang:hover,
+.subtask-row .delete-btn:hover,
+.subtask-row .sub-anhang:hover,
+.quick-todo-row .icon:hover,
+.note-card .icon:hover{background:#eef4fc}
+.work-actions .delete-btn,
+.work-inline-subtask>.delete-btn,
+.subtask-row .delete-btn,
+.quick-todo-row .delete-btn,
+.note-card .delete-btn{color:#b53a3a}
+.work-actions .delete-btn:hover,
+.work-inline-subtask>.delete-btn:hover,
+.subtask-row .delete-btn:hover,
+.quick-todo-row .delete-btn:hover,
+.note-card .delete-btn:hover{background:#fdf1f1;border-color:#f0c9c9}
+.sub-anhang.hat{border-color:#c9dcf3;background:#f1f6fd;color:var(--work-group-title)}
+.work-actions .icon .sym,.sub-anhang .sym,.work-inline-subtask>.delete-btn .sym{width:15px;height:15px}
+.work-actions{gap:6px}
+
+/* Unteraufgaben in der Liste */
+.work-inline-subtask{padding:4px 0 4px 16px}
+.work-inline-subtask textarea{height:var(--feld-hoehe);min-height:var(--feld-hoehe);padding:5px 10px}
+.work-inline-subtask>select{height:var(--feld-hoehe);line-height:28px}
+.work-inline-subtask>.status-select{height:26px;line-height:24px}
+.work-inline-subtask .datum-feld{--datum-hoehe:var(--feld-hoehe)}
+.work-inline-subtask>.delete-btn,.work-inline-subtask>.sub-anhang{margin-top:1px}
+.work-inline-subtask::after{top:19px}
+.work-inline-subtask:last-of-type::before{height:20px}
+.work-expanded{padding-top:3px;padding-bottom:8px}
+.work-inline-add{margin-top:4px;padding:5px 9px}
+.delegated-card .datum-feld{--datum-hoehe:var(--feld-hoehe)}
+
+/* Breit: gemeinsames Raster von Haupt- und Unteraufgabe mit schmalen Schaltern */
+@media(min-width:981px){
+ body:not(.mobile) .work-preview{
+  grid-template-columns:var(--work-titel) minmax(0,1fr) var(--knopf) var(--knopf)
+                        var(--knopf) var(--knopf) var(--status-width)
+ }
+ body:not(.mobile) .work-preview .work-actions>*{width:var(--knopf);min-width:var(--knopf);height:var(--knopf);min-height:var(--knopf)}
+}
+body:not(.mobile) .work-inline-subtask{
+ grid-template-columns:calc(var(--work-titel) - 24px) minmax(80px,1fr)
+                       var(--datum-breite) var(--datum-breite)
+                       var(--knopf) var(--knopf) var(--status-width)
+}
+/* Bezeichnung nur so breit wie die Zeile darunter (Bereich | Art); Name und
+   Deadline so schmal, dass ein Datum gerade hineinpasst. */
+.work-card{--work-titel:216px;--datum-breite:114px}
+@media(max-width:1280px){.work-card{--work-titel:216px}}
+@media(max-width:1120px){.work-card{--work-titel:180px}}
+.work-inline-subtask>select:not(.status-select){padding:0 2px 0 7px}
+.work-inline-subtask .datum-feld,.delegated-card .datum-feld{padding:0 7px}
+.work-inline-subtask .datum-feld.is-empty[data-empty-label]::after,
+.delegated-card .datum-feld.is-empty[data-empty-label]::after{left:7px}
+
+/* Mobil bleiben die Schalter gut treffbar. */
+body.mobile{--knopf:32px;--feld-hoehe:34px}
+body.mobile .work-preview>.status-select,
+body.mobile .delegated-card>.status-select,
+body.mobile .work-inline-subtask>.status-select{height:30px;min-height:30px}
+.work-group .empty{padding:12px}
+/* Vergebene Aufgaben: Status wie bei den ToDos ganz rechts */
+@media(min-width:981px){
+ body:not(.mobile) .delegated-card{grid-template-columns:240px minmax(0,1fr) 114px auto var(--status-width)}
+ body:not(.mobile) .delegated-card>.status-select{order:1}
+}
+@media(min-width:981px) and (max-width:1180px){
+ body:not(.mobile) .delegated-card{grid-template-columns:200px minmax(0,1fr) 114px auto var(--status-width)}
+}
+/* Aufklappen zeigt wie die Bueroklammer an, dass etwas darin steckt. */
+.work-actions .work-expand-btn.hat{border-color:#c9dcf3;background:#f1f6fd;color:var(--work-group-title)}
 </style>
 </head>
 <body>
@@ -2608,7 +2726,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 48.2 vom 02.12.2026, 17:30';
+const DASHBOARD_RELEASE='Dashboard 49.0 vom 02.12.2026, 18:00';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
@@ -4393,16 +4511,6 @@ function readableTextColor(color){
 
 // Mischt eine Farbe anteilig in Richtung Schwarz, fuer den Rahmen der
 // Statusfelder. Anteil 0 laesst die Farbe unveraendert.
-function darkenColor(color,anteil){
- const value=String(color||'').replace('#','').toLowerCase();
- if(!/^[0-9a-f]{6}$/i.test(value))return'#d7dfe8';
- const teil=i=>{
-  const n=parseInt(value.slice(i,i+2),16);
-  return Math.max(0,Math.min(255,Math.round(n*(1-anteil)))).toString(16).padStart(2,'0');
- };
- return'#'+teil(0)+teil(2)+teil(4);
-}
-
 // Liefert die Inline-Formatierung eines Statusfeldes: Hintergrund,
 // Rahmen und Schriftfarbe des jeweiligen Bearbeitungsstands.
 function statusStyle(section,id){
@@ -4412,9 +4520,11 @@ function statusStyle(section,id){
  const schrift=/^#[0-9a-f]{6}$/i.test(String(item.textColor||''))
   ?item.textColor
   :defaultStatusTextColor(hintergrund);
- return`background:${hintergrund};border-color:${darkenColor(hintergrund,.18)};color:${schrift}`;
+ return`background:${hintergrund};border-color:${schrift}73;color:${schrift}`;
 }
 
+// Das Personenfeld der Unteraufgaben ist schmal; lange Namen werden kleiner geschrieben.
+function personSchrift(id){const laenge=optionLabel('subtasks','people',id).length;return laenge>13?'10px':laenge>10?'11px':''}
 function optionById(section,group,id){return options(section,group).find(item=>item.id===id)||null}
 function optionLabel(section,group,id){return optionById(section,group,id)?.label||''}
 // Liefert die Art eines Bearbeitungsstands (open, active, done).
@@ -4598,7 +4708,8 @@ function syncWorkSubtaskTextareas(scope=document){
   const fields=[...row.querySelectorAll('textarea')];
   if(!fields.length)return;
   fields.forEach(field=>field.style.height='auto');
-  const height=Math.max(36,...fields.map(field=>field.scrollHeight));
+  const mindest=parseFloat(getComputedStyle(fields[0]).minHeight)||36;
+  const height=Math.max(mindest,...fields.map(field=>field.scrollHeight));
   fields.forEach(field=>field.style.height=`${height}px`);
  });
 }
@@ -4912,7 +5023,7 @@ function renderWorkSubtask(task,{detail=false,workId=''}={}){
  return`<div class="${rowClass}" data-work-id="${esc(workId)}" data-work-subtask-id="${esc(task.id)}" draggable="true">
   <textarea class="${titleClass}" rows="1" data-work-subtask-field="title" placeholder="Bezeichnung">${esc(task.title)}</textarea>
   <textarea class="subtask-summary" rows="1" data-work-subtask-field="summary" placeholder="Anmerkungen">${esc(task.summary)}</textarea>
-  <select data-work-subtask-field="personId">${selectOptions('subtasks','people',task.personId,{custom:true})}</select>
+  <select data-work-subtask-field="personId"${!detail&&personSchrift(task.personId)?` style="font-size:${personSchrift(task.personId)}"`:''}>${selectOptions('subtasks','people',task.personId,{custom:true})}</select>
   ${datumsfeldHtml(task.deadline,'data-work-subtask-field="deadline"')}
   <select class="status-select" data-work-subtask-field="statusId" style="${statusStyle('subtasks',task.statusId)}">${selectOptions('subtasks','statuses',task.statusId)}</select>
   ${unteraufgabeAnhangHtml(task.id)}
@@ -4925,7 +5036,7 @@ function renderWorkItemRow(item){
   <div class="work-preview">
    <div class="work-meta">
     <input class="inline title-input-inline" data-work-field="title" value="${esc(item.title)}" placeholder="Bezeichnung">
-    <div class="work-meta-line"><select class="mini-select" data-work-field="areaId">${selectOptions('tasks','areas',item.areaId,{custom:true})}</select><span class="meta-trenner">|</span><span class="meta-rechts"><span class="work-type-label">${workItemType(item)}</span>${anhangMarkeHtml(item.id)}</span></div>
+    <div class="work-meta-line"><select class="mini-select" data-work-field="areaId">${selectOptions('tasks','areas',item.areaId,{custom:true})}</select><span class="meta-rechts">${anhangMarkeHtml(item.id)}</span></div>
    </div>
    <textarea class="work-note" data-work-field="summary" placeholder="Anmerkungen">${esc(item.summary)}</textarea>
    <select class="status-select" data-work-field="statusId" style="${statusStyle('tasks',item.statusId)}">${selectOptions('tasks','statuses',item.statusId)}</select>
@@ -4935,7 +5046,7 @@ function renderWorkItemRow(item){
     ${unteraufgabeAnhangHtml(item.id,'nur-breit')}
     <button type="button" class="icon delete-btn" data-action="delete-work"
             title="Löschen" aria-label="Löschen">${symbol('x')}</button>
-    <button type="button" class="icon work-expand-btn${expanded?' is-open':''}"
+    <button type="button" class="icon work-expand-btn${expanded?' is-open':''}${(item.subtasks||[]).length?' hat':''}"
             data-action="toggle-work-expand"
             title="${expanded?'Zuklappen':'Unteraufgaben aufklappen'}"
             aria-label="${expanded?'Zuklappen':'Unteraufgaben aufklappen'}">${symbol('chevron')}</button>
@@ -8532,7 +8643,7 @@ function zeichneAnhangBereich(art){
 function unteraufgabeAnhangHtml(id,zusatz=''){
  const anzahl=anhaengeVon(id).length;
  const text=anzahl?`${anzahl===1?'1 Anhang':`${anzahl} Anhänge`} anzeigen`:'Datei anhängen';
- return `<button type="button" class="sub-anhang${anzahl?' hat':''}${zusatz?` ${zusatz}`:''}" data-sub-anhang="${esc(id)}" data-anhang-art="sub:${esc(id)}"${anzahl?'':' data-anhang-aktion="neu"'} title="${text}" aria-label="${text}">${SYMBOL_ANHANG}${anzahl?`<span>${anzahl}</span>`:''}</button>`;
+ return `<button type="button" class="sub-anhang${anzahl?' hat':''}${zusatz?` ${zusatz}`:''}" data-sub-anhang="${esc(id)}" data-anhang-art="sub:${esc(id)}"${anzahl?'':' data-anhang-aktion="neu"'} title="${text}" aria-label="${text}">${SYMBOL_ANHANG}</button>`;
 }
 let subAnhangOffen=null;
 function schliesseSubAnhang(){
@@ -9661,6 +9772,7 @@ document.addEventListener('change',event=>{
    const value=handleCustomSelect(workSubtaskField,'subtasks','people');
    if(value===null){if(workId===current.workId&&$('#work-overlay').classList.contains('open'))renderWorkSubtasks();renderTasks();endEdit();return}
    task.personId=value;
+   if(workSubtaskField.closest('.work-inline-subtask'))workSubtaskField.style.fontSize=personSchrift(value);
   }else task[field]=workSubtaskField.value;
   task.updatedAt=now();item.updatedAt=now();saveState();endEdit();
   // renderDelegated() ist nötig, weil erledigte Unteraufgaben auch im
