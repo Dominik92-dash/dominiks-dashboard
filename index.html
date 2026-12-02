@@ -2059,17 +2059,15 @@ body.mobile #page-home .page-header{display:none}
 body.mobile .rt-zeile{grid-template-columns:26px minmax(0,1fr) auto;gap:6px 9px;padding:9px 10px}
 body.mobile .rt-zeile .rt-text{grid-column:2/4}
 body.mobile .rt-zeile .rt-fortschritt,body.mobile .rt-zeile>span:empty{display:none}
-body.mobile .rt-zeile .rt-termin{grid-column:1/3;gap:7px}
+body.mobile .rt-zeile .rt-termin{grid-column:2}
 body.mobile .rt-zeile .rt-knoepfe{grid-column:3}
 body.mobile .rt-zeile.start{grid-template-columns:26px minmax(0,1fr)}
 body.mobile .rt-zeile.start .rt-text{grid-column:2}
-body.mobile .rt-zeile.start .rt-termin{grid-column:1/3}
 body.mobile .rt-titel{white-space:normal}
 body.mobile .rt-auf{padding:4px 12px 10px}
 body.mobile .rt-regel{grid-template-columns:minmax(0,1fr)}
-/* Mobil steht nur die Marke da, buendig mit dem Kreis. */
+/* Mobil steht nur die Marke da, auf einer Linie mit der Bezeichnung. */
 body.mobile .rt-datum{display:none}
-body.mobile .rt-haken,body.mobile .rt-punkt{justify-self:start}
 </style>
 </head>
 <body>
@@ -2668,7 +2666,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 51.2 vom 02.12.2026, 20:45';
+const DASHBOARD_RELEASE='Dashboard 51.3 vom 02.12.2026, 20:50';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
