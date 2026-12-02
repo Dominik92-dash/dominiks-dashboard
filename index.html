@@ -2663,7 +2663,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 51.9 vom 02.12.2026, 21:30';
+const DASHBOARD_RELEASE='Dashboard 52.0 vom 02.12.2026, 21:35';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
@@ -5674,9 +5674,11 @@ function rtZeileHtml(routine,{start=false}={}){
  </article>`;
 }
 function rtGruppeHtml(titel,symbolName,klasse,liste,leerText,typ){
+ const schluessel=`routines:${typ||'next'}`;
+ const offen=!isCategoryCollapsed(schluessel);
  return `<section class="group work-group">
-  <div class="group-head"><h3><span class="work-group-icon ${klasse}" aria-hidden="true">${symbol(symbolName)}</span><span>${esc(titel)}</span></h3><div class="group-meta"><span class="count">${liste.length}</span>${typ?`<button type="button" class="quick-add" data-rt="neu" data-rt-typ="${typ}" title="Neue Routine" aria-label="Neue Routine in ${esc(titel)}">${symbol('plus')}</button>`:''}</div></div>
-  <div class="list">${liste.length?liste.map(routine=>rtZeileHtml(routine)).join(''):`<div class="empty">${leerText}</div>`}</div>
+  <div class="group-head"><h3><span class="work-group-icon ${klasse}" aria-hidden="true">${symbol(symbolName)}</span><span>${esc(titel)}</span></h3><div class="group-meta"><span class="count">${liste.length}</span><button type="button" class="completed-toggle${offen?' is-open':''}" data-action="toggle-category" data-category-key="${schluessel}" aria-expanded="${offen}" title="${offen?'Zuklappen':'Aufklappen'}" aria-label="${esc(titel)} ${offen?'zuklappen':'aufklappen'}">${symbol('chevron')}</button>${typ?`<button type="button" class="quick-add" data-rt="neu" data-rt-typ="${typ}" title="Neue Routine" aria-label="Neue Routine in ${esc(titel)}">${symbol('plus')}</button>`:''}</div></div>
+  <div class="list"${offen?'':' hidden'}>${liste.length?liste.map(routine=>rtZeileHtml(routine)).join(''):`<div class="empty">${leerText}</div>`}</div>
  </section>`;
 }
 function renderRoutines(){
