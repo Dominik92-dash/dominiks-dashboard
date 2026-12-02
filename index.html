@@ -35,44 +35,7 @@
 .group{padding:14px;border:1px solid var(--category-border);border-radius:var(--radius)}.group.own{background:var(--own)}.group.project{background:var(--project)}.group.delegated-group{background:var(--delegated)}.group-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.group-head h3{margin:0;font-size:17px;color:var(--work-group-title)}.group-meta{display:flex;align-items:center;gap:8px}.count{font-size:12px;color:#365c7b}.empty{padding:21px;border:1px dashed var(--border);border-radius:10px;background:rgba(255,255,255,.7);text-align:center;color:var(--muted)}
 .inline{width:100%;padding:8px 9px;border:1px solid transparent;border-radius:7px;background:transparent}.inline:hover,.inline:focus{border-color:var(--border);background:#fff;outline:0}.title-input-inline{font-weight:700}.mini-select{display:block;width:auto;max-width:165px;height:25px;margin:2px 0 0 5px;padding:1px 22px 1px 4px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--muted);font-size:11px;font-weight:400}.mini-select:hover,.mini-select:focus{border-color:var(--border);background:#fff}.status-select{width:100%;padding:8px 9px;border:1px solid var(--border);border-radius:7px;background:#fff;font-weight:400}
 
-.project-inline-subtask{
- display:grid;
- grid-template-columns:minmax(150px,.9fr) minmax(210px,1.25fr) 160px 145px 155px auto;
- gap:8px;
- align-items:center;
- padding:9px;
- border:1px solid #b8c1ca;
- border-radius:9px;
- background:#fafbfc
-}
-.project-inline-subtask input,
-.project-inline-subtask select,
-.project-inline-subtask textarea{
- width:100%;
- min-width:0;
- padding:8px 9px;
- border:1px solid var(--border);
- border-radius:7px;
- background:#fff
-}
-.project-inline-subtask textarea{
- min-height:38px;
- max-height:54px;
- resize:vertical;
- font-size:12px;
- line-height:1.35
-}
-.project-inline-title{
- font-size:12px;
- font-weight:700
-}
-.project-inline-subtask select{
- height:35px;
- font-size:12px;
- font-weight:400
-}
-
-.overlay{display:none;position:fixed;z-index:100;inset:0 0 0 var(--sidebar);padding:29px;background:var(--bg);overflow:auto}.overlay.open{display:block}.shell{width:min(1100px,100%);min-height:calc(100vh - 58px);margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}.editor-head{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;padding:21px 23px 15px;border-bottom:1px solid var(--border)}.editor-head h2{margin:0}.title-large{width:100%;border:0;outline:0;background:transparent;font-size:27px;font-weight:700}.detail-body{padding:23px;display:grid;gap:19px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:7px}.field[hidden]{display:none!important}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid var(--border);border-radius:8px;background:#fff}.field textarea{min-height:100px;resize:vertical}.details-text{min-height:235px}.editor-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 23px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+.overlay{display:none;position:fixed;z-index:100;inset:0;padding:4vh 16px;background:rgba(15,28,48,.45);overflow:hidden;font-size:14px}.overlay.open{display:block}.shell{width:min(760px,100%);max-height:calc(100dvh - 8vh);margin:0 auto;background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden}#work-overlay .shell{width:min(1080px,100%)}.overlay h3{font-size:15px}.editor-head{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;flex:0 0 auto;padding:14px 20px 12px;border-bottom:1px solid var(--border)}.editor-head h2{margin:0}.title-large{width:100%;border:0;outline:0;background:transparent;font-size:20px;font-weight:700}.detail-body{flex:1 1 auto;min-height:0;overflow:auto;padding:18px 20px;display:grid;grid-auto-rows:max-content;gap:16px;align-content:start}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field[hidden]{display:none!important}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:600;color:#4b5866}.field input,.field select,.field textarea{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:#fff}.field textarea{min-height:84px;resize:vertical}.details-text{min-height:235px}.editor-foot{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto;padding:12px 20px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
 .toolbar{display:flex;flex-wrap:wrap;gap:7px;padding:11px 23px;border-bottom:1px solid var(--border);background:#fafbfc}
 .toolbar-group{display:flex;gap:5px;align-items:center;padding-right:8px;border-right:1px solid var(--border)}
 .toolbar-group:last-child{padding-right:0;border-right:0}
@@ -127,7 +90,7 @@
 .subtask-add:hover{background:#f7fbff}
 .subtask-row{
  display:grid;
- grid-template-columns:minmax(160px,1fr) minmax(220px,1.3fr) 165px 145px 170px auto;
+ grid-template-columns:minmax(160px,1fr) minmax(220px,1.3fr) 165px 145px 170px auto auto;
  gap:8px;
  align-items:start;
  padding:10px;
@@ -146,7 +109,7 @@
  background:#fff
 }
 .subtask-row textarea{
- min-height:38px;
+ min-height:35px;
  resize:none;
  overflow:hidden;
  line-height:1.35
@@ -164,7 +127,7 @@
  font-size:12px;
  font-weight:400
 }
-.settings-shell{width:min(1180px,100%)}.settings-body{display:grid;gap:12px;padding:16px}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(290px,1fr));gap:10px}.settings-group{padding:9px;border:1px solid var(--border);border-radius:8px}.settings-group h4{margin:0 0 7px;font-size:13px}.settings-hint{margin:-2px 0 7px;color:var(--muted);font-size:10px;line-height:1.35}.option-list{display:grid;gap:5px}.option-row{display:grid;grid-template-columns:23px minmax(120px,1fr) auto;gap:5px;align-items:center;padding:5px;background:#f7f8fa;border:1px solid var(--border);border-radius:8px;font-size:12px}.option-row.status-option{grid-template-columns:23px minmax(110px,1fr) 42px 42px 105px auto}
+.settings-shell{width:min(1100px,100%)}.settings-body{flex:1 1 auto;min-height:0;overflow:auto;display:grid;grid-auto-rows:max-content;gap:12px;padding:16px;align-content:start}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(290px,1fr));gap:10px}.settings-group{padding:9px;border:1px solid var(--border);border-radius:8px}.settings-group h4{margin:0 0 7px;font-size:13px}.settings-hint{margin:-2px 0 7px;color:var(--muted);font-size:10px;line-height:1.35}.option-list{display:grid;gap:5px}.option-row{display:grid;grid-template-columns:23px minmax(120px,1fr) auto;gap:5px;align-items:center;padding:5px;background:#f7f8fa;border:1px solid var(--border);border-radius:8px;font-size:12px}.option-row.status-option{grid-template-columns:23px minmax(110px,1fr) 42px 42px 105px auto}
 .option-row.person-option{grid-template-columns:23px minmax(132px,1.1fr) 104px minmax(168px,1.3fr) auto}.option-row.dragging{opacity:.35}.option-row.drop-target{outline:2px dashed var(--accent)}.option-row input[type=text],.option-row input[type=email],.option-row select{width:100%;padding:5px;border:1px solid var(--border);border-radius:6px;background:#fff;font-size:12px}.option-row input[type=color]{width:34px;height:27px;border:0;background:transparent}.add-option{margin-top:6px;padding:6px 8px;border:1px dashed var(--accent);border-radius:7px;background:#fff;color:var(--accent);font-size:11px;cursor:pointer}
 @media(max-width:1080px){.subtask-row{grid-template-columns:1fr 1fr}}
 /* Mobile layout is class-based so the toolbar toggle works on every viewport. */
@@ -233,27 +196,22 @@ body.mobile .mini-select{max-width:100%;margin-left:0}
 body.mobile .status-select{min-height:40px}
 
 body.mobile .overlay{
- inset:0;
  z-index:1200;
- padding:0;
- background:#fff
+ padding:10px
 }
 body.mobile .shell{
  width:100%;
- min-height:100dvh;
- border:0;
- border-radius:0;
- box-shadow:none
+ max-height:calc(100dvh - 20px)
 }
 body.mobile .editor-head{
- position:sticky;
- top:0;
- z-index:5;
  grid-template-columns:minmax(0,1fr) auto;
- padding:14px 13px 12px;
- background:#fff
+ padding:10px 12px
 }
-body.mobile .title-large{font-size:22px}
+body.mobile .title-large{font-size:18px}
+/* Unter 16 px vergroessert iOS die Ansicht beim Antippen eines Feldes. */
+body.mobile .overlay .field input,
+body.mobile .overlay .field select,
+body.mobile .overlay .field textarea{font-size:16px}
 body.mobile .close-btn{
  width:40px;
  height:40px
@@ -322,14 +280,6 @@ body.mobile .detail-grid>.field input,
 body.mobile .detail-grid>.field select,
 body.mobile .detail-grid>.field textarea{min-width:0;max-width:100%}
 
-body.mobile .project-inline-subtask{
- grid-template-columns:minmax(0,1fr);
- width:100%;
- min-width:0;
- max-width:100%;
- overflow:hidden
-}
-body.mobile .project-inline-subtask>*{grid-column:1;min-width:0;max-width:100%}
 
 @media(max-width:480px){
  body.mobile .page-header{flex-direction:column}
@@ -610,23 +560,28 @@ body.mobile .such-panel{max-height:calc(100dvh - 20px)}
 .archive-notes-list[hidden]{display:none}
 .note-card.archived{background:#eef0f2;border-color:var(--category-border);box-shadow:none}
 /* ------------------------------------------------------------------
-   Notizen: eingebettete Detailansicht
-   Die Notiz liegt innerhalb der Seite statt in einem Overlay, damit
-   die geteilte Ansicht erhalten bleibt.
+   Notizen: geoeffnete Notiz als schwebendes Fenster ueber der Seite.
+   .note-detail ist der abgedunkelte Hintergrund, .note-detail-body das
+   Fenster, in dem die Notiz rollt.
    ------------------------------------------------------------------ */
-.note-detail{display:flex;flex-direction:column;min-height:0}
+.note-detail{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;align-items:flex-start;padding:4vh 16px;background:rgba(15,28,48,.45);font-size:14px}
 .note-detail[hidden]{display:none}
+.note-detail-body>*{flex-shrink:0}
+.note-detail-body{width:min(940px,100%);max-height:calc(100dvh - 8vh);overflow:auto;display:flex;flex-direction:column;padding:0 20px 20px;background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+body.mobile .note-detail{z-index:1200;padding:10px}
+body.mobile .note-detail-body{max-height:calc(100dvh - 20px);padding:0 12px 14px}
+body.mobile .note-detail-head{padding-top:10px}
+body.mobile .note-detail-actions button{min-height:34px;padding:6px 9px}
+body.mobile .note-save-status{order:9;flex-basis:100%}
 .note-detail-head{
  display:flex;
  align-items:center;
  justify-content:space-between;
  gap:12px;
- flex-wrap:wrap;
- margin-bottom:14px
+ margin-bottom:10px;
+ padding-top:14px
 }
-
-.note-back:hover{background:var(--accent-soft)}
-.note-detail-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.note-detail-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1 1 auto;min-width:0}
 .note-detail-actions .secondary,
 .note-detail-actions .danger{padding:7px 12px;font-size:13px}
 .note-save-status{color:var(--muted);font-size:12px}
@@ -637,7 +592,7 @@ body.mobile .such-panel{max-height:calc(100dvh - 20px)}
  border-bottom:1px solid transparent;
  padding:2px 0;
  background:transparent;
- font-size:26px;
+ font-size:20px;
  font-weight:700;
  color:var(--text);
  outline:0
@@ -672,10 +627,7 @@ body.mobile .such-panel{max-height:calc(100dvh - 20px)}
  background:#fff;
  outline:0
 }
-body.mobile .note-title-input{font-size:21px}
-body.mobile .note-detail-actions{width:100%;justify-content:flex-end}
-/* In der geteilten Ansicht scrollt die Notiz innerhalb ihrer Haelfte. */
-body.split-view:not(.mobile) .note-detail .note-toolbar{top:-26px}
+body.mobile .note-title-input{font-size:18px}
 
 /* ------------------------------------------------------------------
    Druckausgabe: nur die geoeffnete Notiz mit Titel und Inhalt.
@@ -690,7 +642,8 @@ body.split-view:not(.mobile) .note-detail .note-toolbar{top:-26px}
  .page{display:none!important}
  body.note-detail-open #page-notes{display:block!important}
  body.note-detail-open #notes-list-view{display:none!important}
- .note-detail{display:block!important}
+ .note-detail{display:block!important;position:static!important;padding:0!important;background:none!important}
+ .note-detail-body{display:block!important;width:auto!important;max-height:none!important;overflow:visible!important;padding:0!important;box-shadow:none!important}
  .note-title-input{
   border:0;
   font-size:22pt;
@@ -1025,12 +978,10 @@ body:not(.mobile) .tools{justify-content:space-between;gap:0}
 /* Ueberfaellig, solange die Aufgabe nicht erledigt ist. */
 .datum-feld.is-overdue{border-color:var(--danger);background:#fdf1f1;color:var(--danger);font-weight:600}
 /* Hoehe und Schrift je Umgebung - jeweils exakt wie die Auswahlfelder daneben. */
-.field .datum-feld{--datum-hoehe:44px;border-color:var(--border);border-radius:8px;color:var(--text);font-size:inherit}
-.field select{height:44px}
-.subtask-row .datum-feld,
-.project-inline-subtask .datum-feld{--datum-hoehe:35px;padding:0 9px;border-color:var(--border);color:inherit;font-size:12px}
-.subtask-row .datum-feld.is-empty[data-empty-label]::after,
-.project-inline-subtask .datum-feld.is-empty[data-empty-label]::after{left:9px}
+.field .datum-feld{--datum-hoehe:38px;border-color:var(--border);border-radius:8px;color:var(--text);font-size:inherit}
+.field select{height:38px}
+.subtask-row .datum-feld{--datum-hoehe:35px;padding:0 9px;border-color:var(--border);color:inherit;font-size:12px}
+.subtask-row .datum-feld.is-empty[data-empty-label]::after{left:9px}
 .work-inline-subtask .datum-feld{--datum-hoehe:36px;border-color:var(--border);color:#243447;font-size:12px}
 body.mobile .delegated-card>.datum-feld{--datum-hoehe:40px}
 
@@ -1525,8 +1476,6 @@ body.mobile .option-row.person-option .option-email{grid-column:2}
 .toolbar-btn .sym{width:18px;height:18px}
 .quick-note-tool{height:30px;min-width:32px;padding:0 9px;border:1px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
 .quick-note-tool .sym{width:16px;height:16px}
-.note-back{border:1px solid var(--border);border-radius:8px;background:#fff;padding:7px 12px;color:var(--text);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:3px;padding-left:7px}
-.note-back .sym{width:16px;height:16px;stroke-width:2.1}
 .drag-handle{cursor:grab;text-align:center;color:var(--muted);display:inline-grid;place-items:center}
 .drag-handle .sym{width:16px;height:16px;stroke-width:2.6}
 .note-pin-mark .sym{width:13px;height:13px;stroke-width:2}
@@ -1567,7 +1516,7 @@ body.mobile .option-row.person-option .option-email{grid-column:2}
  position:relative;
  display:grid;
  grid-template-columns:minmax(150px,.78fr) minmax(230px,1.3fr)
-                       150px 142px 155px 36px;
+                       150px 142px 155px 36px 36px;
  gap:8px;
  align-items:start;
  padding:8px 0 8px 16px;
@@ -1627,9 +1576,9 @@ body.mobile .option-row.person-option .option-email{grid-column:2}
  font-family:"Inter",Arial,Helvetica,sans-serif
 }
 .work-inline-subtask textarea{
- height:52px;
- min-height:52px;
- padding:9px 11px;
+ height:36px;
+ min-height:36px;
+ padding:8px 11px;
  resize:none;
  overflow:hidden;
  color:#536170;
@@ -1776,6 +1725,11 @@ body.mobile .work-inline-subtask>*{
  max-width:100%
 }
 body.mobile .work-inline-add{margin-left:42px}
+/* Mobil stehen Anhang und Loeschen nebeneinander in der letzten Zeile. */
+body.mobile .work-inline-subtask>.sub-anhang,
+body.mobile .subtask-row.work-detail-subtask>.sub-anhang{grid-row:6;justify-self:start}
+body.mobile .work-inline-subtask>.delete-btn,
+body.mobile .subtask-row.work-detail-subtask>.delete-btn{grid-row:6;justify-self:end}
 
 .subtask-row.work-detail-subtask{cursor:grab}
 .subtask-row.work-detail-subtask:active{cursor:grabbing}
@@ -1919,6 +1873,15 @@ a.anhang-name:hover span{text-decoration:underline}
 .anhang-laden:not([href]){opacity:.55}
 .anhang-hinweis{margin:8px 0 0;color:var(--muted);font-size:12px}
 .anhang-hinweis.fehler{color:#b3261e}
+.sub-anhang{position:relative;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--muted);cursor:pointer}
+.sub-anhang .sym{width:16px;height:16px}
+.sub-anhang:hover{background:#f7fbff;color:var(--work-group-title)}
+.sub-anhang.hat{border-color:#c9dcf3;background:#f1f6fd;color:var(--work-group-title)}
+.sub-anhang.hat span{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--work-group-title);color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center}
+.subtask-row .sub-anhang{width:35px;height:35px}
+.sub-anhang-popup{position:fixed;z-index:1300;padding:10px;border:1px solid var(--border);border-radius:10px;background:#fff;box-shadow:0 12px 32px rgba(15,28,48,.22);font-size:13px}
+.sub-anhang-popup[hidden]{display:none}
+.sub-anhang-popup .anhang-liste{margin:0 0 8px}
 .anhang-bereich.zieh-ziel{outline:2px dashed var(--work-group-title);outline-offset:6px;border-radius:10px}
 /* Bueroklammer mit Anzahl in den Uebersichten */
 .anhang-marke{
@@ -2048,7 +2011,6 @@ body.mobile .quick-todo-title{padding-left:3px}
 
 /* ── Mobil: Kopfbereich schiebt sich beim Scrollen bis auf die Reiter weg ── */
 body.mobile .sidebar{position:sticky;z-index:900;min-height:auto;height:auto;overflow:visible;padding:10px 12px 9px;border-right:0;border-bottom:1px solid var(--border);box-shadow:0 3px 12px rgba(28,39,49,.08);top:calc(-1 * var(--kopf-versatz,0px))}
-body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
 </style>
 </head>
 <body>
@@ -2177,14 +2139,15 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
       </div>
 
       <article id="note-detail-view" class="note-detail" hidden>
+        <div class="note-detail-body">
         <header class="note-detail-head">
-          <button type="button" id="note-back-btn" class="note-back" aria-label="Zurück zur Übersicht"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>Übersicht</button>
           <div class="note-detail-actions">
             <span id="note-save-status" class="note-save-status">Gespeichert</span>
             <button type="button" id="note-print-btn" class="secondary" title="Notiz drucken">Drucken</button>
             <button type="button" id="note-archive-btn" class="secondary">Archivieren</button>
             <button type="button" id="delete-note-detail" class="danger">Löschen</button>
           </div>
+          <button type="button" id="note-back-btn" class="close-btn" aria-label="Schließen" title="Schließen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
         </header>
         <div class="note-detail-meta">
           <input id="note-title" class="note-title-input" placeholder="Überschrift">
@@ -2241,6 +2204,7 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
         <div id="note-editor" class="rich-editor" contenteditable="true" role="textbox"
              aria-multiline="true" spellcheck="true"
              data-placeholder="Notiz eingeben …"></div>
+        </div>
       </article>
     </section>
 
@@ -2283,6 +2247,7 @@ body.mobile .note-detail .note-toolbar{top:var(--kopf-sichtbar,0px)}
   </div>
 </div>
 <input id="anhang-datei" class="file-input" type="file" multiple tabindex="-1" aria-hidden="true">
+<div id="sub-anhang-popup" class="sub-anhang-popup" hidden></div>
 
 <section id="passwort-overlay" class="overlay"><div class="shell vault-shell">
   <header class="editor-head"><h2 class="title-large">Passwort festlegen</h2><button type="button" class="close-btn" data-close-overlay="passwort" aria-label="Schließen" title="Schließen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>
@@ -2623,7 +2588,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 47.0 vom 01.12.2026, 23:30';
+const DASHBOARD_RELEASE='Dashboard 48.0 vom 02.12.2026, 17:00';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
@@ -4254,14 +4219,14 @@ function kuerzeVerlauf(liste){
 function checkpoint(){const value=snapshot();if(historyPast.at(-1)!==value)historyPast.push(value);kuerzeVerlauf(historyPast);historyFuture=[];renderHistoryButtons()}
 function commit(mutator){checkpoint();mutator();saveState();renderAll()}
 // Eine Notiz ist geoeffnet, wenn die Detailansicht sichtbar ist.
-// Wechselt zwischen Notizliste und geoeffneter Notiz. Beides liegt
-// innerhalb der Seite, damit die geteilte Ansicht erhalten bleibt.
+// Oeffnet oder schliesst das Notizfenster. Die Notizliste bleibt dahinter
+// sichtbar; die Seite rollt solange nicht mit.
 function zeigeNotizDetail(offen){
- const liste=$('#notes-list-view'),detail=$('#note-detail-view');
- if(!liste||!detail)return;
- liste.hidden=Boolean(offen);
+ const detail=$('#note-detail-view');
+ if(!detail)return;
  detail.hidden=!offen;
  document.body.classList.toggle('note-detail-open',Boolean(offen));
+ document.body.style.overflow=offen?'hidden':'';
 }
 function noteDetailOpen(){
  const view=$('#note-detail-view');
@@ -4606,19 +4571,19 @@ function schliesseDialoge(){
  closeOverlays();
  if(etwasOffen)renderAll();
 }
-function autoGrow(element){if(!element)return;element.style.height='auto';element.style.height=`${Math.max(38,element.scrollHeight)}px`}
+function autoGrow(element){if(!element)return;const mindest=element.closest('.subtask-row')?35:38;element.style.height='auto';element.style.height=`${Math.max(mindest,element.scrollHeight)}px`}
 function syncWorkSubtaskTextareas(scope=document){
  const rows=scope?.matches?.('.work-inline-subtask')?[scope]:$$('.work-inline-subtask',scope);
  rows.forEach(row=>{
   const fields=[...row.querySelectorAll('textarea')];
   if(!fields.length)return;
   fields.forEach(field=>field.style.height='auto');
-  const height=Math.max(52,...fields.map(field=>field.scrollHeight));
+  const height=Math.max(36,...fields.map(field=>field.scrollHeight));
   fields.forEach(field=>field.style.height=`${height}px`);
  });
 }
 function growAll(){
- $$('.subtask-row textarea,.project-inline-subtask textarea').forEach(autoGrow);
+ $$('.subtask-row textarea').forEach(autoGrow);
  syncWorkSubtaskTextareas();
 }
 
@@ -4925,11 +4890,12 @@ function renderWorkSubtask(task,{detail=false,workId=''}={}){
  const rowClass=detail?'subtask-row work-detail-subtask':'work-inline-subtask';
  const titleClass=detail?'subtask-title':'project-inline-title';
  return`<div class="${rowClass}" data-work-id="${esc(workId)}" data-work-subtask-id="${esc(task.id)}" draggable="true">
-  <textarea class="${titleClass}" data-work-subtask-field="title" placeholder="Bezeichnung">${esc(task.title)}</textarea>
-  <textarea class="subtask-summary" data-work-subtask-field="summary" placeholder="Anmerkungen">${esc(task.summary)}</textarea>
+  <textarea class="${titleClass}" rows="1" data-work-subtask-field="title" placeholder="Bezeichnung">${esc(task.title)}</textarea>
+  <textarea class="subtask-summary" rows="1" data-work-subtask-field="summary" placeholder="Anmerkungen">${esc(task.summary)}</textarea>
   <select data-work-subtask-field="personId">${selectOptions('subtasks','people',task.personId,{custom:true})}</select>
   ${datumsfeldHtml(task.deadline,'data-work-subtask-field="deadline"')}
   <select class="status-select" data-work-subtask-field="statusId" style="${statusStyle('subtasks',task.statusId)}">${selectOptions('subtasks','statuses',task.statusId)}</select>
+  ${unteraufgabeAnhangHtml(task.id)}
   <button type="button" class="icon delete-btn" data-action="delete-work-subtask" title="Unteraufgabe löschen" aria-label="Unteraufgabe löschen">${symbol('x')}</button>
  </div>`;
 }
@@ -5029,6 +4995,8 @@ function openWorkItem(id){
  renderWorkSubtasks();
  zeichneAnhangBereich('work');
  openOverlay('work');
+ // Erst im sichtbaren Fenster laesst sich die Texthoehe messen.
+ growAll();
 }
 function saveCurrentWork(){
  const item=state.workItems.find(entry=>entry.id===current.workId);
@@ -5109,7 +5077,7 @@ function deleteWorkSubtask(id,workId=current.workId){
  const task=item?.subtasks.find(entry=>entry.id===id);
  if(!item||!task)return;
  const description=task.title?.trim()?`die Unteraufgabe „${task.title.trim()}“`:'diese Unteraufgabe';
- if(!confirm(`Soll ${description} wirklich gelöscht werden?`))return;
+ if(!confirm(`Soll ${description} wirklich gelöscht werden?${anhangLoeschHinweis(id)}`))return;
  commit(()=>{item.subtasks=item.subtasks.filter(entry=>entry.id!==id);item.updatedAt=now()});
  if(workId===current.workId&&$('#work-overlay').classList.contains('open'))renderWorkSubtasks();
  renderTasks();
@@ -8372,6 +8340,8 @@ function anhangLoeschHinweis(besitzer){
   :` Die ${anzahl} angehängten Dateien werden ebenfalls entfernt.`;
 }
 function anhangBesitzerOffen(art){
+ // Unteraufgaben haben keinen eigenen Dialog; ihr Schalter nennt sie direkt.
+ if(String(art).startsWith('sub:'))return String(art).slice(4);
  if(art==='note')return current.noteId;
  if(art==='work')return current.workId;
  if(art==='todo')return current.todoId;
@@ -8536,7 +8506,59 @@ function zeichneAnhangBereich(art){
   });
  }
 }
+// Bueroklammer einer Unteraufgabe: ohne Anhang oeffnet sie gleich die
+// Dateiauswahl, mit Anhaengen eine kleine Liste.
+function unteraufgabeAnhangHtml(id){
+ const anzahl=anhaengeVon(id).length;
+ const text=anzahl?`${anzahl===1?'1 Anhang':`${anzahl} Anhänge`} anzeigen`:'Datei anhängen';
+ return `<button type="button" class="sub-anhang${anzahl?' hat':''}" data-sub-anhang="${esc(id)}" data-anhang-art="sub:${esc(id)}"${anzahl?'':' data-anhang-aktion="neu"'} title="${text}" aria-label="${text}">${SYMBOL_ANHANG}${anzahl?`<span>${anzahl}</span>`:''}</button>`;
+}
+let subAnhangOffen=null;
+function schliesseSubAnhang(){
+ const fenster=$('#sub-anhang-popup');
+ if(fenster){fenster.hidden=true;fenster.innerHTML=''}
+ subAnhangOffen=null;
+}
+function zeichneSubAnhang(){
+ const fenster=$('#sub-anhang-popup');
+ if(!fenster||!subAnhangOffen)return;
+ const besitzer=subAnhangOffen;
+ const dateien=anhaengeVon(besitzer);
+ const laeuft=anhangLaeuft.get(String(besitzer))||0;
+ if(!dateien.length&&!laeuft){schliesseSubAnhang();return}
+ fenster.dataset.anhangArt=`sub:${besitzer}`;
+ fenster.innerHTML=`<div class="anhang-liste">${dateien.map(anhangZeileHtml).join('')}${
+   laeuft?'<div class="anhang-zeile laedt"><span class="anhang-name"><span>Datei wird hochgeladen …</span></span></div>':''
+  }</div>
+  <button type="button" class="anhang-neu-text" data-anhang-aktion="neu">${symbol('plus')}Datei anhängen</button>`;
+ if(dateien.some(datei=>!anhangLink(datei.pfad))){
+  holeAnhangLinks(dateien).then(neu=>{if(neu&&subAnhangOffen===besitzer)zeichneSubAnhang()});
+ }
+}
+function oeffneSubAnhang(knopf){
+ const id=knopf.dataset.subAnhang;
+ if(subAnhangOffen===id){schliesseSubAnhang();return}
+ const fenster=$('#sub-anhang-popup');
+ subAnhangOffen=id;
+ fenster.hidden=false;
+ zeichneSubAnhang();
+ if(!subAnhangOffen)return;
+ const rand=knopf.getBoundingClientRect();
+ const breite=Math.min(400,window.innerWidth-16);
+ fenster.style.width=`${breite}px`;
+ fenster.style.left=`${Math.max(8,Math.min(rand.right-breite,window.innerWidth-breite-8))}px`;
+ const hoehe=fenster.offsetHeight;
+ const oben=rand.bottom+6+hoehe>window.innerHeight&&rand.top-6-hoehe>0;
+ fenster.style.top=`${oben?rand.top-6-hoehe:rand.bottom+6}px`;
+}
+// Tauscht nur die Schalter aus, damit eine laufende Eingabe in der Zeile
+// nicht unterbrochen wird.
+function zeichneSubAnhaenge(){
+ $$('[data-sub-anhang]').forEach(knopf=>{knopf.outerHTML=unteraufgabeAnhangHtml(knopf.dataset.subAnhang)});
+ zeichneSubAnhang();
+}
 function zeichneAnhangBereiche(){
+ zeichneSubAnhaenge();
  if(noteDetailOpen())zeichneAnhangBereich('note');
  if($('#work-overlay')?.classList.contains('open'))zeichneAnhangBereich('work');
  if($('#todo-overlay')?.classList.contains('open'))zeichneAnhangBereich('todo');
@@ -8654,7 +8676,8 @@ async function entferneAnhangDateien(dateien){
 // Backup eingespielt, sind die Anhaenge wieder da.
 function verwaisteAnhaenge(){
  const vorhanden=new Set([
-  ...state.notes,...state.workItems,...state.delegatedTodos,...state.ownTodos,...state.projects
+  ...state.notes,...state.workItems,...state.workItems.flatMap(eintrag=>eintrag.subtasks||[]),
+  ...state.delegatedTodos,...state.ownTodos,...state.projects
  ].map(eintrag=>String(eintrag.id)));
  return alleAnhaenge().filter(datei=>!vorhanden.has(datei.besitzer));
 }
@@ -9397,10 +9420,22 @@ document.addEventListener('contextmenu',event=>{
  event.preventDefault();
  openNavContextMenu(nav.dataset.page,event.clientX,event.clientY);
 });
+// Ein Klick auf den abgedunkelten Hintergrund schliesst wie das Kreuz. Er
+// zaehlt nur, wenn er dort auch begonnen hat - sonst wuerde das Markieren
+// von Text mit Loslassen ausserhalb das Fenster schliessen.
+let hintergrundGedrueckt=null;
 document.addEventListener('mousedown',event=>{
+ hintergrundGedrueckt=event.target;
  if(event.target.closest?.('[data-note-color]'))event.preventDefault();
 });
 document.addEventListener('click',event=>{
+ if(event.target===hintergrundGedrueckt&&event.target.matches?.('.overlay.open,#note-detail-view')){
+  schliesseDialoge();
+  return;
+ }
+ if(subAnhangOffen&&!event.target.closest?.('#sub-anhang-popup,[data-sub-anhang],#anhang-datei'))schliesseSubAnhang();
+ const subAnhang=event.target.closest?.('[data-sub-anhang]');
+ if(subAnhang&&!subAnhang.dataset.anhangAktion){oeffneSubAnhang(subAnhang);return}
  const anhangAktion=event.target.closest?.('[data-anhang-aktion]');
  if(anhangAktion){
   const art=anhangAktion.closest('[data-anhang-art]')?.dataset.anhangArt||'';
@@ -9782,7 +9817,10 @@ document.addEventListener('keydown',event=>{
  if(!inRichEditor&&modifier&&(key==='y'||(event.shiftKey&&key==='z'))){event.preventDefault();redo();return}
  // Hat ein Feld die Escape-Taste schon selbst behandelt (etwa die Suche),
  // bleiben Dialog und Notiz offen.
- if(event.key==='Escape'){closeFilters();if(!event.defaultPrevented)schliesseDialoge();return}
+ if(event.key==='Escape'){
+  if(subAnhangOffen){schliesseSubAnhang();return}
+  closeFilters();if(!event.defaultPrevented)schliesseDialoge();return;
+ }
 });
 
 bind('#note-editor','beforeinput',event=>{
