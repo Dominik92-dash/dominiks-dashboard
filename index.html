@@ -1932,13 +1932,13 @@ body.mobile .sidebar{position:sticky;z-index:900;min-height:auto;height:auto;ove
 .work-actions .icon .sym,.sub-anhang .sym,.work-inline-subtask>.delete-btn .sym{width:15px;height:15px}
 .work-actions{gap:6px}
 
-/* Schnelle Todos: schmaler Haken ohne Rahmen, grau gestrichelt solange
-   offen. Beim Abhaken wird er gruen, danach verschwindet die Zeile. */
+/* Schnelle Todos: schmaler Haken ohne Rahmen, grau solange offen.
+   Beim Abhaken wird er gruen, danach verschwindet die Zeile. */
 .quick-todo-haken{display:inline-grid;place-items:center;width:26px;height:var(--knopf);padding:0;border:0;background:transparent;cursor:pointer}
-.quick-todo-haken svg{width:18px;height:18px;fill:none;stroke:#9aa5b1;stroke-width:1.7;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:3.4 2;transition:stroke .18s}
+.quick-todo-haken svg{width:18px;height:18px;fill:none;stroke:#9aa5b1;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .18s}
 .quick-todo-haken:hover svg{stroke:#2e8b57}
 .quick-todo-haken.ist-erledigt svg,
-.quick-todo-row.completed .quick-todo-haken svg{stroke:#2e8b57;stroke-width:2.4;stroke-dasharray:none}
+.quick-todo-row.completed .quick-todo-haken svg{stroke:#2e8b57;stroke-width:2.4}
 .quick-todo-row{padding-right:2px}
 body.mobile .quick-todo-row{padding-left:10px;padding-right:2px}
 
@@ -2663,7 +2663,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 51.5 vom 02.12.2026, 21:00';
+const DASHBOARD_RELEASE='Dashboard 51.6 vom 02.12.2026, 21:05';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
