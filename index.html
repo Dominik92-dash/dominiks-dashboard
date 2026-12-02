@@ -792,7 +792,6 @@ body.split-view:not(.mobile) main>.page.split-secondary{grid-row:2}
  font-size:19px;
  line-height:1
 }
-.home-tile-icon.quick{color:#2f7ec1}
 .home-tile-icon.work{color:#d64545}
 .home-tile-icon.delegated{color:#315d8a}
 .home-tile-icon.notes{color:#2f8f4e}
@@ -2666,7 +2665,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 51.3 vom 02.12.2026, 20:50';
+const DASHBOARD_RELEASE='Dashboard 51.4 vom 02.12.2026, 20:55';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
@@ -4704,7 +4703,6 @@ function renderHome(){
  const ziel=$('#home-tiles');
  if(!ziel)return;
 
- const offeneTodos=state.quickTodos.filter(item=>!item.completed).length;
  const gesamtWork=state.workItems.length;
  const offeneWork=state.workItems.filter(istInArbeit).length;
  const offeneVergeben=allDelegatedEntries().filter(e=>{
@@ -4716,8 +4714,6 @@ function renderHome(){
  const notizen=state.notes.filter(n=>!n.archived).length;
 
  const kacheln=[
-  {seite:'tasks',symbol:'blitz',klasse:'quick',titel:'Schnelle Todos',zahl:offeneTodos,
-   zusatz:'offen'},
   {seite:'tasks',symbol:'flagge',klasse:'work',titel:pageLabel('tasks'),zahl:gesamtWork,
    zusatz:`davon ${offeneWork} offen`},
   {seite:'routines',symbol:'wiederkehrend',klasse:'routines',titel:`${pageLabel('routines')} fällig`,zahl:rtFaellige().length,
