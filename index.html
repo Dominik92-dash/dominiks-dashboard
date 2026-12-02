@@ -1764,12 +1764,14 @@ body.mobile .subtask-row.work-detail-subtask>*{grid-column:1}
 
 /* Neue Notiz übernimmt stets die aktuelle Seitenleistenfarbe. */
 #new-note-btn,
+#new-routine-btn,
 #new-delegated-btn{
  background:var(--sidebar-bg);
  color:var(--sidebar-title-color);
  border:1px solid var(--category-border)
 }
 #new-note-btn:hover,
+#new-routine-btn:hover,
 #new-delegated-btn:hover{filter:brightness(.97)}
 
 /* Vergebene Aufgaben: exakt dieselbe Kartenoptik wie die Eigenen Aufgaben.
@@ -2019,9 +2021,10 @@ body.mobile .neu-btn{display:inline-grid}
 body.mobile .brand h1{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:inherit;font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.3;text-align:center}
 body.mobile .tools{order:2;display:flex;margin-bottom:12px;padding-bottom:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;justify-content:space-between;gap:0}
 body.mobile .nav{order:4;display:flex;padding-bottom:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;gap:4px;justify-content:space-between}
-body.mobile .nav button{text-align:center;white-space:nowrap;cursor:pointer;min-height:34px;height:34px;padding:0 13px;font-size:14px;font-weight:500;border-radius:9px;flex:1 0 auto}
+body.mobile .nav button{text-align:center;white-space:nowrap;cursor:pointer;min-height:34px;height:34px;padding:0 5px;font-size:13px;font-weight:500;border-radius:9px;flex:1 0 auto}
 body.mobile .filters{grid-template-columns:1fr;gap:8px;margin-bottom:14px;display:none}
 body.mobile #notes-list-view>.page-header,
+body.mobile #page-routines .page-header,
 body.mobile #page-delegated .page-header{display:none}
 /* Schnelle Todos: Kaestchen und Text naeher zusammen */
 body.mobile .quick-todo-row{gap:6px}
@@ -2125,8 +2128,8 @@ body:not(.mobile) .work-inline-subtask{
 }
 /* Bezeichnung nur so breit wie die Zeile darunter (Bereich | Art); Name und
    Deadline so schmal, dass ein Datum gerade hineinpasst. */
-.work-card{--work-titel:216px;--datum-breite:114px}
-@media(max-width:1280px){.work-card{--work-titel:216px}}
+.work-card{--work-titel:256px;--datum-breite:114px}
+@media(max-width:1280px){.work-card{--work-titel:220px}}
 @media(max-width:1120px){.work-card{--work-titel:180px}}
 .work-inline-subtask>select:not(.status-select){padding:0 2px 0 7px}
 .work-inline-subtask .datum-feld,.delegated-card .datum-feld{padding:0 7px}
@@ -2149,6 +2152,73 @@ body.mobile .work-inline-subtask>.status-select{height:30px;min-height:30px}
 }
 /* Aufklappen zeigt wie die Bueroklammer an, dass etwas darin steckt. */
 .work-actions .work-expand-btn.hat{border-color:#c9dcf3;background:#f1f6fd;color:var(--work-group-title)}
+
+/* ==================================================================
+   Routinen
+   ================================================================== */
+.rt-zeile{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto auto;align-items:center;gap:10px;padding:7px 10px 7px 12px}
+.rt-haken{display:inline-grid;place-items:center;justify-self:center;width:22px;height:22px;padding:0;border:1.6px solid #9fb6d2;border-radius:50%;background:#fff;color:transparent;cursor:pointer}
+.rt-haken:hover,.rt-haken:focus-visible{border-color:#2e8b57;background:#e5f5ec;color:#2e8b57}
+.rt-haken .sym{width:13px;height:13px;stroke-width:2.6}
+.rt-punkt{display:inline-grid;place-items:center;justify-self:center;width:22px;height:22px;border-radius:50%;background:#fff3f0;color:#c0492f}
+.rt-punkt .sym{width:12px;height:12px}
+.rt-text{min-width:0}
+.rt-titel{overflow:hidden;color:#243447;font-size:14px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.rt-neben{display:flex;align-items:center;gap:6px;margin-top:1px;overflow:hidden;color:var(--muted);font-size:12px;white-space:nowrap}
+.rt-neben .sym{flex:0 0 auto;width:12px;height:12px}
+.rt-trenner{opacity:.5}
+.rt-art{padding:1px 7px;border-radius:6px;background:#e6f1ff;color:var(--work-group-title);font-size:11px;font-weight:600}
+.rt-art.todo{background:#eef1f5;color:#56616d}
+.rt-fortschritt{padding:3px 9px;border-radius:999px;background:#eef4fc;color:#3d5a80;font-size:12px;white-space:nowrap}
+.rt-termin{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.rt-datum{font-size:12.5px;font-weight:600}
+.rt-marke{padding:3px 9px;border:1px solid transparent;border-radius:999px;font-size:12px}
+.rt-marke.ueber{border-color:#f3c4c4;background:#fdecec;color:#b53a3a}
+.rt-marke.heute{border-color:#f1d59c;background:#fff4e0;color:#a45f00}
+.rt-marke.bald{border-color:#cfe0f7;background:#eaf2fd;color:var(--work-group-title)}
+.rt-marke.spaeter{border-color:#e3e8ee;background:#f3f5f8;color:#5d6875}
+.rt-karte.klickbar{cursor:pointer}
+.rt-karte.klickbar:hover{background:#f7fbff}
+.rt-auf{padding:4px 12px 10px 48px;border-top:1px solid #edf1f5}
+.rt-schritt{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:13px}
+.rt-schritt+.rt-schritt{border-top:1px solid #eef2f6}
+.rt-schritt input[type=checkbox]{flex:0 0 auto;appearance:none;-webkit-appearance:none;width:17px;height:17px;margin:0;border:1.6px solid #9fb6d2;border-radius:5px;background:#fff center/12px no-repeat;cursor:pointer}
+.rt-schritt input[type=checkbox]:hover{border-color:#2e8b57;background-color:#f1faf5}
+.rt-schritt input[type=checkbox]:checked{border-color:#2e8b57;background-color:#e5f5ec;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e8b57' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.rt-schritt span{flex:1;min-width:0}
+.rt-schritt.fertig span{color:var(--muted);text-decoration:line-through}
+.rt-schritt-neu{width:100%;margin-top:6px;padding:6px 10px;border:1px solid var(--border);border-radius:7px;background:#fff;font-size:13px}
+.rt-hinweis{margin:8px 0 0;color:var(--muted);font-size:12px}
+.home-termine{margin-top:18px}
+/* Dialog */
+.rt-regel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;border:1px solid var(--category-border);border-radius:10px;background:var(--work-group-bg)}
+.rt-reihe{display:flex;align-items:center;gap:8px}
+.rt-reihe>*{flex:1 1 80px;min-width:0}
+.rt-reihe>.fest{flex:0 0 auto;color:var(--muted);font-size:13px}
+.rt-vorschau{grid-column:1/-1;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:13px}
+.rt-vorschau b{color:var(--work-group-title);font-weight:600}
+.rt-vorschau ul{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.rt-vorschau li{padding:2px 8px;border-radius:6px;background:#eef4fc;font-size:12.5px}
+.rt-dlg-schritte{display:grid;gap:6px}
+.rt-dlg-schritte .rt-reihe button{flex:0 0 auto}
+.rt-zuletzt{margin:0;color:var(--muted);font-size:12px}
+.rt-zuletzt:empty{display:none}
+.rt-fuss-knoepfe{display:flex;gap:8px;margin-left:auto}
+.rt-fuss-knoepfe button{padding:8px 13px;font-size:13px}
+#delete-routine-btn{padding:8px 13px;font-size:13px}
+#routine-title.fehlt{box-shadow:inset 0 -2px 0 #b53a3a}
+body.mobile .rt-zeile{grid-template-columns:26px minmax(0,1fr) auto;gap:6px 9px;padding:9px 10px}
+body.mobile .rt-zeile .rt-text{grid-column:2/4}
+body.mobile .rt-zeile .rt-fortschritt,body.mobile .rt-zeile>span:empty{display:none}
+body.mobile .rt-zeile .rt-termin{grid-column:1/3;gap:7px}
+body.mobile .rt-zeile .rt-knoepfe{grid-column:3}
+body.mobile .rt-zeile.start{grid-template-columns:26px minmax(0,1fr)}
+body.mobile .rt-zeile.start .rt-text,body.mobile .rt-zeile.start .rt-termin{grid-column:2}
+body.mobile .rt-titel{white-space:normal}
+body.mobile .rt-auf{padding:4px 12px 10px}
+body.mobile .rt-regel{grid-template-columns:minmax(0,1fr)}
+/* Mobil zeigt eine ueberfaellige Routine nur die Marke; das Datum haette daneben keinen Platz. */
+body.mobile .rt-zeile:not(.start) .rt-termin:has(.ueber) .rt-datum{display:none}
 </style>
 </head>
 <body>
@@ -2248,6 +2318,7 @@ body.mobile .work-inline-subtask>.status-select{height:30px;min-height:30px}
         <p id="home-date" class="home-date"></p>
       </div></header>
       <div id="home-tiles" class="home-tiles"></div>
+      <div id="home-termine" class="home-termine"></div>
     </section>
 
     <section id="page-notes" class="page">
@@ -2354,6 +2425,10 @@ body.mobile .work-inline-subtask>.status-select{height:30px;min-height:30px}
 
 
 
+    <section id="page-routines" class="page">
+      <header class="page-header"><div><h2>Routinen</h2><p>Wiederkehrende Aufgaben. Abhaken stellt sie bis zum nächsten Termin zurück.</p></div><button type="button" id="new-routine-btn" class="primary">Neue Routine</button></header>
+      <div id="routines-groups" class="groups"></div>
+    </section>
     <section id="page-delegated" class="page">
       <header class="page-header"><div><h2>Vergebene Aufgaben</h2><p>Delegierte Aufgaben und Verantwortlichkeiten.</p></div><button type="button" id="new-delegated-btn" class="primary">Neue Aufgabe vergeben</button></header>
       <div id="delegated-filters" class="filters"></div>
@@ -2481,6 +2556,21 @@ body.mobile .work-inline-subtask>.status-select{height:30px;min-height:30px}
   <footer class="editor-foot"><span>Automatische Speicherung</span><button type="button" id="delete-work-detail" class="danger">Aufgabe oder Projekt löschen</button></footer>
 </div></section>
 
+
+<section id="routine-overlay" class="overlay"><div class="shell">
+  <header class="editor-head"><input id="routine-title" class="title-large" placeholder="Bezeichnung, z. B. Monatsabschluss"><button type="button" class="close-btn" data-close-overlay="routine" aria-label="Schließen" title="Schließen"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>
+  <div class="detail-body">
+    <div class="detail-grid">
+      <div class="field"><label for="routine-area">Aufgabenbereich</label><select id="routine-area"></select></div>
+      <div class="field"><label for="routine-lead">Vorlauf für „Als Nächstes“ (Tage)</label><input id="routine-lead" type="number" min="0" max="365"></div>
+      <div id="routine-regel" class="rt-regel full"></div>
+      <div class="field full"><label for="routine-summary">Anmerkungen</label><textarea id="routine-summary"></textarea></div>
+      <div class="field full"><label>Schritte (optional, werden bei jedem Durchlauf neu abgehakt)</label><div id="routine-steps" class="rt-dlg-schritte"></div></div>
+    </div>
+    <p id="routine-last" class="rt-zuletzt"></p>
+  </div>
+  <footer class="editor-foot"><button type="button" id="delete-routine-btn" class="danger">Routine löschen</button><span class="rt-fuss-knoepfe"><button type="button" class="secondary" data-close-overlay="routine">Abbrechen</button><button type="button" id="save-routine-btn" class="primary">Speichern</button></span></footer>
+</div></section>
 
 <section id="settings-overlay" class="overlay"><div class="shell settings-shell">
   <header class="editor-head">
@@ -2726,7 +2816,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 49.0 vom 02.12.2026, 18:00';
+const DASHBOARD_RELEASE='Dashboard 50.0 vom 02.12.2026, 19:00';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
@@ -2747,6 +2837,8 @@ const SYMBOLE={
  auge:'<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>',
  auge_zu:'<path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M14.08 14.12a3 3 0 1 1-4.2-4.2"/><path d="m2 2 20 20"/>',
  haken:'<path d="M20 6 9 17l-5-5"/>',
+ uhr:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ ueberspringen:'<path d="m5 5 9 7-9 7z"/><path d="M18 5v14"/>',
  griff:'<circle cx="9" cy="6" r=".8"/><circle cx="9" cy="12" r=".8"/><circle cx="9" cy="18" r=".8"/><circle cx="15" cy="6" r=".8"/><circle cx="15" cy="12" r=".8"/><circle cx="15" cy="18" r=".8"/>',
  blitz:'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
  wiederkehrend:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
@@ -2774,7 +2866,7 @@ const SYMBOL_LADEN=symbol('laden');
 const SYMBOL_SCHLOSS='<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="11" width="15" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
 const SYMBOL_SCHLOSS_OFFEN='<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="11" width="15" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.8-1.2"/></svg>';
 const SYMBOL_MAIL=symbol('mail');
-const DEFAULT_PAGE_LABELS={home:'Start',notes:'Notizen',tasks:'Aufgaben & Projekte',projects:'Projekte',own:'Eigene Aufgaben',delegated:'Vergebene Aufgaben'};
+const DEFAULT_PAGE_LABELS={home:'Start',notes:'Notizen',tasks:'Aufgaben & Projekte',routines:'Routinen',projects:'Projekte',own:'Eigene Aufgaben',delegated:'Vergebene Aufgaben'};
 const DELETABLE_LEGACY_PAGES=new Set(['own','projects']);
 const CLOUD_TIMEOUT_MS=10000;
 
@@ -3001,7 +3093,7 @@ function createDefaults(){
   version:DASHBOARD_SCHEMA_VERSION,
   meta:{title:"Mustermann's Dashboard",subtitle:'Notizen, Projekte und Aufgaben',quickNote:'',userName:''},
   config:{
-   navOrder:['home','notes','tasks','delegated'],
+   navOrder:['home','notes','tasks','routines','delegated'],
    noteOrderVersion:1,
    navLabels:clone(DEFAULT_PAGE_LABELS),
    // Die beiden Altreiter sind bei einem neuen Dashboard von Anfang an
@@ -3451,7 +3543,7 @@ function normalizeState(raw){
  }
  result.config.noteColorVersion=1;
 
- const allowed=['home','notes','tasks','projects','own','delegated'];
+ const allowed=['home','notes','tasks','routines','projects','own','delegated'];
  // Die Reiter "Eigene Aufgaben" und "Projekte" gibt es nicht mehr. Sie gelten
  // immer als geloescht, auch bei aelteren Backups, in denen sie noch aktiv waren.
  const geloescht=Array.isArray(source.config?.deletedPages)
@@ -3473,6 +3565,12 @@ function normalizeState(raw){
  if(available.includes('tasks')&&!result.config.navOrder.includes('tasks')){
   const notesIndex=result.config.navOrder.indexOf('notes');
   result.config.navOrder.splice(notesIndex>=0?notesIndex+1:0,0,'tasks');
+ }
+ // Die Routinen kamen spaeter hinzu und stehen bei bestehenden Zustaenden
+ // hinter den Aufgaben.
+ if(!result.config.navOrder.includes('routines')){
+  const tasksIndex=result.config.navOrder.indexOf('tasks');
+  result.config.navOrder.splice(tasksIndex>=0?tasksIndex+1:result.config.navOrder.length,0,'routines');
  }
  // Die Startseite kam später hinzu und gehört bei bestehenden Zuständen
  // an den Anfang der Navigation.
@@ -3715,6 +3813,15 @@ function normalizeState(raw){
   });
  }
 
+ result.routines=(Array.isArray(source.routines)?source.routines:[])
+  .filter(item=>item&&typeof item==='object')
+  .map(item=>rtNormalisiere(item,shared.areas));
+ // Felder, die diese Version noch nicht kennt, bleiben erhalten. So gehen
+ // Daten einer neueren Version nicht verloren, wenn ein Geraet mit aelterem
+ // Stand speichert.
+ Object.keys(source).forEach(key=>{
+  if(!(key in result))result[key]=clone(source[key]);
+ });
  return result;
 }
 
@@ -4698,6 +4805,7 @@ function schliesseDialoge(){
  if(offen('todo'))beendeTodoBearbeitung();
  if(offen('work')){saveCurrentWork();current.workId=null}
  if(offen('mail'))mailVorlageTodoId=null;
+ if(offen('routine'))rtEntwurf=null;
  closeOverlays();
  if(etwasOffen)renderAll();
 }
@@ -4761,6 +4869,8 @@ function renderHome(){
    zusatz:'offen'},
   {seite:'tasks',symbol:'flagge',klasse:'work',titel:pageLabel('tasks'),zahl:gesamtWork,
    zusatz:`davon ${offeneWork} offen`},
+  {seite:'routines',symbol:'wiederkehrend',klasse:'routines',titel:`${pageLabel('routines')} fällig`,zahl:rtFaellige().length,
+   zusatz:rtUeberfaellig()?`davon ${rtUeberfaellig()} überfällig`:`von ${state.routines.length} insgesamt`},
   {seite:'delegated',symbol:'person',klasse:'delegated',titel:pageLabel('delegated'),zahl:offeneVergeben,
    zusatz:`aktiv · ${personenMitAufgaben} ${personenMitAufgaben===1?'Person':'Personen'}`},
   {seite:'notes',symbol:'notiz',klasse:'notes',titel:pageLabel('notes'),zahl:notizen,
@@ -4773,6 +4883,7 @@ function renderHome(){
   <span class="home-tile-titel">${esc(k.titel)}</span>
   <span class="home-tile-zusatz">${esc(k.zusatz)}</span>
  </button>`).join('');
+ zeichneStartTermine();
 }
 
 // Einheitliche Datumsanzeige ohne Sekunden.
@@ -5558,7 +5669,422 @@ function renderAccountInfo(){
    : 'Nicht angemeldet';
  }
 }
-function renderAll(){zeichneBackupHinweis();renderTheme();renderBrand();renderNav();renderNotes();renderTasks();renderDelegated();renderHome();renderSettings();renderThemeSettings();renderAccountInfo();renderVault();renderHistoryButtons()}
+// ------------------------------------------------------------------
+// Routinen: wiederkehrende Aufgaben mit eigenem Rhythmus. Abhaken stellt
+// eine Routine auf ihren naechsten Termin zurueck.
+// rule: {type:'week',every,weekday,anchor} oder
+//       {type:'month',every,mode:'day'|'last'|'weekday',day,nth,weekday,start}
+//       (start = Jahr*12+Monat eines Monats, in dem die Routine faellig ist)
+// ------------------------------------------------------------------
+const RT_WOCHENTAGE=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const RT_WOCHENTAGE_KURZ=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const RT_WOCHENTAGS=['sonntags','montags','dienstags','mittwochs','donnerstags','freitags','samstags'];
+const RT_MONATE=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const RT_MONATE_KURZ=['Jan','Feb','Mrz','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const RT_GRUPPEN=[['woche','Wöchentlich'],['monat','Monatlich'],['quartal','Quartalsweise'],['halbjahr','Halbjährlich'],['jahr','Jährlich']];
+const RT_VORLAUF={woche:2,monat:7,quartal:14,halbjahr:21,jahr:30};
+const rtOffen=new Set();
+let rtEntwurf=null,rtNeu=false,rtEigen=false;
+// Mittags statt Mitternacht, damit die Sommerzeit keinen Tag verschiebt.
+function rtTag(jahr,monat,tag){return new Date(jahr,monat,tag,12)}
+function rtZwei(zahl){return String(zahl).padStart(2,'0')}
+function rtIso(datum){return `${datum.getFullYear()}-${rtZwei(datum.getMonth()+1)}-${rtZwei(datum.getDate())}`}
+function rtParse(text){
+ const treffer=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(text||''));
+ return treffer?rtTag(+treffer[1],+treffer[2]-1,+treffer[3]):null;
+}
+function rtPlus(datum,tage){return rtTag(datum.getFullYear(),datum.getMonth(),datum.getDate()+tage)}
+function rtDiff(a,b){return Math.round((a-b)/864e5)}
+function rtHeute(){const jetzt=new Date();return rtTag(jetzt.getFullYear(),jetzt.getMonth(),jetzt.getDate())}
+function rtKurz(datum){return `${RT_WOCHENTAGE_KURZ[datum.getDay()]}, ${rtZwei(datum.getDate())}.${rtZwei(datum.getMonth()+1)}.${datum.getFullYear()}`}
+function rtGanz(wert,min,max,ersatz){const zahl=parseInt(wert,10);return Number.isNaN(zahl)?ersatz:Math.min(max,Math.max(min,zahl))}
+// Wochenendregel: 'before' = Freitag davor, 'after' = Montag danach.
+function rtSchiebe(datum,shift){
+ const tag=datum.getDay();
+ if(shift==='before')return tag===6?rtPlus(datum,-1):tag===0?rtPlus(datum,-2):datum;
+ if(shift==='after')return tag===6?rtPlus(datum,2):tag===0?rtPlus(datum,1):datum;
+ return datum;
+}
+function rtMonatsTermin(index,rule){
+ const jahr=Math.floor(index/12),monat=((index%12)+12)%12,letzter=rtTag(jahr,monat+1,0).getDate();
+ if(rule.mode==='last')return rtTag(jahr,monat,letzter);
+ if(rule.mode==='weekday'){
+  if(rule.nth===-1){let d=rtTag(jahr,monat,letzter);while(d.getDay()!==rule.weekday)d=rtPlus(d,-1);return d}
+  let d=rtTag(jahr,monat,1);while(d.getDay()!==rule.weekday)d=rtPlus(d,1);
+  return rtPlus(d,7*(rule.nth-1));
+ }
+ return rtTag(jahr,monat,Math.min(rule.day,letzter));
+}
+// Erster Termin am Tag "ab" oder danach.
+function rtNaechster(rule,shift,ab){
+ const abstand=Math.max(1,rule.every||1);
+ if(rule.type==='week'){
+  let anker=rtParse(rule.anchor)||rtHeute();
+  while(anker.getDay()!==rule.weekday)anker=rtPlus(anker,1);
+  for(let k=Math.floor(rtDiff(ab,anker)/(7*abstand))-1;;k++){
+   const termin=rtSchiebe(rtPlus(anker,7*abstand*k),shift);
+   if(termin>=ab)return termin;
+  }
+ }
+ const erster=ab.getFullYear()*12+ab.getMonth()-1;
+ for(let index=erster;index<=erster+2*abstand+2;index++){
+  if((((index-rule.start)%abstand)+abstand)%abstand)continue;
+  const termin=rtSchiebe(rtMonatsTermin(index,rule),shift);
+  if(termin>=ab)return termin;
+ }
+ return ab;
+}
+function rtGruppe(rule){
+ if(rule.type==='week')return'woche';
+ const n=rule.every||1;
+ return n<=2?'monat':n<=5?'quartal':n<=11?'halbjahr':'jahr';
+}
+function rtTagText(rule,mitMonat){
+ const monat=mitMonat?` ${RT_MONATE[((rule.start%12)+12)%12]}`:'';
+ if(rule.mode==='last')return mitMonat?`am letzten Tag im${monat}`:'am letzten Tag';
+ if(rule.mode==='weekday')return `am ${rule.nth===-1?'letzten':`${rule.nth}.`} ${RT_WOCHENTAGE[rule.weekday]}${mitMonat?` im${monat}`:''}`;
+ return `am ${rule.day}.${monat}`;
+}
+function rtRegelText(rule){
+ const n=rule.every||1;
+ if(rule.type==='week')return n===1?`Jeden ${RT_WOCHENTAGE[rule.weekday]}`:`Alle ${n} Wochen ${RT_WOCHENTAGS[rule.weekday]}`;
+ if(n===1)return `Monatlich ${rtTagText(rule)}`;
+ if(n===12)return `Jährlich ${rtTagText(rule,true)}`;
+ const monate=[];
+ for(let i=0;i<12;i++)if((((i-rule.start)%n)+n)%n===0)monate.push(RT_MONATE_KURZ[i]);
+ const kopf=n===3?'Quartalsweise':n===6?'Halbjährlich':`Alle ${n} Monate`;
+ return `${kopf} ${rtTagText(rule)}${12%n===0?` (${monate.join(', ')})`:''}`;
+}
+function rtZeitMarke(datum){
+ const tage=rtDiff(datum,rtHeute());
+ if(tage<0)return['ueber',`seit ${-tage} ${tage===-1?'Tag':'Tagen'} überfällig`];
+ if(tage===0)return['heute','heute'];
+ if(tage===1)return['heute','morgen'];
+ if(tage<=14)return['bald',`in ${tage} Tagen`];
+ if(tage<=84)return['spaeter',`in ${Math.round(tage/7)} Wochen`];
+ return['spaeter',`in ${Math.round(tage/30.4)} Monaten`];
+}
+function rtNormalisiereRegel(roh){
+ const r=roh&&typeof roh==='object'?roh:{};
+ const wochentag=wert=>{const zahl=parseInt(wert,10);return zahl>=0&&zahl<=6?zahl:1};
+ const heute=rtHeute();
+ if(r.type==='week'){
+  return{type:'week',every:rtGanz(r.every,1,52,1),weekday:wochentag(r.weekday),anchor:rtParse(r.anchor)?String(r.anchor):rtIso(heute)};
+ }
+ return{
+  type:'month',every:rtGanz(r.every,1,36,1),
+  mode:['day','last','weekday'].includes(r.mode)?r.mode:'day',
+  day:rtGanz(r.day,1,31,1),
+  nth:[1,2,3,4,-1].includes(parseInt(r.nth,10))?parseInt(r.nth,10):1,
+  weekday:wochentag(r.weekday),
+  start:Number.isFinite(Number(r.start))?Math.trunc(Number(r.start)):heute.getFullYear()*12+heute.getMonth()
+ };
+}
+function rtNormalisiere(item,areas){
+ const rule=rtNormalisiereRegel(item.rule);
+ const shift=['before','after'].includes(item.shift)?item.shift:'none';
+ const bereiche=Array.isArray(areas)?areas:[];
+ return{
+  id:String(item.id||uid()),
+  title:String(item.title??''),
+  summary:String(item.summary??''),
+  areaId:bereiche.some(area=>area.id===item.areaId)?item.areaId:(bereiche[0]?.id||''),
+  rule,shift,
+  leadDays:rtGanz(item.leadDays,0,365,7),
+  steps:(Array.isArray(item.steps)?item.steps:[])
+   .filter(step=>step&&typeof step==='object')
+   .map(step=>({id:String(step.id||uid()),title:String(step.title??''),done:Boolean(step.done)})),
+  due:rtParse(item.due)?String(item.due):rtIso(rtNaechster(rule,shift,rtHeute())),
+  lastDone:rtParse(item.lastDone)?String(item.lastDone):'',
+  updatedAt:String(item.updatedAt||now())
+ };
+}
+function rtImVorlauf(routine){return rtDiff(rtParse(routine.due),rtHeute())<=routine.leadDays}
+function rtNachTermin(a,b){return a.due<b.due?-1:a.due>b.due?1:0}
+function rtFaellige(){return state.routines.filter(rtImVorlauf).sort(rtNachTermin)}
+function rtUeberfaellig(){const heute=rtIso(rtHeute());return state.routines.filter(routine=>routine.due<heute).length}
+function rtZeileHtml(routine,{start=false}={}){
+ const termin=rtParse(routine.due),[klasse,text]=rtZeitMarke(termin);
+ const fertig=routine.steps.filter(step=>step.done).length;
+ const offen=rtOffen.has(routine.id);
+ const titel=routine.title||'Ohne Bezeichnung';
+ return `<article class="work-card rt-karte" data-routine-id="${esc(routine.id)}">
+  <div class="rt-zeile${start?' start':''}">
+   <button type="button" class="rt-haken" data-rt="erledigt" title="Erledigt – bis zum nächsten Termin zurückstellen" aria-label="${esc(titel)} als erledigt abhaken">${symbol('haken')}</button>
+   <div class="rt-text"><div class="rt-titel">${esc(titel)}</div>
+    <div class="rt-neben">${start?'<span class="rt-art">Routine</span>':`<span>${esc(optionLabel('tasks','areas',routine.areaId))}</span><span class="rt-trenner">|</span>`}${symbol('wiederkehrend')}<span>${esc(rtRegelText(routine.rule))}</span></div></div>
+   ${routine.steps.length&&!start?`<span class="rt-fortschritt">${fertig}/${routine.steps.length}</span>`:'<span></span>'}
+   <div class="rt-termin"><span class="rt-datum">${rtKurz(termin)}</span><span class="rt-marke ${klasse}">${text}</span></div>
+   ${start?'':`<div class="work-actions rt-knoepfe">
+    <button type="button" class="icon" data-rt="ueberspringen" title="Diesen Termin überspringen" aria-label="Diesen Termin überspringen">${symbol('ueberspringen')}</button>
+    <button type="button" class="icon open-btn" data-rt="oeffnen" title="Großansicht öffnen" aria-label="Großansicht öffnen">${SYMBOL_OEFFNEN}</button>
+    <button type="button" class="icon work-expand-btn${offen?' is-open':''}${routine.steps.length?' hat':''}" data-rt="klappen" aria-expanded="${offen}" title="${offen?'Zuklappen':'Schritte aufklappen'}" aria-label="${offen?'Zuklappen':'Schritte aufklappen'}">${symbol('chevron')}</button>
+   </div>`}
+  </div>
+  ${offen&&!start?`<div class="rt-auf">
+   ${routine.steps.map(step=>`<label class="rt-schritt${step.done?' fertig':''}"><input type="checkbox" data-rt-schritt="${esc(step.id)}"${step.done?' checked':''}><span>${esc(step.title)}</span></label>`).join('')}
+   <input type="text" class="rt-schritt-neu" data-rt-schritt-neu placeholder="Schritt hinzufügen und Enter drücken" aria-label="Neuer Schritt">
+   <p class="rt-hinweis">${routine.lastDone?`Zuletzt erledigt am ${rtKurz(rtParse(routine.lastDone))}. `:'Noch nie abgehakt. '}Erscheint ${routine.leadDays} Tage vorher unter „Als Nächstes“.${routine.summary?` · ${esc(routine.summary)}`:''}</p>
+  </div>`:''}
+ </article>`;
+}
+function rtGruppeHtml(titel,symbolName,klasse,liste,leerText,typ){
+ return `<section class="group work-group">
+  <div class="group-head"><h3><span class="work-group-icon ${klasse}" aria-hidden="true">${symbol(symbolName)}</span><span>${esc(titel)}</span></h3><div class="group-meta"><span class="count">${liste.length}</span>${typ?`<button type="button" class="quick-add" data-rt="neu" data-rt-typ="${typ}" title="Neue Routine" aria-label="Neue Routine in ${esc(titel)}">${symbol('plus')}</button>`:''}</div></div>
+  <div class="list">${liste.length?liste.map(routine=>rtZeileHtml(routine)).join(''):`<div class="empty">${leerText}</div>`}</div>
+ </section>`;
+}
+function renderRoutines(){
+ const ziel=$('#routines-groups');
+ if(!ziel)return;
+ let html=rtGruppeHtml('Als Nächstes','uhr','quick',rtFaellige(),'Gerade ist nichts fällig.','');
+ RT_GRUPPEN.forEach(([typ,name])=>{
+  const alle=state.routines.filter(routine=>rtGruppe(routine.rule)===typ);
+  if(typ==='halbjahr'&&!alle.length)return;
+  html+=rtGruppeHtml(name,'wiederkehrend','recurring',alle.filter(routine=>!rtImVorlauf(routine)).sort(rtNachTermin),
+   alle.length?'Alle stehen gerade unter „Als Nächstes“.':'Keine Routinen.',typ);
+ });
+ ziel.innerHTML=html;
+}
+// Startseite: faellige Routinen und Aufgaben mit Deadline, nach Datum.
+function zeichneStartTermine(){
+ const ziel=$('#home-termine');
+ if(!ziel)return;
+ const eintraege=[];
+ if(!state.config.deletedPages.includes('routines')){
+  rtFaellige().forEach(routine=>eintraege.push({datum:routine.due,html:rtZeileHtml(routine,{start:true})}));
+ }
+ const aufgabe=(titel,deadline,workId,zusatz)=>{
+  const termin=rtParse(deadline);
+  if(!termin)return;
+  const[klasse,text]=rtZeitMarke(termin);
+  eintraege.push({datum:deadline,html:`<article class="work-card rt-karte klickbar" data-rt="aufgabe" data-work-id="${esc(workId)}" tabindex="0" role="button">
+   <div class="rt-zeile start"><span class="rt-punkt" aria-hidden="true">${symbol('flagge')}</span>
+    <div class="rt-text"><div class="rt-titel">${esc(titel||'Ohne Bezeichnung')}</div><div class="rt-neben"><span class="rt-art todo">Deadline</span>${zusatz?`<span>${esc(zusatz)}</span>`:''}</div></div>
+    <span></span><div class="rt-termin"><span class="rt-datum">${rtKurz(termin)}</span><span class="rt-marke ${klasse}">${text}</span></div></div>
+  </article>`});
+ };
+ if(!state.config.deletedPages.includes('tasks')){
+  state.workItems.filter(item=>!workIsCompleted(item)).forEach(item=>{
+   aufgabe(item.title,item.deadline,item.id,'');
+   (item.subtasks||[]).filter(task=>!isSubtaskDone(task)).forEach(task=>aufgabe(task.title,task.deadline,item.id,item.title));
+  });
+ }
+ eintraege.sort((a,b)=>a.datum<b.datum?-1:a.datum>b.datum?1:0);
+ ziel.innerHTML=eintraege.length?`<section class="group work-group">
+  <div class="group-head"><h3><span class="work-group-icon quick" aria-hidden="true">${symbol('uhr')}</span><span>Anstehende Termine</span></h3><div class="group-meta"><span class="count">${eintraege.length}</span></div></div>
+  <div class="list">${eintraege.map(eintrag=>eintrag.html).join('')}</div>
+ </section>`:'';
+}
+function rtErledige(id,ueberspringen){
+ const routine=state.routines.find(entry=>entry.id===id);
+ if(!routine)return;
+ commit(()=>{
+  const alt=rtParse(routine.due),heute=rtHeute();
+  routine.due=rtIso(rtNaechster(routine.rule,routine.shift,rtPlus(alt>heute?alt:heute,1)));
+  if(!ueberspringen)routine.lastDone=rtIso(heute);
+  routine.steps.forEach(step=>{step.done=false});
+  routine.updatedAt=now();
+ });
+}
+// ---- Grossansicht: bearbeitet einen Entwurf, gespeichert wird erst mit "Speichern".
+function rtLeer(typ){
+ const heute=rtHeute();
+ const every={woche:1,monat:1,quartal:3,halbjahr:6,jahr:12}[typ]||1;
+ const rule=typ==='woche'
+  ?{type:'week',every:1,weekday:1,anchor:rtIso(heute)}
+  :{type:'month',every,mode:'day',day:1,nth:1,weekday:1,start:heute.getFullYear()*12+heute.getMonth()};
+ return{id:uid(),title:'',summary:'',areaId:options('tasks','areas')[0]?.id||'',rule,shift:'none',
+  leadDays:RT_VORLAUF[typ]||7,steps:[],due:rtIso(heute),lastDone:'',updatedAt:now()};
+}
+function rtTyp(rule){
+ if(rtEigen)return'eigen';
+ if(rule.type==='week')return rule.every===1?'woche':'eigen';
+ return({1:'monat',3:'quartal',6:'halbjahr',12:'jahr'})[rule.every]||'eigen';
+}
+function openRoutine(id,typ='monat'){
+ const vorhanden=id?state.routines.find(entry=>entry.id===id):null;
+ const entwurf=clone(vorhanden||rtLeer(typ));
+ rtEigen=false;
+ rtEigen=rtTyp(entwurf.rule)==='eigen';
+ $('#routine-title').value=entwurf.title;
+ $('#routine-title').classList.remove('fehlt');
+ $('#routine-area').innerHTML=selectOptions('tasks','areas',entwurf.areaId);
+ $('#routine-lead').value=entwurf.leadDays;
+ $('#routine-summary').value=entwurf.summary;
+ $('#delete-routine-btn').hidden=!vorhanden;
+ $('#routine-last').textContent=entwurf.lastDone?`Zuletzt erledigt am ${rtKurz(rtParse(entwurf.lastDone))}.`:'';
+ openOverlay('routine');
+ rtEntwurf=entwurf;
+ rtNeu=!vorhanden;
+ rtZeichneRegel();
+ rtZeichneSchritte();
+ if(rtNeu)setTimeout(()=>$('#routine-title')?.focus(),0);
+}
+function rtWahl(liste,wert){return liste.map(([value,text])=>`<option value="${value}"${String(value)===String(wert)?' selected':''}>${esc(text)}</option>`).join('')}
+function rtZeichneRegel(){
+ const rule=rtEntwurf.rule,typ=rtTyp(rule),woche=rule.type==='week';
+ const tage=[1,2,3,4,5,6,0].map(i=>[i,RT_WOCHENTAGE[i]]);
+ const wochenende=`<div class="field"><label for="rt-shift">Fällt auf ein Wochenende</label><select id="rt-shift">${rtWahl([['none','Termin bleibt'],['before','Freitag davor'],['after','Montag danach']],rtEntwurf.shift)}</select></div>`;
+ let html=`<div class="field"><label for="rt-typ">Wiederholung</label><select id="rt-typ">${rtWahl([['woche','Wöchentlich'],['monat','Monatlich'],['quartal','Quartalsweise'],['halbjahr','Halbjährlich'],['jahr','Jährlich'],['eigen','Eigener Abstand']],typ)}</select></div>`;
+ html+=typ==='eigen'
+  ?`<div class="field"><label for="rt-every">Abstand</label><div class="rt-reihe"><span class="fest">alle</span><input id="rt-every" type="number" min="2" max="36" value="${Math.max(2,rule.every)}"><select id="rt-einheit" aria-label="Einheit">${rtWahl([['week','Wochen'],['month','Monate']],rule.type)}</select></div></div>`
+  :wochenende;
+ if(woche){
+  html+=`<div class="field"><label for="rt-weekday">Wochentag</label><select id="rt-weekday">${rtWahl(tage,rule.weekday)}</select></div>`;
+  if(rule.every>1)html+=`<div class="field"><label for="rt-anchor">Erstmals ab</label><input id="rt-anchor" type="date" value="${esc(rule.anchor)}"></div>`;
+ }else{
+  html+=`<div class="field"><label for="rt-mode">Tag im Monat</label><select id="rt-mode">${rtWahl([['day','An einem festen Tag'],['last','Am letzten Tag des Monats'],['weekday','An einem Wochentag (z. B. 2. Montag)']],rule.mode)}</select></div>`;
+  if(rule.mode==='day')html+=`<div class="field"><label for="rt-day">Tag</label><input id="rt-day" type="number" min="1" max="31" value="${rule.day}"></div>`;
+  else if(rule.mode==='weekday')html+=`<div class="field"><label for="rt-nth">Welcher</label><div class="rt-reihe"><select id="rt-nth">${rtWahl([[1,'1.'],[2,'2.'],[3,'3.'],[4,'4.'],[-1,'letzter']],rule.nth)}</select><select id="rt-weekday" aria-label="Wochentag">${rtWahl(tage,rule.weekday)}</select></div></div>`;
+  else html+='<div class="field"></div>';
+  if(rule.every>1)html+=`<div class="field"><label for="rt-start">${rule.every===12?'Im Monat':'Beginnend im'}</label><select id="rt-start">${rtWahl(RT_MONATE.map((name,i)=>[i,name]),((rule.start%12)+12)%12)}</select></div>`;
+ }
+ if(typ==='eigen')html+=wochenende;
+ const termine=[];
+ let ab=rtHeute();
+ for(let i=0;i<4;i++){const termin=rtNaechster(rule,rtEntwurf.shift,ab);termine.push(termin);ab=rtPlus(termin,1)}
+ html+=`<div class="rt-vorschau"><b>${esc(rtRegelText(rule))}</b><ul>${termine.map(termin=>`<li>${rtKurz(termin)}</li>`).join('')}</ul></div>`;
+ $('#routine-regel').innerHTML=html;
+}
+function rtZeichneSchritte(){
+ $('#routine-steps').innerHTML=rtEntwurf.steps.map(step=>`<div class="rt-reihe"><input type="text" data-rt-dlg-schritt="${esc(step.id)}" value="${esc(step.title)}" aria-label="Schritt"><button type="button" class="sub-anhang" data-rt-dlg-weg="${esc(step.id)}" title="Schritt entfernen" aria-label="Schritt entfernen">${symbol('x')}</button></div>`).join('')
+  +'<input type="text" id="rt-schritt-neu" placeholder="Schritt hinzufügen und Enter drücken" aria-label="Neuer Schritt">';
+}
+function rtLiesDialog(){
+ if(!rtEntwurf)return;
+ const wert=id=>{const feld=$(`#${id}`);return feld?feld.value:null};
+ const rule=rtEntwurf.rule;
+ rtEntwurf.title=wert('routine-title').trim();
+ if(rtEntwurf.title)$('#routine-title').classList.remove('fehlt');
+ rtEntwurf.areaId=wert('routine-area');
+ rtEntwurf.summary=wert('routine-summary');
+ rtEntwurf.leadDays=rtGanz(wert('routine-lead'),0,365,7);
+ if(wert('rt-shift')!==null)rtEntwurf.shift=wert('rt-shift');
+ if(wert('rt-weekday')!==null)rule.weekday=rtGanz(wert('rt-weekday'),0,6,1);
+ if(rtParse(wert('rt-anchor')))rule.anchor=wert('rt-anchor');
+ if(wert('rt-mode'))rule.mode=wert('rt-mode');
+ if(wert('rt-day')!==null)rule.day=rtGanz(wert('rt-day'),1,31,1);
+ if(wert('rt-nth')!==null)rule.nth=parseInt(wert('rt-nth'),10);
+ if(wert('rt-start')!==null)rule.start=Math.floor(rule.start/12)*12+rtGanz(wert('rt-start'),0,11,0);
+ if(wert('rt-every')!==null)rule.every=rtGanz(wert('rt-every'),2,36,2);
+ $$('[data-rt-dlg-schritt]').forEach(feld=>{
+  const step=rtEntwurf.steps.find(entry=>entry.id===feld.dataset.rtDlgSchritt);
+  if(step)step.title=feld.value;
+ });
+}
+function rtStelleTypUm(typ,einheit){
+ const alt=rtEntwurf.rule,heute=rtHeute();
+ const warEigen=rtEigen;
+ rtEigen=typ==='eigen';
+ const every=rtEigen?(warEigen?Math.max(2,alt.every):2):({woche:1,monat:1,quartal:3,halbjahr:6,jahr:12})[typ];
+ const woche=typ==='woche'||(rtEigen&&einheit==='week');
+ rtEntwurf.rule=rtNormalisiereRegel(woche
+  ?{type:'week',every,weekday:alt.weekday,anchor:alt.anchor||rtIso(heute)}
+  :{type:'month',every,mode:alt.mode,day:alt.day,nth:alt.nth,weekday:alt.weekday,start:alt.start??heute.getFullYear()*12+heute.getMonth()});
+ if(!rtEigen){
+  rtEntwurf.leadDays=RT_VORLAUF[typ];
+  $('#routine-lead').value=rtEntwurf.leadDays;
+ }
+}
+function rtSpeichere(){
+ rtLiesDialog();
+ if(!rtEntwurf.title){
+  $('#routine-title').classList.add('fehlt');
+  $('#routine-title').focus();
+  return;
+ }
+ const entwurf=rtEntwurf;
+ entwurf.steps=entwurf.steps.filter(step=>step.title.trim()).map(step=>({...step,title:step.title.trim()}));
+ entwurf.rule=rtNormalisiereRegel(entwurf.rule);
+ const alt=state.routines.find(entry=>entry.id===entwurf.id);
+ if(!alt||JSON.stringify(alt.rule)!==JSON.stringify(entwurf.rule)||alt.shift!==entwurf.shift){
+  entwurf.due=rtIso(rtNaechster(entwurf.rule,entwurf.shift,rtHeute()));
+ }
+ entwurf.updatedAt=now();
+ rtEntwurf=null;
+ closeOverlays();
+ commit(()=>{
+  const index=state.routines.findIndex(entry=>entry.id===entwurf.id);
+  if(index>=0)state.routines[index]=entwurf;else state.routines.push(entwurf);
+ });
+}
+function rtLoesche(){
+ const entwurf=rtEntwurf;
+ if(!entwurf||!confirm(`Soll die Routine „${entwurf.title||'Ohne Bezeichnung'}“ wirklich gelöscht werden?`))return;
+ rtEntwurf=null;
+ closeOverlays();
+ commit(()=>{state.routines=state.routines.filter(entry=>entry.id!==entwurf.id)});
+}
+document.addEventListener('click',event=>{
+ const dialogWeg=event.target.closest?.('[data-rt-dlg-weg]');
+ if(dialogWeg&&rtEntwurf){
+  rtLiesDialog();
+  rtEntwurf.steps=rtEntwurf.steps.filter(step=>step.id!==dialogWeg.dataset.rtDlgWeg);
+  rtZeichneSchritte();
+  return;
+ }
+ const ziel=event.target.closest?.('[data-rt]');
+ if(!ziel)return;
+ const aktion=ziel.dataset.rt;
+ if(aktion==='neu'){openRoutine(null,ziel.dataset.rtTyp||'monat');return}
+ if(aktion==='aufgabe'){switchPage('tasks');openWorkItem(ziel.dataset.workId);return}
+ const id=ziel.closest('[data-routine-id]')?.dataset.routineId;
+ if(!id)return;
+ if(aktion==='erledigt')rtErledige(id,false);
+ else if(aktion==='ueberspringen')rtErledige(id,true);
+ else if(aktion==='oeffnen')openRoutine(id);
+ else if(aktion==='klappen'){
+  if(rtOffen.has(id))rtOffen.delete(id);else rtOffen.add(id);
+  renderRoutines();
+ }
+});
+document.addEventListener('change',event=>{
+ const haken=event.target.closest?.('[data-rt-schritt]');
+ if(haken){
+  const routine=state.routines.find(entry=>entry.id===haken.closest('[data-routine-id]')?.dataset.routineId);
+  const step=routine?.steps.find(entry=>entry.id===haken.dataset.rtSchritt);
+  if(!step)return;
+  // Mit dem letzten Schritt ist die Routine fuer diesen Durchlauf erledigt.
+  if(haken.checked&&routine.steps.every(entry=>entry.done||entry===step)){rtErledige(routine.id,false);return}
+  commit(()=>{step.done=haken.checked;routine.updatedAt=now()});
+  return;
+ }
+ if(rtEntwurf&&event.target.closest?.('#routine-regel')){
+  const id=event.target.id;
+  const typ=document.getElementById('rt-typ').value;
+  const einheit=document.getElementById('rt-einheit')?.value||rtEntwurf.rule.type;
+  rtLiesDialog();
+  if(id==='rt-typ')rtStelleTypUm(typ,rtEntwurf.rule.type);
+  else if(id==='rt-einheit')rtStelleTypUm('eigen',einheit);
+  rtEntwurf.rule=rtNormalisiereRegel(rtEntwurf.rule);
+  rtZeichneRegel();
+  $(`#${id}`)?.focus();
+ }
+});
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Enter')return;
+ if(event.target.matches?.('[data-rt="aufgabe"]')){event.target.click();return}
+ if(event.target.matches?.('[data-rt-schritt-neu]')){
+  const text=event.target.value.trim();
+  const id=event.target.closest('[data-routine-id]')?.dataset.routineId;
+  const routine=state.routines.find(entry=>entry.id===id);
+  if(!text||!routine)return;
+  commit(()=>{routine.steps.push({id:uid(),title:text,done:false});routine.updatedAt=now()});
+  $(`[data-routine-id="${CSS.escape(id)}"] [data-rt-schritt-neu]`)?.focus();
+  return;
+ }
+ if(event.target.id==='rt-schritt-neu'&&rtEntwurf){
+  event.preventDefault();
+  const text=event.target.value.trim();
+  if(!text)return;
+  rtLiesDialog();
+  rtEntwurf.steps.push({id:uid(),title:text,done:false});
+  rtZeichneSchritte();
+  document.getElementById('rt-schritt-neu')?.focus();
+ }
+});
+function renderAll(){zeichneBackupHinweis();renderTheme();renderBrand();renderNav();renderNotes();renderTasks();renderRoutines();renderDelegated();renderHome();renderSettings();renderThemeSettings();renderAccountInfo();renderVault();renderHistoryButtons()}
 
 function createNote(){
  const note={id:uid(),title:'',area:'',content:'',archived:false,pinned:false,openedAt:now(),updatedAt:now()};
@@ -9516,6 +10042,7 @@ const NEU_AKTIONEN={
  notes:{titel:'Neue Notiz',aktion:()=>createNote()},
  tasks:{titel:'Neue Aufgabe',aktion:()=>createWorkItem({open:true})},
  delegated:{titel:'Neue Aufgabe vergeben',aktion:()=>createTodo('delegated',{open:true})},
+ routines:{titel:'Neue Routine',aktion:()=>openRoutine(null)},
  passwords:{titel:'Neuer Eintrag',aktion:()=>$('#vault-add-entry-btn')?.click()},
  home:{titel:'Neue Aufgabe',aktion:()=>createWorkItem({open:true})}
 };
@@ -9563,7 +10090,7 @@ document.addEventListener('mousedown',event=>{
  if(event.target.closest?.('[data-note-color]'))event.preventDefault();
 });
 document.addEventListener('click',event=>{
- if(event.target===hintergrundGedrueckt&&event.target.matches?.('.overlay.open,#note-detail-view')){
+ if(event.target===hintergrundGedrueckt&&event.target.matches?.('.overlay.open:not(#routine-overlay),#note-detail-view')){
   schliesseDialoge();
   return;
  }
@@ -10513,6 +11040,9 @@ bind('#note-archive-btn','click',()=>{
  if(current.noteId){const id=current.noteId;closeOverlays();archiveNote(id)}
 });
 bind('#new-delegated-btn','click',()=>createTodo('delegated',{open:true}));
+bind('#new-routine-btn','click',()=>openRoutine(null));
+bind('#save-routine-btn','click',rtSpeichere);
+bind('#delete-routine-btn','click',rtLoesche);
 // Startseite: Kacheln springen auf den jeweiligen Reiter
 bind('#home-tiles','click',event=>{
  const kachel=event.target.closest('[data-home-page]');
@@ -10777,6 +11307,7 @@ if(document.readyState==='loading'){
 }
 window.__dashboardTest={
  normalizeState,
+ rtNaechster,rtRegelText,rtNormalisiereRegel,rtParse,rtIso,
  createDefaults,
  getState:()=>clone(state),
  saveCloudState,
