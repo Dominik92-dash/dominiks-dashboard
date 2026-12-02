@@ -2009,8 +2009,6 @@ body.mobile .work-inline-subtask>.status-select{height:30px;min-height:30px}
 .rt-neben{display:flex;align-items:center;gap:6px;margin-top:1px;overflow:hidden;color:var(--muted);font-size:12px;white-space:nowrap}
 .rt-neben .sym{flex:0 0 auto;width:12px;height:12px}
 .rt-trenner{opacity:.5}
-.rt-art{padding:1px 7px;border-radius:6px;background:#e6f1ff;color:var(--work-group-title);font-size:11px;font-weight:600}
-.rt-art.todo{background:#eef1f5;color:#56616d}
 .rt-fortschritt{padding:3px 9px;border-radius:999px;background:#eef4fc;color:#3d5a80;font-size:12px;white-space:nowrap}
 .rt-termin{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .rt-datum{font-size:12.5px;font-weight:600}
@@ -2665,7 +2663,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 51.4 vom 02.12.2026, 20:55';
+const DASHBOARD_RELEASE='Dashboard 51.5 vom 02.12.2026, 21:00';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
@@ -5659,7 +5657,7 @@ function rtZeileHtml(routine,{start=false}={}){
   <div class="rt-zeile${start?' start':''}">
    <button type="button" class="rt-haken" data-rt="erledigt" title="Erledigt – bis zum nächsten Termin zurückstellen" aria-label="${esc(titel)} als erledigt abhaken">${symbol('haken')}</button>
    <div class="rt-text"><div class="rt-titel">${esc(titel)}</div>
-    <div class="rt-neben">${start?'<span class="rt-art">Routine</span>':`<span>${esc(optionLabel('tasks','areas',routine.areaId))}</span><span class="rt-trenner">|</span>`}${symbol('wiederkehrend')}<span>${esc(rtRegelText(routine.rule))}</span></div></div>
+    <div class="rt-neben"><span>${start?'Routine':esc(optionLabel('tasks','areas',routine.areaId))}</span><span class="rt-trenner">|</span>${symbol('wiederkehrend')}<span>${esc(rtRegelText(routine.rule))}</span></div></div>
    ${routine.steps.length&&!start?`<span class="rt-fortschritt">${fertig}/${routine.steps.length}</span>`:'<span></span>'}
    <div class="rt-termin"><span class="rt-datum">${rtKurz(termin)}</span><span class="rt-marke ${klasse}">${text}</span></div>
    ${start?'':`<div class="work-actions rt-knoepfe">
@@ -5712,7 +5710,7 @@ function zeichneStartTermine(){
   const[klasse,text]=rtZeitMarke(termin);
   eintraege.push({datum:deadline,html:`<article class="work-card rt-karte klickbar" data-rt="aufgabe" data-work-id="${esc(workId)}" tabindex="0" role="button">
    <div class="rt-zeile start"><span class="rt-punkt" aria-hidden="true">${symbol('flagge')}</span>
-    <div class="rt-text"><div class="rt-titel">${esc(titel||'Ohne Bezeichnung')}</div><div class="rt-neben"><span class="rt-art todo">Deadline</span>${zusatz?`<span>${esc(zusatz)}</span>`:''}</div></div>
+    <div class="rt-text"><div class="rt-titel">${esc(titel||'Ohne Bezeichnung')}</div><div class="rt-neben"><span>Deadline</span>${zusatz?`<span class="rt-trenner">|</span><span>${esc(zusatz)}</span>`:''}</div></div>
     <span></span><div class="rt-termin"><span class="rt-datum">${rtKurz(termin)}</span><span class="rt-marke ${klasse}">${text}</span></div></div>
   </article>`});
  };
