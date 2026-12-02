@@ -301,7 +301,7 @@ body.mobile .detail-grid>.field textarea{min-width:0;max-width:100%}
 .auth-note{padding:10px 11px;border-radius:8px;background:#f4f6f8;color:var(--muted);font-size:12px;line-height:1.45}
 .sync-indicator{position:relative;cursor:default}
 .sync-indicator:hover{background:transparent}
-.sync-indicator .sync-dreh{transform-origin:12px 13.6px;animation:sync-spin .9s linear infinite}
+.sync-indicator .sync-dreh{transform-origin:11.4px 14px;animation:sync-spin .9s linear infinite}
 /* Probleme zeigt ein farbiger Punkt - er bleibt auf hellem wie dunklem
    Hintergrund erkennbar. */
 .sync-indicator[data-state="offline"]::after,.sync-indicator[data-state="error"]::after{
@@ -2131,12 +2131,12 @@ body.mobile .rt-datum{display:none}
       <p id="app-subtitle" title="Zum Ändern anklicken">Notizen, Projekte und Aufgaben</p>
     </div>
     <div class="tools">
+      <button type="button" id="sync-status-btn" class="tool sync-indicator" data-state="offline" title="Cloud-Status" aria-label="Cloud-Status"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2 2 20 20"/><path d="M5.78 5.78A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.31-.19"/><path d="M21.53 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7 7 0 0 0 10 5.07"/></svg></button>
       <button type="button" id="refresh-page-btn" class="tool" title="Seite aktualisieren" aria-label="Seite aktualisieren"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
       <button type="button" id="undo-btn" class="tool" title="Rückgängig" aria-label="Rückgängig"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
       <button type="button" id="redo-btn" class="tool" title="Wiederholen" aria-label="Wiederholen"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
       <button type="button" id="such-btn" class="tool" title="Suchen (Strg+K)" aria-label="Suchen" aria-haspopup="dialog" aria-expanded="false"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
       <button type="button" id="settings-btn" class="tool" title="Einstellungen" aria-label="Einstellungen"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
-      <button type="button" id="sync-status-btn" class="tool sync-indicator" data-state="offline" title="Cloud-Status" aria-label="Cloud-Status"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 3 18 18"/><path d="M8.6 8.2A5.5 5.5 0 0 0 8 19h9.5c.5 0 .9-.1 1.3-.2"/><path d="M20.4 16.2A4 4 0 0 0 20.8 11 6 6 0 0 0 11 6.3"/></svg></button>
       <button type="button" id="neu-btn" class="tool neu-btn" title="Neu" aria-label="Neu"><svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></button>
     </div>
     <nav id="nav" class="nav"></nav>
@@ -2663,7 +2663,7 @@ const DASHBOARD_SCHEMA_VERSION=27;
 // Sichtbare Versionsangabe in der Seitenleiste. Diese ist bewusst getrennt von
 // DASHBOARD_SCHEMA_VERSION (Datenstruktur/Migrationen) und wird bei jeder
 // Auslieferung hier hochgezählt.
-const DASHBOARD_RELEASE='Dashboard 51.6 vom 02.12.2026, 21:05';
+const DASHBOARD_RELEASE='Dashboard 51.7 vom 02.12.2026, 21:15';
 const RECURRING_PRIORITY_ID='work-recurring';
 // Schalter-Symbole als Zeichnung statt als Schriftzeichen: Pfeil- und
 // Briefsymbole aus der Schrift sehen je nach Geraet unterschiedlich aus (auf
@@ -3758,10 +3758,10 @@ function setSyncStatus(text,status='offline'){
  if(!button)return;
 
  const icons={
-  saved:'<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 19H8a5.5 5.5 0 1 1 1.1-10.9A6 6 0 0 1 20.8 11 4 4 0 0 1 17.5 19z"/><path d="m9.5 13.5 2 2 3.5-3.5"/></svg>',
-  saving:'<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 19H8a5.5 5.5 0 1 1 1.1-10.9A6 6 0 0 1 20.8 11 4 4 0 0 1 17.5 19z"/><path class="sync-dreh" d="M14.6 12.4a2.8 2.8 0 1 0 .3 2"/></svg>',
-  offline:'<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 3 18 18"/><path d="M8.6 8.2A5.5 5.5 0 0 0 8 19h9.5c.5 0 .9-.1 1.3-.2"/><path d="M20.4 16.2A4 4 0 0 0 20.8 11 6 6 0 0 0 11 6.3"/></svg>',
-  error:'<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 19H8a5.5 5.5 0 1 1 1.1-10.9A6 6 0 0 1 20.8 11 4 4 0 0 1 17.5 19z"/><path d="M12.5 11v3"/><path d="M12.5 16.6h.01"/></svg>'
+  saved:'<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m8.8 13.4 1.9 1.9 3.3-3.3"/></svg>',
+  saving:'<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path class="sync-dreh" d="M13.7 12.9a2.6 2.6 0 1 0 .3 1.9"/></svg>',
+  offline:'<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2 2 20 20"/><path d="M5.78 5.78A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.31-.19"/><path d="M21.53 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7 7 0 0 0 10 5.07"/></svg>',
+  error:'<svg class="leiste-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M11.2 10.8v3.2"/><path d="M11.2 16.5h.01"/></svg>'
  };
  button.innerHTML=icons[status]||icons.offline;
  button.dataset.state=status;
